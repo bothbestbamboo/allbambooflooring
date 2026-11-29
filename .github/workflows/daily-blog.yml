@@ -2,8 +2,8 @@ name: Daily Auto Blog
 
 on:
   schedule:
-    # 每天 UTC 01:00 执行（对应北京时间每天上午 09:00）
-    - cron: '0 1 * * *'
+    # 每天 UTC 22:00 执行（对应北京时间每天上午 06:00）
+    - cron: '0 22 * * *'
   workflow_dispatch:
 
 jobs:

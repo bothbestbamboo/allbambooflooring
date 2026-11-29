@@ -3,13 +3,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 // ====== 1. 基础配置 ======
-const SITE_URL = 'https://www.allbambooflooring.com';
+const SITE_URL = 'https://allbambooflooring.com';
 const POST_URL_PREFIX = 'posts';                   // 网站博文 URL 前缀
 const BLOG_DIR = 'src/content/posts';              // Astro 博文目录
 const IMAGE_DIR = 'src/assets/images/gallery';     // 图片保存目录
 const TITLES_FILE = 'scripts/titles.json';         // 待写标题清单
-const TAGS_POOL_FILE = 'scripts/tags-pool.json';   // 自动维护的标签池文件
-const PROMPTS_LOG_FILE = 'scripts/image-prompts.md'; // 英文生图提示词清单（供网页版 Gemini 使用）
+const TAGS_POOL_FILE = 'scripts/tags-pool.json';   // 独立标签池文件（全自动同步）
+const PROMPTS_LOG_FILE = 'scripts/image-prompts.md'; // 英文生图提示词清单
 const URL_LOG_FILE = 'scripts/published-urls.csv'; // 已发布 URL 记录表
 // ========================
 
@@ -47,7 +47,7 @@ const DEFAULT_TAGS_POOL = [
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// 带自动重试与多模型切换的 Gemini 调用封装（仅使用免费额度支持的文本模型）
+// 带自动重试与多模型切换的 Gemini 调用封装
 async function callModelWithRetry(models, params, maxRetries = 2) {
   let lastError;
   for (const model of models) {
@@ -88,12 +88,52 @@ function sanitizeSlug(rawText) {
     .replace(/^-+|-+$/g, '');
 }
 
-function loadTagsPool() {
-  if (!fs.existsSync(TAGS_POOL_FILE)) {
-    fs.writeFileSync(TAGS_POOL_FILE, JSON.stringify(DEFAULT_TAGS_POOL, null, 2), 'utf-8');
-    return [...DEFAULT_TAGS_POOL];
+// 自动扫描全站所有博文 Frontmatter 中的 tags，并与 scripts/tags-pool.json 双向合并同步
+function syncAndLoadTagsPool() {
+  const existingPool = fs.existsSync(TAGS_POOL_FILE)
+    ? JSON.parse(fs.readFileSync(TAGS_POOL_FILE, 'utf-8'))
+    : [...DEFAULT_TAGS_POOL];
+
+  const tagSet = new Set(existingPool.map((t) => sanitizeSlug(t)).filter(Boolean));
+
+  // 扫描 src/content/posts 下所有 .md / .mdx 文件的 tags 字段
+  if (fs.existsSync(BLOG_DIR)) {
+    const postFiles = fs.readdirSync(BLOG_DIR).filter((f) => /\.(md|mdx)$/i.test(f));
+    for (const file of postFiles) {
+      const content = fs.readFileSync(path.join(BLOG_DIR, file), 'utf-8');
+      const fmMatch = content.match(/^---\s*\r?\n([\s\S]*?)\r?\n---/);
+      if (!fmMatch) continue;
+      const fm = fmMatch[1];
+
+      // 匹配单行数组格式: tags: ["tag-1", "tag-2"] 或 tags: [tag-1, tag-2]
+      const inlineMatch = fm.match(/^tags:\s*\[([^\]]*)\]/m);
+      if (inlineMatch) {
+        inlineMatch[1]
+          .split(',')
+          .map((t) => sanitizeSlug(t.replace(/['"]/g, '')))
+          .filter(Boolean)
+          .forEach((t) => tagSet.add(t));
+      }
+
+      // 匹配多行列表格式:
+      // tags:
+      //   - tag-1
+      const blockMatch = fm.match(/^tags:\s*\r?\n((?:\s*-\s*.+\r?\n?)+)/m);
+      if (blockMatch) {
+        blockMatch[1]
+          .split(/\r?\n/)
+          .map((line) => line.replace(/^\s*-\s*/, '').replace(/['"]/g, ''))
+          .map((t) => sanitizeSlug(t))
+          .filter(Boolean)
+          .forEach((t) => tagSet.add(t));
+      }
+    }
   }
-  return JSON.parse(fs.readFileSync(TAGS_POOL_FILE, 'utf-8'));
+
+  const syncedPool = Array.from(tagSet).sort();
+  fs.writeFileSync(TAGS_POOL_FILE, JSON.stringify(syncedPool, null, 2), 'utf-8');
+  console.log(`标签池已与全站博文自动同步，当前共 ${syncedPool.length} 个标签。`);
+  return syncedPool;
 }
 
 // 创建临时占位图（复制图库中已有图片，确保手工替换前 Astro 构建不会报找不到文件错误）
@@ -122,12 +162,13 @@ async function run() {
     return;
   }
 
-  const tagsPool = loadTagsPool();
-  const today = new Date().toISOString().split('T')[0];
+  // 每次执行前先自动同步全站现有文章的标签到 scripts/tags-pool.json
+  const tagsPool = syncAndLoadTagsPool();
+  const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().split('T')[0];
 
   console.log(`开始处理标题: ${target.title}`);
 
-  // 2. 完整写作提示词（保留全部 12 条 GEO/SEO 写作规范与 Frontmatter 模板）
+  // 2. 完整写作提示词
   const articlePrompt = `
 Write a comprehensive, ~1,500-word English blog post in pure Markdown format based on the following title and strict rules:
 
@@ -267,10 +308,6 @@ Existing Tag Pool: ${tagsPool.join(', ')}
 
   const existingPrompts = fs.existsSync(PROMPTS_LOG_FILE) ? fs.readFileSync(PROMPTS_LOG_FILE, 'utf-8') : '';
   fs.writeFileSync(PROMPTS_LOG_FILE, `${promptBlock}${existingPrompts}`, 'utf-8');
-
-  console.log('\n================ 本次图片制作提示词（16:9） ================');
-  console.log(promptBlock);
-  console.log('============================================================\n');
 
   // 8. 如有新增标签，自动更新标签池文件 scripts/tags-pool.json
   if (Array.isArray(result.newTags) && result.newTags.length > 0) {
