@@ -2,15 +2,15 @@ import { GoogleGenAI } from '@google/genai';
 import fs from 'node:fs';
 import path from 'node:path';
 
-// ====== 1. 基础配置（请核对以下 3 项是否与你的项目一致） ======
-const SITE_URL = 'https://allbambooflooring.com';
-const POST_URL_PREFIX = 'posts';                   // 网站博文 URL 前缀，如 /posts/slug/ 或 /blog/slug/
-const BLOG_DIR = 'src/content/posts';              // Astro 博文目录（若你的目录是 src/content/blog 请修改此处）
-const IMAGE_DIR = 'src/assets/images/gallery';     // 对应 Frontmatter 中的 ../../assets/images/gallery/
+// ====== 1. 基础配置 ======
+const SITE_URL = 'https://www.allbambooflooring.com';
+const POST_URL_PREFIX = 'posts';                   // 网站博文 URL 前缀
+const BLOG_DIR = 'src/content/posts';              // Astro 博文目录
+const IMAGE_DIR = 'src/assets/images/gallery';     // 图片保存目录
 const TITLES_FILE = 'scripts/titles.json';         // 待写标题清单
 const TAGS_POOL_FILE = 'scripts/tags-pool.json';   // 自动维护的标签池文件
 const URL_LOG_FILE = 'scripts/published-urls.csv'; // 已发布 URL 记录表
-// ===============================================================
+// ========================
 
 const DEFAULT_TAGS_POOL = [
   'ambient-bamboo',
@@ -45,6 +45,40 @@ const DEFAULT_TAGS_POOL = [
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// 带自动重试与多模型降级切换的调用封装（彻底解决 503 服务器高峰拥堵）
+async function callModelWithRetry(models, params, maxRetries = 2) {
+  let lastError;
+  for (const model of models) {
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      try {
+        console.log(`正在调用模型: ${model} (第 ${attempt}/${maxRetries} 次)...`);
+        return await ai.models.generateContent({
+          model,
+          ...params,
+        });
+      } catch (err) {
+        lastError = err;
+        const msg = String(err?.message || '');
+        const isTemporary =
+          err?.status === 503 ||
+          err?.status === 429 ||
+          msg.includes('503') ||
+          msg.includes('UNAVAILABLE') ||
+          msg.includes('high demand');
+        if (!isTemporary) {
+          throw err;
+        }
+        console.warn(`模型 ${model} 繁忙 (503/429)，8 秒后重试...`);
+        await sleep(8000);
+      }
+    }
+    console.warn(`模型 ${model} 持续拥堵，自动切换至下一个备用模型...`);
+  }
+  throw lastError;
+}
+
 // 清理文本为合法的 URL slug（仅保留小写字母、数字和连字符）
 function sanitizeSlug(rawText) {
   return String(rawText || '')
@@ -64,18 +98,20 @@ function loadTagsPool() {
   return JSON.parse(fs.readFileSync(TAGS_POOL_FILE, 'utf-8'));
 }
 
-// 调用 Gemini 生成 16:9 图片并保存
+// 调用 Gemini 生成 16:9 图片并保存（主备生图模型自动切换）
 async function generateAndSaveImage(prompt, outputPath) {
-  const imageResponse = await ai.models.generateContent({
-    model: 'gemini-nano-banana-2.1',
-    contents: prompt,
-    config: {
-      responseModalities: ['IMAGE'],
-      imageConfig: {
-        aspectRatio: '16:9',
+  const imageResponse = await callModelWithRetry(
+    ['gemini-nano-banana-2.1', 'gemini-2.5-flash-image'],
+    {
+      contents: prompt,
+      config: {
+        responseModalities: ['IMAGE'],
+        imageConfig: {
+          aspectRatio: '16:9',
+        },
       },
-    },
-  });
+    }
+  );
 
   const parts = imageResponse.candidates?.[0]?.content?.parts || [];
   const imagePart = parts.find((part) => part.inlineData);
@@ -101,7 +137,7 @@ async function run() {
 
   console.log(`开始处理标题: ${target.title}`);
 
-  // 2. 完整写作提示词（已内置你的全部 12 条创作与 SEO/GEO 规范）
+  // 2. 完整写作提示词
   const articlePrompt = `
 Write a comprehensive, ~1,500-word English blog post in pure Markdown format based on the following title and strict rules:
 
@@ -135,55 +171,57 @@ image: "../../assets/images/gallery/{{SLUG}}-hero.png"
 Existing Tag Pool: ${tagsPool.join(', ')}
 `;
 
-  // 3. 调用 Gemini 生成结构化结果（分离 slug、标签、图片提示词与纯 Markdown 正文）
-  const textResponse = await ai.models.generateContent({
-    model: 'gemini-4-hydrogen',
-    contents: articlePrompt,
-    config: {
-      responseMimeType: 'application/json',
-      responseSchema: {
-        type: 'OBJECT',
-        properties: {
-          slug: {
-            type: 'STRING',
-            description: 'Lowercase hyphenated English URL slug containing core keywords, without .md extension.',
-          },
-          newTags: {
-            type: 'ARRAY',
-            items: { type: 'STRING' },
-            description: 'Any newly created tags not present in the existing tag pool. Empty array if none.',
-          },
-          heroImagePrompt: {
-            type: 'STRING',
-            description: 'Detailed English prompt for generating the 16:9 hero cover image.',
-          },
-          inlineImages: {
-            type: 'ARRAY',
-            description: 'Sequential 16:9 inline images embedded in the article body.',
-            items: {
-              type: 'OBJECT',
-              properties: {
-                index: {
-                  type: 'INTEGER',
-                  description: 'Sequential 1-based image number (1, 2, 3...).',
+  // 3. 调用 Gemini 生成结构化结果（主备三级模型自动切换：4-hydrogen -> 3.8-flash -> 2.5-flash）
+  const textResponse = await callModelWithRetry(
+    ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-2.5-flash'],
+    {
+      contents: articlePrompt,
+      config: {
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: 'OBJECT',
+          properties: {
+            slug: {
+              type: 'STRING',
+              description: 'Lowercase hyphenated English URL slug containing core keywords, without .md extension.',
+            },
+            newTags: {
+              type: 'ARRAY',
+              items: { type: 'STRING' },
+              description: 'Any newly created tags not present in the existing tag pool. Empty array if none.',
+            },
+            heroImagePrompt: {
+              type: 'STRING',
+              description: 'Detailed English prompt for generating the 16:9 hero cover image.',
+            },
+            inlineImages: {
+              type: 'ARRAY',
+              description: 'Sequential 16:9 inline images embedded in the article body.',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  index: {
+                    type: 'INTEGER',
+                    description: 'Sequential 1-based image number (1, 2, 3...).',
+                  },
+                  prompt: {
+                    type: 'STRING',
+                    description: 'Detailed English prompt for generating this 16:9 inline image.',
+                  },
                 },
-                prompt: {
-                  type: 'STRING',
-                  description: 'Detailed English prompt for generating this 16:9 inline image.',
-                },
+                required: ['index', 'prompt'],
               },
-              required: ['index', 'prompt'],
+            },
+            markdownContent: {
+              type: 'STRING',
+              description: 'Complete clean Markdown file starting with YAML frontmatter and ~1500-word body, using {{SLUG}} placeholder in image paths.',
             },
           },
-          markdownContent: {
-            type: 'STRING',
-            description: 'Complete clean Markdown file starting with YAML frontmatter and ~1500-word body, using {{SLUG}} placeholder in image paths.',
-          },
+          required: ['slug', 'newTags', 'heroImagePrompt', 'inlineImages', 'markdownContent'],
         },
-        required: ['slug', 'newTags', 'heroImagePrompt', 'inlineImages', 'markdownContent'],
       },
-    },
-  });
+    }
+  );
 
   const result = JSON.parse(textResponse.text);
 
