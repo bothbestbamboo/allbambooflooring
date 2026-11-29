@@ -137,7 +137,7 @@ Existing Tag Pool: ${tagsPool.join(', ')}
 
   // 3. 调用 Gemini 生成结构化结果（分离 slug、标签、图片提示词与纯 Markdown 正文）
   const textResponse = await ai.models.generateContent({
-    model: 'gemini-3.8-flash',
+    model: 'gemini-4-hydrogen',
     contents: articlePrompt,
     config: {
       responseMimeType: 'application/json',
