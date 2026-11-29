@@ -9,6 +9,7 @@ const BLOG_DIR = 'src/content/posts';              // Astro 博文目录
 const IMAGE_DIR = 'src/assets/images/gallery';     // 图片保存目录
 const TITLES_FILE = 'scripts/titles.json';         // 待写标题清单
 const TAGS_POOL_FILE = 'scripts/tags-pool.json';   // 自动维护的标签池文件
+const PROMPTS_LOG_FILE = 'scripts/image-prompts.md'; // 英文生图提示词清单（供网页版 Gemini 使用）
 const URL_LOG_FILE = 'scripts/published-urls.csv'; // 已发布 URL 记录表
 // ========================
 
@@ -44,10 +45,9 @@ const DEFAULT_TAGS_POOL = [
 ];
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// 带自动重试与多模型降级切换的调用封装（彻底解决 503 服务器高峰拥堵）
+// 带自动重试与多模型切换的 Gemini 调用封装（仅使用免费额度支持的文本模型）
 async function callModelWithRetry(models, params, maxRetries = 2) {
   let lastError;
   for (const model of models) {
@@ -79,17 +79,15 @@ async function callModelWithRetry(models, params, maxRetries = 2) {
   throw lastError;
 }
 
-// 清理文本为合法的 URL slug（仅保留小写字母、数字和连字符）
 function sanitizeSlug(rawText) {
   return String(rawText || '')
     .toLowerCase()
     .trim()
-    .replace(/\.md\$/i, '')
+    .replace(/\.md$/i, '')
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+\$/g, '');
+    .replace(/^-+|-+$/g, '');
 }
 
-// 读取并初始化标签池
 function loadTagsPool() {
   if (!fs.existsSync(TAGS_POOL_FILE)) {
     fs.writeFileSync(TAGS_POOL_FILE, JSON.stringify(DEFAULT_TAGS_POOL, null, 2), 'utf-8');
@@ -98,29 +96,21 @@ function loadTagsPool() {
   return JSON.parse(fs.readFileSync(TAGS_POOL_FILE, 'utf-8'));
 }
 
-// 调用 Gemini 生成 16:9 图片并保存（主备生图模型自动切换）
-async function generateAndSaveImage(prompt, outputPath) {
-  const imageResponse = await callModelWithRetry(
-    ['gemini-nano-banana-2.1', 'gemini-2.5-flash-image'],
-    {
-      contents: prompt,
-      config: {
-        responseModalities: ['IMAGE'],
-        imageConfig: {
-          aspectRatio: '16:9',
-        },
-      },
-    }
-  );
+// 创建临时占位图（复制图库中已有图片，确保手工替换前 Astro 构建不会报找不到文件错误）
+function createPlaceholderImage(outputPath) {
+  if (fs.existsSync(outputPath)) return;
 
-  const parts = imageResponse.candidates?.[0]?.content?.parts || [];
-  const imagePart = parts.find((part) => part.inlineData);
+  const existingFiles = fs.existsSync(IMAGE_DIR)
+    ? fs.readdirSync(IMAGE_DIR).filter((f) => /\.(jpe?g|png|webp)$/i.test(f))
+    : [];
 
-  if (!imagePart) {
-    throw new Error(`图片生成失败（${path.basename(outputPath)}），未返回有效图像数据。`);
+  if (existingFiles.length > 0) {
+    const preferred = existingFiles.find((f) => /\.jpe?g$/i.test(f)) || existingFiles[0];
+    fs.copyFileSync(path.join(IMAGE_DIR, preferred), outputPath);
+    console.log(`已生成占位图（待手工替换）: ${outputPath}`);
+  } else {
+    console.warn(`警告: ${IMAGE_DIR} 中暂无现有图片可作占位符，请尽快放入 ${outputPath}`);
   }
-
-  fs.writeFileSync(outputPath, Buffer.from(imagePart.inlineData.data, 'base64'));
 }
 
 async function run() {
@@ -137,7 +127,7 @@ async function run() {
 
   console.log(`开始处理标题: ${target.title}`);
 
-  // 2. 完整写作提示词
+  // 2. 完整写作提示词（保留全部 12 条 GEO/SEO 写作规范与 Frontmatter 模板）
   const articlePrompt = `
 Write a comprehensive, ~1,500-word English blog post in pure Markdown format based on the following title and strict rules:
 
@@ -149,9 +139,9 @@ Requirements:
 3. Clean Formatting (Zero Citations): Strictly forbid any form of inline citations, reference brackets (e.g., [1], [2], [source]), footnotes, or reference lists. Keep the Markdown completely clean.
 4. Filename / Slug: Generate a concise, keyword-rich lowercase hyphenated English URL slug (without the .md extension) for this post.
 5. Heading Hierarchy: Use H2 (##) and H3 (###) headings only. Never use H4 (####). Keep H3 headings concise so they never wrap onto multiple lines.
-6. Image Prompts & Placement: Decide the appropriate number of inline content images (typically 2 to 3) to illustrate key sections, plus 1 hero cover image. Provide detailed English image generation prompts in 16:9 aspect ratio for every image (well-known product brand logos or clean product labels/text may be shown where appropriate). Embed the inline images sequentially in the Markdown body using the exact path format:
-   ![Descriptive Alt Text](../../assets/images/gallery/{{SLUG}}-1.png)
-   ![Descriptive Alt Text](../../assets/images/gallery/{{SLUG}}-2.png)
+6. Image Prompts & Placement: Decide the appropriate number of inline content images (typically 2 to 3) to illustrate key sections, plus 1 hero cover image. Provide detailed English image generation prompts in 16:9 aspect ratio for every image (well-known product brand logos or clean product labels/text may be shown where appropriate). Embed the inline images sequentially in the Markdown body using the exact .jpg path format:
+   ![Descriptive Alt Text](../../assets/images/gallery/{{SLUG}}-1.jpg)
+   ![Descriptive Alt Text](../../assets/images/gallery/{{SLUG}}-2.jpg)
 7. Exact YAML Frontmatter Template: Start the Markdown file directly with this exact Frontmatter structure:
 ---
 title: "${target.title}"
@@ -161,17 +151,17 @@ description: "Write a ~30-word SEO description with the core keywords at the ver
 tags: ["tag-1", "tag-2", "tag-3"]
 category: "Bamboo Flooring"
 draft: false
-image: "../../assets/images/gallery/{{SLUG}}-hero.png"
+image: "../../assets/images/gallery/{{SLUG}}-hero.jpg"
 ---
 8. Writing Style & Banned Words: Focus on the title while adding practical industry context so it reads naturally and professionally. Zero AI traces, no math formulas, and strictly DO NOT use these words or phrases anywhere: "ultimate guide", "elevate", "transform", "today's", "in the world of", "in conclusion". Use precise vocabulary, varied sentence rhythm, high information density, concrete details, and clear logic.
 9. Title & Description SEO: Keep core keywords at the very beginning of the title and the ~30-word description.
-10. Hero Image Rule: The hero cover image ({{SLUG}}-hero.png) belongs ONLY in the Frontmatter "image" field and MUST NOT appear inside the article body.
+10. Hero Image Rule: The hero cover image ({{SLUG}}-hero.jpg) belongs ONLY in the Frontmatter "image" field and MUST NOT appear inside the article body.
 11. GEO Structure: Present clear facts, tabular parameters/cost breakdowns, and lead each section with the direct conclusion.
 12. SEO Tags & Tag Pool: Generate 3 to 5 lowercase hyphenated tags: include 1 core product category tag (e.g., bamboo-flooring), 1–2 process/attribute tags, and 1 application or comparison tag. Prioritize reusing tags from the existing tag pool below and avoid single-use ultra-long-tail tags. Only create a new tag if genuinely necessary, and list any newly created tags in the "newTags" field.
 Existing Tag Pool: ${tagsPool.join(', ')}
 `;
 
-  // 3. 调用 Gemini 生成结构化结果（主备三级模型自动切换：4-hydrogen -> 3.8-flash -> 2.5-flash）
+  // 3. 调用 Gemini 生成博文与图片提示词
   const textResponse = await callModelWithRetry(
     ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-2.5-flash'],
     {
@@ -214,7 +204,7 @@ Existing Tag Pool: ${tagsPool.join(', ')}
             },
             markdownContent: {
               type: 'STRING',
-              description: 'Complete clean Markdown file starting with YAML frontmatter and ~1500-word body, using {{SLUG}} placeholder in image paths.',
+              description: 'Complete clean Markdown file starting with YAML frontmatter and ~1500-word body, using {{SLUG}} placeholder in .jpg image paths.',
             },
           },
           required: ['slug', 'newTags', 'heroImagePrompt', 'inlineImages', 'markdownContent'],
@@ -225,37 +215,64 @@ Existing Tag Pool: ${tagsPool.join(', ')}
 
   const result = JSON.parse(textResponse.text);
 
-  // 4. 确定最终 slug 并替换 Markdown 中的占位符
+  // 4. 确定最终 slug 并替换 Markdown 中的图片路径占位符
   const slug = (target.slug ? sanitizeSlug(target.slug) : sanitizeSlug(result.slug)) || `post-${today}`;
   const finalMarkdown = result.markdownContent
     .replace(/^```markdown\n?/i, '')
     .replace(/^```\n?/i, '')
-    .replace(/\n?```$/i, '')
+    .replace(/\n?```\$/i, '')
     .replaceAll('{{SLUG}}', slug)
     .trim();
 
   console.log(`已生成关键词文件名: ${slug}.md`);
 
-  // 5. 生成并保存封面图 + 正文所有配图（16:9）
+  // 5. 创建临时占位图（确保文件名称已就位，方便你后续直接用同名文件覆盖）
   fs.mkdirSync(IMAGE_DIR, { recursive: true });
   fs.mkdirSync(BLOG_DIR, { recursive: true });
 
-  const heroImagePath = path.join(IMAGE_DIR, `${slug}-hero.png`);
-  console.log(`正在生成封面图: ${heroImagePath}`);
-  await generateAndSaveImage(result.heroImagePrompt, heroImagePath);
+  const heroFileName = `${slug}-hero.jpg`;
+  createPlaceholderImage(path.join(IMAGE_DIR, heroFileName));
 
   const inlineImages = Array.isArray(result.inlineImages) ? result.inlineImages : [];
   for (const img of inlineImages) {
-    const inlineImagePath = path.join(IMAGE_DIR, `${slug}-${img.index}.png`);
-    console.log(`正在生成正文配图 ${img.index}: ${inlineImagePath}`);
-    await generateAndSaveImage(img.prompt, inlineImagePath);
+    const inlineFileName = `${slug}-${img.index}.jpg`;
+    createPlaceholderImage(path.join(IMAGE_DIR, inlineFileName));
   }
 
   // 6. 保存 Markdown 博文文件
   const fullMdPath = path.join(BLOG_DIR, `${slug}.md`);
   fs.writeFileSync(fullMdPath, `${finalMarkdown}\n`, 'utf-8');
 
-  // 7. 如有新增标签，自动更新标签池文件 scripts/tags-pool.json
+  // 7. 将本次生图提示词与对应文件名写入 scripts/image-prompts.md 最顶部（方便复制）
+  const promptBlock = [
+    `## ${today} | ${target.title}`,
+    `- **博文文件**: \`${fullMdPath}\``,
+    `- **图片存放目录**: \`${IMAGE_DIR}/\``,
+    '',
+    `### 1. 封面图文件名: \`${heroFileName}\` (16:9)`,
+    '```text',
+    result.heroImagePrompt.trim(),
+    '```',
+    '',
+    ...inlineImages.flatMap((img) => [
+      `### ${img.index + 1}. 正文配图 ${img.index} 文件名: \`${slug}-${img.index}.jpg\` (16:9)`,
+      '```text',
+      img.prompt.trim(),
+      '```',
+      '',
+    ]),
+    '---',
+    '',
+  ].join('\n');
+
+  const existingPrompts = fs.existsSync(PROMPTS_LOG_FILE) ? fs.readFileSync(PROMPTS_LOG_FILE, 'utf-8') : '';
+  fs.writeFileSync(PROMPTS_LOG_FILE, `${promptBlock}${existingPrompts}`, 'utf-8');
+
+  console.log('\n================ 本次图片制作提示词（16:9） ================');
+  console.log(promptBlock);
+  console.log('============================================================\n');
+
+  // 8. 如有新增标签，自动更新标签池文件 scripts/tags-pool.json
   if (Array.isArray(result.newTags) && result.newTags.length > 0) {
     const cleanedNewTags = result.newTags
       .map((t) => sanitizeSlug(t))
@@ -268,7 +285,7 @@ Existing Tag Pool: ${tagsPool.join(', ')}
     }
   }
 
-  // 8. 将生成的 slug 和发布状态回写进 titles.json，并追加记录 URL
+  // 9. 将生成的 slug 和发布状态回写进 titles.json，并追加记录 URL
   target.slug = slug;
   target.published = true;
   fs.writeFileSync(TITLES_FILE, JSON.stringify(titles, null, 2), 'utf-8');
@@ -280,7 +297,7 @@ Existing Tag Pool: ${tagsPool.join(', ')}
   const safeTitle = target.title.replaceAll('"', '""');
   fs.appendFileSync(URL_LOG_FILE, `${today},"${safeTitle}",${slug},${generatedUrl}\n`, 'utf-8');
 
-  console.log(`全部完成！博文已生成，共 ${1 + inlineImages.length} 张 16:9 配图已保存，URL 已记录: ${generatedUrl}`);
+  console.log(`全部完成！博文已生成，共 ${1 + inlineImages.length} 组生图提示词已保存至 ${PROMPTS_LOG_FILE}，URL 已记录: ${generatedUrl}`);
 }
 
 run().catch((err) => {
