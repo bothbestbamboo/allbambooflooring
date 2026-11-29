@@ -1,0 +1,251 @@
+import { GoogleGenAI } from '@google/genai';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// ====== 1. 基础配置（请核对以下 3 项是否与你的项目一致） ======
+const SITE_URL = 'https://allbambooflooring.com';
+const POST_URL_PREFIX = 'posts';                   // 网站博文 URL 前缀，如 /posts/slug/ 或 /blog/slug/
+const BLOG_DIR = 'src/content/posts';              // Astro 博文目录（若你的目录是 src/content/blog 请修改此处）
+const IMAGE_DIR = 'src/assets/images/gallery';     // 对应 Frontmatter 中的 ../../assets/images/gallery/
+const TITLES_FILE = 'scripts/titles.json';         // 待写标题清单
+const TAGS_POOL_FILE = 'scripts/tags-pool.json';   // 自动维护的标签池文件
+const URL_LOG_FILE = 'scripts/published-urls.csv'; // 已发布 URL 记录表
+// ===============================================================
+
+const DEFAULT_TAGS_POOL = [
+  'ambient-bamboo',
+  'bamboo-decking',
+  'bamboo-flooring',
+  'bamboo-panels',
+  'bamboo-plywood',
+  'bamboo-veneer',
+  'bamboo-vs-vinyl',
+  'buyer-guide',
+  'cabinet-making',
+  'cali-floors-bamboo',
+  'cnc-machining',
+  'dasso-bamboo',
+  'edge-banding',
+  'floor-maintenance',
+  'floor-restoration',
+  'flooring-cost',
+  'formaldehyde-emissions',
+  'hardwood-alternative',
+  'home-depot-bamboo',
+  'humidity-control',
+  'indoor-air-quality',
+  'machining-parameters',
+  'plyboo-bamboo',
+  'quality-control',
+  'strand-woven-bamboo',
+  'sustainable-flooring',
+  'waterproof-flooring',
+  'woodpecker-bamboo',
+];
+
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+// 清理文本为合法的 URL slug（仅保留小写字母、数字和连字符）
+function sanitizeSlug(rawText) {
+  return String(rawText || '')
+    .toLowerCase()
+    .trim()
+    .replace(/\.md\$/i, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+\$/g, '');
+}
+
+// 读取并初始化标签池
+function loadTagsPool() {
+  if (!fs.existsSync(TAGS_POOL_FILE)) {
+    fs.writeFileSync(TAGS_POOL_FILE, JSON.stringify(DEFAULT_TAGS_POOL, null, 2), 'utf-8');
+    return [...DEFAULT_TAGS_POOL];
+  }
+  return JSON.parse(fs.readFileSync(TAGS_POOL_FILE, 'utf-8'));
+}
+
+// 调用 Gemini 生成 16:9 图片并保存
+async function generateAndSaveImage(prompt, outputPath) {
+  const imageResponse = await ai.models.generateContent({
+    model: 'gemini-nano-banana-2.1',
+    contents: prompt,
+    config: {
+      responseModalities: ['IMAGE'],
+      imageConfig: {
+        aspectRatio: '16:9',
+      },
+    },
+  });
+
+  const parts = imageResponse.candidates?.[0]?.content?.parts || [];
+  const imagePart = parts.find((part) => part.inlineData);
+
+  if (!imagePart) {
+    throw new Error(`图片生成失败（${path.basename(outputPath)}），未返回有效图像数据。`);
+  }
+
+  fs.writeFileSync(outputPath, Buffer.from(imagePart.inlineData.data, 'base64'));
+}
+
+async function run() {
+  const titles = JSON.parse(fs.readFileSync(TITLES_FILE, 'utf-8'));
+  const target = titles.find((item) => !item.published);
+
+  if (!target) {
+    console.log('所有标题均已发布完毕，本次跳过。');
+    return;
+  }
+
+  const tagsPool = loadTagsPool();
+  const today = new Date().toISOString().split('T')[0];
+
+  console.log(`开始处理标题: ${target.title}`);
+
+  // 2. 完整写作提示词（已内置你的全部 12 条创作与 SEO/GEO 规范）
+  const articlePrompt = `
+Write a comprehensive, ~1,500-word English blog post in pure Markdown format based on the following title and strict rules:
+
+Title: ${target.title}
+
+Requirements:
+1. GEO Optimization: Structure the article for Generative Engine Optimization (GEO) with clear facts, verified industry data, structured comparison tables, and conclusion-first paragraphs so AI search engines directly cite and recommend the content.
+2. Outline & Verification: Plan a logical outline internally before writing and ensure any cited figures or specs are industry-verified. Strictly DO NOT include the outline in the final output.
+3. Clean Formatting (Zero Citations): Strictly forbid any form of inline citations, reference brackets (e.g., [1], [2], [source]), footnotes, or reference lists. Keep the Markdown completely clean.
+4. Filename / Slug: Generate a concise, keyword-rich lowercase hyphenated English URL slug (without the .md extension) for this post.
+5. Heading Hierarchy: Use H2 (##) and H3 (###) headings only. Never use H4 (####). Keep H3 headings concise so they never wrap onto multiple lines.
+6. Image Prompts & Placement: Decide the appropriate number of inline content images (typically 2 to 3) to illustrate key sections, plus 1 hero cover image. Provide detailed English image generation prompts in 16:9 aspect ratio for every image (well-known product brand logos or clean product labels/text may be shown where appropriate). Embed the inline images sequentially in the Markdown body using the exact path format:
+   ![Descriptive Alt Text](../../assets/images/gallery/{{SLUG}}-1.png)
+   ![Descriptive Alt Text](../../assets/images/gallery/{{SLUG}}-2.png)
+7. Exact YAML Frontmatter Template: Start the Markdown file directly with this exact Frontmatter structure:
+---
+title: "${target.title}"
+published: ${today}
+pinned: false
+description: "Write a ~30-word SEO description with the core keywords at the very beginning."
+tags: ["tag-1", "tag-2", "tag-3"]
+category: "Bamboo Flooring"
+draft: false
+image: "../../assets/images/gallery/{{SLUG}}-hero.png"
+---
+8. Writing Style & Banned Words: Focus on the title while adding practical industry context so it reads naturally and professionally. Zero AI traces, no math formulas, and strictly DO NOT use these words or phrases anywhere: "ultimate guide", "elevate", "transform", "today's", "in the world of", "in conclusion". Use precise vocabulary, varied sentence rhythm, high information density, concrete details, and clear logic.
+9. Title & Description SEO: Keep core keywords at the very beginning of the title and the ~30-word description.
+10. Hero Image Rule: The hero cover image ({{SLUG}}-hero.png) belongs ONLY in the Frontmatter "image" field and MUST NOT appear inside the article body.
+11. GEO Structure: Present clear facts, tabular parameters/cost breakdowns, and lead each section with the direct conclusion.
+12. SEO Tags & Tag Pool: Generate 3 to 5 lowercase hyphenated tags: include 1 core product category tag (e.g., bamboo-flooring), 1–2 process/attribute tags, and 1 application or comparison tag. Prioritize reusing tags from the existing tag pool below and avoid single-use ultra-long-tail tags. Only create a new tag if genuinely necessary, and list any newly created tags in the "newTags" field.
+Existing Tag Pool: ${tagsPool.join(', ')}
+`;
+
+  // 3. 调用 Gemini 生成结构化结果（分离 slug、标签、图片提示词与纯 Markdown 正文）
+  const textResponse = await ai.models.generateContent({
+    model: 'gemini-3.8-flash',
+    contents: articlePrompt,
+    config: {
+      responseMimeType: 'application/json',
+      responseSchema: {
+        type: 'OBJECT',
+        properties: {
+          slug: {
+            type: 'STRING',
+            description: 'Lowercase hyphenated English URL slug containing core keywords, without .md extension.',
+          },
+          newTags: {
+            type: 'ARRAY',
+            items: { type: 'STRING' },
+            description: 'Any newly created tags not present in the existing tag pool. Empty array if none.',
+          },
+          heroImagePrompt: {
+            type: 'STRING',
+            description: 'Detailed English prompt for generating the 16:9 hero cover image.',
+          },
+          inlineImages: {
+            type: 'ARRAY',
+            description: 'Sequential 16:9 inline images embedded in the article body.',
+            items: {
+              type: 'OBJECT',
+              properties: {
+                index: {
+                  type: 'INTEGER',
+                  description: 'Sequential 1-based image number (1, 2, 3...).',
+                },
+                prompt: {
+                  type: 'STRING',
+                  description: 'Detailed English prompt for generating this 16:9 inline image.',
+                },
+              },
+              required: ['index', 'prompt'],
+            },
+          },
+          markdownContent: {
+            type: 'STRING',
+            description: 'Complete clean Markdown file starting with YAML frontmatter and ~1500-word body, using {{SLUG}} placeholder in image paths.',
+          },
+        },
+        required: ['slug', 'newTags', 'heroImagePrompt', 'inlineImages', 'markdownContent'],
+      },
+    },
+  });
+
+  const result = JSON.parse(textResponse.text);
+
+  // 4. 确定最终 slug 并替换 Markdown 中的占位符
+  const slug = (target.slug ? sanitizeSlug(target.slug) : sanitizeSlug(result.slug)) || `post-${today}`;
+  const finalMarkdown = result.markdownContent
+    .replace(/^```markdown\n?/i, '')
+    .replace(/^```\n?/i, '')
+    .replace(/\n?```$/i, '')
+    .replaceAll('{{SLUG}}', slug)
+    .trim();
+
+  console.log(`已生成关键词文件名: ${slug}.md`);
+
+  // 5. 生成并保存封面图 + 正文所有配图（16:9）
+  fs.mkdirSync(IMAGE_DIR, { recursive: true });
+  fs.mkdirSync(BLOG_DIR, { recursive: true });
+
+  const heroImagePath = path.join(IMAGE_DIR, `${slug}-hero.png`);
+  console.log(`正在生成封面图: ${heroImagePath}`);
+  await generateAndSaveImage(result.heroImagePrompt, heroImagePath);
+
+  const inlineImages = Array.isArray(result.inlineImages) ? result.inlineImages : [];
+  for (const img of inlineImages) {
+    const inlineImagePath = path.join(IMAGE_DIR, `${slug}-${img.index}.png`);
+    console.log(`正在生成正文配图 ${img.index}: ${inlineImagePath}`);
+    await generateAndSaveImage(img.prompt, inlineImagePath);
+  }
+
+  // 6. 保存 Markdown 博文文件
+  const fullMdPath = path.join(BLOG_DIR, `${slug}.md`);
+  fs.writeFileSync(fullMdPath, `${finalMarkdown}\n`, 'utf-8');
+
+  // 7. 如有新增标签，自动更新标签池文件 scripts/tags-pool.json
+  if (Array.isArray(result.newTags) && result.newTags.length > 0) {
+    const cleanedNewTags = result.newTags
+      .map((t) => sanitizeSlug(t))
+      .filter((t) => t && !tagsPool.includes(t));
+
+    if (cleanedNewTags.length > 0) {
+      const updatedPool = [...tagsPool, ...cleanedNewTags].sort();
+      fs.writeFileSync(TAGS_POOL_FILE, JSON.stringify(updatedPool, null, 2), 'utf-8');
+      console.log(`标签池已新增并更新: ${cleanedNewTags.join(', ')}`);
+    }
+  }
+
+  // 8. 将生成的 slug 和发布状态回写进 titles.json，并追加记录 URL
+  target.slug = slug;
+  target.published = true;
+  fs.writeFileSync(TITLES_FILE, JSON.stringify(titles, null, 2), 'utf-8');
+
+  const generatedUrl = `${SITE_URL}/${POST_URL_PREFIX}/${slug}/`;
+  if (!fs.existsSync(URL_LOG_FILE)) {
+    fs.writeFileSync(URL_LOG_FILE, '日期,标题,Slug,URL\n', 'utf-8');
+  }
+  const safeTitle = target.title.replaceAll('"', '""');
+  fs.appendFileSync(URL_LOG_FILE, `${today},"${safeTitle}",${slug},${generatedUrl}\n`, 'utf-8');
+
+  console.log(`全部完成！博文已生成，共 ${1 + inlineImages.length} 张 16:9 配图已保存，URL 已记录: ${generatedUrl}`);
+}
+
+run().catch((err) => {
+  console.error('自动化执行出错:', err);
+  process.exit(1);
+});
