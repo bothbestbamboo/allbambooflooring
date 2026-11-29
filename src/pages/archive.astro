@@ -12,14 +12,23 @@ const tagParam = url.searchParams.get("tag");
 
 // 2. 如果存在旧的 category 参数，重定向到新的干净路径
 if (categoryParam) {
-  const formattedCategory = categoryParam.trim().replace(/\s+/g, "-").toLowerCase();
-  return Astro.redirect(`/archive/category/${encodeURIComponent(formattedCategory)}/`, 301);
+	const formattedCategory = categoryParam
+		.trim()
+		.replace(/\s+/g, "-")
+		.toLowerCase();
+	return Astro.redirect(
+		`/archive/category/${encodeURIComponent(formattedCategory)}/`,
+		301,
+	);
 }
 
 // 3. 如果存在旧的 tag 参数，重定向到新的干净路径
 if (tagParam) {
-  const formattedTag = tagParam.trim().replace(/\s+/g, "-").toLowerCase();
-  return Astro.redirect(`/archive/tag/${encodeURIComponent(formattedTag)}/`, 301);
+	const formattedTag = tagParam.trim().replace(/\s+/g, "-").toLowerCase();
+	return Astro.redirect(
+		`/archive/tag/${encodeURIComponent(formattedTag)}/`,
+		301,
+	);
 }
 
 // 4. 如果没有查询参数，正常渲染页面

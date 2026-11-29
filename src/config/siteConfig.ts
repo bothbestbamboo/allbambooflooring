@@ -24,7 +24,7 @@ export const siteConfig: SiteConfig = {
 		"bamboo plywood",
 		"strand woven bamboo",
 		"china bamboo factory",
-		"bamboo manufacturer"
+		"bamboo manufacturer",
 	],
 
 	// 主题色 (保持原本的翠绿色，很符合竹子主题)

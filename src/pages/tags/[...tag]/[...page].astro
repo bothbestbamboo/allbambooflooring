@@ -12,8 +12,8 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 	// 2. 提取所有标签并去重（忽略大小写）
 	const uniqueTags = new Map<string, string>();
-	allBlogPosts.forEach(post => {
-		post.data.tags?.forEach(tag => {
+	allBlogPosts.forEach((post) => {
+		post.data.tags?.forEach((tag) => {
 			const original = tag.trim();
 			const lower = original.toLowerCase();
 			if (!uniqueTags.has(lower)) {
@@ -25,8 +25,8 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 	return allTags.flatMap(([lowerTag, originalTag]) => {
 		// 3. 过滤当前标签的文章（保持排序）
-		const filteredPosts = allBlogPosts.filter(post => 
-			post.data.tags?.some(t => t.trim().toLowerCase() === lowerTag)
+		const filteredPosts = allBlogPosts.filter((post) =>
+			post.data.tags?.some((t) => t.trim().toLowerCase() === lowerTag),
 		);
 
 		const pageSize = siteConfig.pagination.postsPerPage;

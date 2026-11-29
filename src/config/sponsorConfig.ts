@@ -62,8 +62,7 @@ export const sponsorConfig: SponsorConfig = {
 		// 示例：已实名打赏者
 		{
 			name: "夏叶",
-			avatar:
-				"",
+			avatar: "",
 			amount: "¥50",
 			date: "2025-10-01",
 		},

@@ -16,8 +16,8 @@ async function getRawSortedPosts() {
 
 		// 如果置顶状态相同，则按发布日期排序
 		const dateA = new Date(a.data.published).getTime();
-const dateB = new Date(b.data.published).getTime();
-return dateB - dateA; 
+		const dateB = new Date(b.data.published).getTime();
+		return dateB - dateA;
 	});
 	return sorted;
 }

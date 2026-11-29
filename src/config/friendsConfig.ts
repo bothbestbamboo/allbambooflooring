@@ -24,8 +24,7 @@ export const friendsPageConfig: FriendsPageConfig = {
 export const friendsConfig: FriendLink[] = [
 	{
 		title: "bamboo flooring",
-		imgurl:
-			"/gallery/flooring.jpg",
+		imgurl: "/gallery/flooring.jpg",
 		desc: "Bamboo flooring has a very wide varieties, including solid, engineered, strand woven, click lock, click strand, heating, hand scraped, brushed, distressed, industrial parquet and flooring accessories.",
 		siteurl: "https://www.bambooindustry.com/product/flooring/",
 		tags: ["Flooring"],

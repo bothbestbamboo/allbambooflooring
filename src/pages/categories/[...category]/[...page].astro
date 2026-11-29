@@ -10,10 +10,10 @@ import { getSortedPosts } from "@/utils/content-utils";
 export const getStaticPaths = (async ({ paginate }) => {
 	// 1. 获取已经完美排序好（置顶优先 > 时间倒序）的所有文章
 	const allBlogPosts = await getSortedPosts();
-	
+
 	// 2. 提取所有分类并去重（忽略大小写）
 	const uniqueCategories = new Map<string, string>();
-	allBlogPosts.forEach(post => {
+	allBlogPosts.forEach((post) => {
 		if (post.data.category) {
 			const original = post.data.category.trim();
 			const lower = original.toLowerCase();
@@ -22,13 +22,13 @@ export const getStaticPaths = (async ({ paginate }) => {
 			}
 		}
 	});
-	const allCategories = Array.from(uniqueCategories.entries()); 
+	const allCategories = Array.from(uniqueCategories.entries());
 
 	// 3. 为每个分类生成分页页面
 	return allCategories.flatMap(([lowerCat, originalCat]) => {
 		// 4. 从排好序的列表中过滤出当前分类的文章（自然保持原有顺序）
-		const filteredPosts = allBlogPosts.filter(post => 
-			post.data.category?.trim().toLowerCase() === lowerCat
+		const filteredPosts = allBlogPosts.filter(
+			(post) => post.data.category?.trim().toLowerCase() === lowerCat,
 		);
 
 		const pageSize = siteConfig.pagination.postsPerPage;

@@ -5,7 +5,8 @@ export const announcementConfig: AnnouncementConfig = {
 	title: "Profile",
 
 	// 公告内容
-	content: "Bothbest is a professional factory of bamboo flooring in China, dedicated to manufacturing and exporting premium solid and engineered bamboo products worldwide. ",
+	content:
+		"Bothbest is a professional factory of bamboo flooring in China, dedicated to manufacturing and exporting premium solid and engineered bamboo products worldwide. ",
 
 	// 是否允许用户关闭公告
 	closable: true,

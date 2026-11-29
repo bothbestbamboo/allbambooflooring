@@ -46,9 +46,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			"assets/images/DesktopWallpaper/bamboo-wallpaper-3.jpg",
 			"assets/images/DesktopWallpaper/bamboo-wallpaper-4.jpg",
 		],
-		mobile: [
-			"assets/images/MobileWallpaper/m-bamboo-wallpaper.jpg",
-		],
+		mobile: ["assets/images/MobileWallpaper/m-bamboo-wallpaper.jpg"],
 		playerUrl: [
 			"https://www.image2url.com/r2/default/videos/1781765166391-f2ba6648-1597-40e0-9f0a-6768ae39e574.mp4",
 		],

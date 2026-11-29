@@ -53,7 +53,7 @@ export function getCategoryUrl(category: string | null): string {
 		category.trim().toLowerCase() === i18n(I18nKey.uncategorized).toLowerCase()
 	)
 		return url("/archive/?uncategorized=true"); // 未分类的可以保留查询参数，或者也做成路径
-	
+
 	// 改为路径格式: /archive/category/xxx/
 	const formattedCategory = category.trim().replace(/\s+/g, "-").toLowerCase();
 	return url(`/archive/category/${encodeURIComponent(formattedCategory)}/`);

@@ -18,7 +18,8 @@ export const galleryConfig: GalleryConfig = {
 		{
 			id: "factory-tour",
 			name: "Factory Tour",
-			description: "Take a look inside our advanced production lines, quality control labs, and massive warehouse facilities in China.",
+			description:
+				"Take a look inside our advanced production lines, quality control labs, and massive warehouse facilities in China.",
 			location: "China Factory",
 			date: "2026-01-01",
 			tags: ["Manufacturing", "Quality Control", "Warehouse"],
@@ -26,7 +27,8 @@ export const galleryConfig: GalleryConfig = {
 		{
 			id: "product-showcase",
 			name: "Product Showcase",
-			description: "High-resolution details of our premium strand-woven bamboo flooring, plywood, and outdoor decking.",
+			description:
+				"High-resolution details of our premium strand-woven bamboo flooring, plywood, and outdoor decking.",
 			location: "Showroom",
 			date: "2026-02-01",
 			tags: ["Strand Woven", "Bamboo Plywood", "Outdoor Decking"],
@@ -34,7 +36,8 @@ export const galleryConfig: GalleryConfig = {
 		{
 			id: "global-projects",
 			name: "Global Projects & Exhibitions",
-			description: "Meet our team at international building material exhibitions and explore our completed projects worldwide.",
+			description:
+				"Meet our team at international building material exhibitions and explore our completed projects worldwide.",
 			location: "Global",
 			date: "2026-03-01",
 			tags: ["Exhibition", "Commercial Projects", "Global Partners"],

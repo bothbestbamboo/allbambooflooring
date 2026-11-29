@@ -373,7 +373,8 @@ export const en: Translation = {
 
 	// Gallery Page - **这部分已为你全面替换为工厂/展厅话术**
 	[Key.gallery]: "Media Gallery",
-	[Key.galleryDescription]: "Explore Bothbest's manufacturing capabilities, product details, and global partnerships through our visual journey.",
+	[Key.galleryDescription]:
+		"Explore Bothbest's manufacturing capabilities, product details, and global partnerships through our visual journey.",
 	[Key.galleryPhotos]: "photos",
 	[Key.galleryAlbums]: "albums",
 	[Key.galleryNoAlbums]: "No albums available.",

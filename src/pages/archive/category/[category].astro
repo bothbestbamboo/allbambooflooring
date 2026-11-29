@@ -1,32 +1,42 @@
 ---
-import { getCollection } from 'astro:content';
-import MainGridLayout from '@layouts/MainGridLayout.astro';
-import PostCard from '@/components/layout/PostCard.astro'; 
-import { getPostUrlBySlug } from '@/utils/url-utils';
+import { getCollection } from "astro:content";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import PostCard from "@/components/layout/PostCard.astro";
+import { getPostUrlBySlug } from "@/utils/url-utils";
 
 export async function getStaticPaths() {
-  const allPosts = await getCollection('posts'); 
-  
-  const allCategories = [...new Set(allPosts.flatMap(post => 
-    post.data.category ? (Array.isArray(post.data.category) ? post.data.category : [post.data.category]) : []
-  ))];
+	const allPosts = await getCollection("posts");
 
-  return allCategories.map((category) => {
-    const slug = category.replace(/\s+/g, "-").toLowerCase();
-    return {
-      params: { category: slug },
-      props: { originalCategory: category },
-    };
-  });
+	const allCategories = [
+		...new Set(
+			allPosts.flatMap((post) =>
+				post.data.category
+					? Array.isArray(post.data.category)
+						? post.data.category
+						: [post.data.category]
+					: [],
+			),
+		),
+	];
+
+	return allCategories.map((category) => {
+		const slug = category.replace(/\s+/g, "-").toLowerCase();
+		return {
+			params: { category: slug },
+			props: { originalCategory: category },
+		};
+	});
 }
 
 const { originalCategory } = Astro.props;
 
-const allPosts = await getCollection('posts'); 
-const filteredPosts = allPosts.filter(post => {
-  if (!post.data.category) return false;
-  const categories = Array.isArray(post.data.category) ? post.data.category : [post.data.category];
-  return categories.includes(originalCategory);
+const allPosts = await getCollection("posts");
+const filteredPosts = allPosts.filter((post) => {
+	if (!post.data.category) return false;
+	const categories = Array.isArray(post.data.category)
+		? post.data.category
+		: [post.data.category];
+	return categories.includes(originalCategory);
 });
 ---
 
