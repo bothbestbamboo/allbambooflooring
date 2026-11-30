@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 // ====== 1. 基础配置 ======
-const SITE_URL = 'https://allbambooflooring.com';
+const SITE_URL = '[https://allbambooflooring.com](https://allbambooflooring.com)';
 const POST_URL_PREFIX = 'posts';                   // 网站博文 URL 前缀
 const BLOG_DIR = 'src/content/posts';              // Astro 博文目录
 const IMAGE_DIR = 'src/assets/images/gallery';     // 图片保存目录
@@ -44,19 +44,38 @@ const DEFAULT_TAGS_POOL = [
   'woodpecker-bamboo',
 ];
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const HIGH_THINKING_MODELS = new Set(['gemini-4-hydrogen', 'gemini-3.8-flash']);
+
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+  httpOptions: { timeout: 150000 }, // 150 秒超时，适配 HIGH 思考等级与长文生成
+});
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// 带自动重试与多模型切换的 Gemini 调用封装
-async function callModelWithRetry(models, params, maxRetries = 2) {
+// 带自动重试与多模型切换的 Gemini 调用封装（gemini-4-hydrogen 与 gemini-3.8-flash 显式开启 HIGH 思考等级）
+async function callModelWithRetry(models, params, maxRetries = 3) {
   let lastError;
   for (const model of models) {
+    const isHighThinking = HIGH_THINKING_MODELS.has(model);
+    const requestConfig = {
+      ...(params.config || {}),
+      maxOutputTokens: 16384,
+    };
+
+    if (isHighThinking) {
+      requestConfig.thinkingConfig = {
+        thinkingLevel: 'HIGH',
+      };
+    }
+
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       try {
-        console.log(`正在调用模型: ${model} (第 ${attempt}/${maxRetries} 次)...`);
+        const thinkingTag = isHighThinking ? ' [思考等级: HIGH]' : '';
+        console.log(`正在调用模型: ${model}${thinkingTag} (第 ${attempt}/${maxRetries} 次)...`);
         return await ai.models.generateContent({
           model,
-          ...params,
+          contents: params.contents,
+          config: requestConfig,
         });
       } catch (err) {
         lastError = err;
@@ -64,13 +83,19 @@ async function callModelWithRetry(models, params, maxRetries = 2) {
         const isTemporary =
           err?.status === 503 ||
           err?.status === 429 ||
+          err?.name === 'AbortError' ||
           msg.includes('503') ||
+          msg.includes('429') ||
           msg.includes('UNAVAILABLE') ||
-          msg.includes('high demand');
+          msg.includes('high demand') ||
+          msg.includes('timeout') ||
+          msg.includes('ETIMEDOUT') ||
+          msg.includes('ECONNRESET') ||
+          msg.includes('fetch failed');
         if (!isTemporary) {
           throw err;
         }
-        console.warn(`模型 ${model} 繁忙 (503/429)，8 秒后重试...`);
+        console.warn(`模型 ${model} 繁忙或网络波动 (${msg.slice(0, 120)})，8 秒后重试...`);
         await sleep(8000);
       }
     }
@@ -254,7 +279,16 @@ Existing Tag Pool: ${tagsPool.join(', ')}
     }
   );
 
-  const result = JSON.parse(textResponse.text);
+  // 过滤思考摘要片段，确保仅解析最终 JSON 输出
+  const parts = textResponse?.candidates?.[0]?.content?.parts || [];
+  const rawJsonText =
+    parts
+      .filter((part) => !part.thought)
+      .map((part) => part.text || '')
+      .join('')
+      .trim() || String(textResponse.text || '').trim();
+
+  const result = JSON.parse(rawJsonText);
 
   // 4. 确定最终 slug 并替换 Markdown 中的图片路径占位符
   const slug = (target.slug ? sanitizeSlug(target.slug) : sanitizeSlug(result.slug)) || `post-${today}`;
