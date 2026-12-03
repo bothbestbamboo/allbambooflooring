@@ -1,3 +1,29 @@
+## 2026-12-03 | Lumber Liquidators Bamboo: Bargain or Buyer's Remorse? An Unfiltered Review
+- **博文文件**: `src/content/posts/lumber-liquidators-bamboo-review.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `gemini-4-hydrogen`
+
+### 1. 封面图文件名: `lumber-liquidators-bamboo-review-hero.jpg` (16:9)
+```text
+Wide-angle 16:9 architectural interior photograph of a sunlit modern living room featuring newly installed natural strand-woven bamboo flooring, two opened cardboard boxes of Morning Star bamboo planks resting near the wall, a digital pinless moisture meter and rubber mallet on a protective mat, crisp natural daylight, realistic editorial photography.
+```
+
+### 2. 正文配图 1 文件名: `lumber-liquidators-bamboo-review-1.jpg` (16:9)
+```text
+Detailed 16:9 studio macro photograph comparing two bamboo flooring cross-sections side by side on a neutral concrete workbench: a solid 9/16-inch strand-woven bamboo plank with tongue-and-groove milling on the left, and an engineered click-lock bamboo plank with an HDF core and thin bamboo wear layer on the right, sharp lighting showing compressed fiber density and lock profile.
+```
+
+### 3. 正文配图 2 文件名: `lumber-liquidators-bamboo-review-2.jpg` (16:9)
+```text
+Realistic 16:9 jobsite photograph of a flooring installer wearing knee pads, holding a digital pinless moisture meter against acclimated strand-woven bamboo flooring planks next to a 6-foot aluminum straightedge lying flat across a clean plywood subfloor, bright indoor work lighting.
+```
+
+### 4. 正文配图 3 文件名: `lumber-liquidators-bamboo-review-3.jpg` (16:9)
+```text
+Realistic 16:9 interior photograph of a finished residential hallway and dining room with carbonized strand-woven bamboo flooring, showing tight seamless plank joints, a color-matched bamboo T-molding transition at the doorway, and a small digital room hygrometer displaying 45 percent humidity on a wooden console table.
+```
+
+---
 ## 2026-11-30 | Pet-Safe, Baby-Safe, Allergy-Safe: Choosing Bamboo for a Sensitive Household
 - **博文文件**: `src/content/posts/pet-safe-baby-safe-allergy-safe-bamboo-flooring.md`
 - **图片存放目录**: `src/assets/images/gallery/`
