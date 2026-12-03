@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 // ====== 1. 基础配置 ======
-const SITE_URL = '[https://allbambooflooring.com](https://allbambooflooring.com)';
+const SITE_URL = 'https://allbambooflooring.com';
 const POST_URL_PREFIX = 'posts';                   // 网站博文 URL 前缀
 const BLOG_DIR = 'src/content/posts';              // Astro 博文目录
 const IMAGE_DIR = 'src/assets/images/gallery';     // 图片保存目录
@@ -44,64 +44,245 @@ const DEFAULT_TAGS_POOL = [
   'woodpecker-bamboo',
 ];
 
-const HIGH_THINKING_MODELS = new Set(['gemini-4-hydrogen', 'gemini-3.8-flash']);
+// 模型优先级队列：主力 gemini-4-hydrogen (HIGH) -> 次选 gemini-3.8-flash (HIGH) -> 兜底 deepseek-flash
+const MODEL_CHAIN = [
+  { provider: 'gemini', model: 'gemini-4-hydrogen', retries: 3, thinkingLevel: 'HIGH' },
+  { provider: 'gemini', model: 'gemini-3.8-flash', retries: 3, thinkingLevel: 'HIGH' },
+  { provider: 'deepseek', model: 'deepseek-flash', retries: 3 },
+];
+
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
+const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY || '';
 
 const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
+  apiKey: GEMINI_API_KEY,
   httpOptions: { timeout: 150000 }, // 150 秒超时，适配 HIGH 思考等级与长文生成
 });
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// 带自动重试与多模型切换的 Gemini 调用封装（gemini-4-hydrogen 与 gemini-3.8-flash 显式开启 HIGH 思考等级）
-async function callModelWithRetry(models, params, maxRetries = 3) {
-  let lastError;
-  for (const model of models) {
-    const isHighThinking = HIGH_THINKING_MODELS.has(model);
-    const requestConfig = {
-      ...(params.config || {}),
-      maxOutputTokens: 16384,
-    };
+const DEEPSEEK_JSON_INSTRUCTION = `
+Return ONLY one valid JSON object (no Markdown code fences, no commentary) with exactly this structure:
+{
+  "slug": "lowercase-hyphenated-english-url-slug-without-.md",
+  "newTags": ["any-new-tags-not-in-existing-pool"],
+  "heroImagePrompt": "detailed English prompt for a 16:9 hero cover image",
+  "inlineImages": [
+    { "index": 1, "prompt": "detailed English prompt for the first 16:9 inline image" }
+  ],
+  "markdownContent": "complete Markdown file starting with YAML frontmatter and the full article body; use {{SLUG}} placeholder in all .jpg image paths"
+}
+All fields are required. Ensure JSON strings are properly escaped, especially newlines inside markdownContent.
+`;
 
-    if (isHighThinking) {
-      requestConfig.thinkingConfig = {
-        thinkingLevel: 'HIGH',
-      };
-    }
+function getErrorStatus(err) {
+  return err?.status ?? err?.response?.status ?? err?.code;
+}
 
-    for (let attempt = 1; attempt <= maxRetries; attempt++) {
-      try {
-        const thinkingTag = isHighThinking ? ' [思考等级: HIGH]' : '';
-        console.log(`正在调用模型: ${model}${thinkingTag} (第 ${attempt}/${maxRetries} 次)...`);
-        return await ai.models.generateContent({
-          model,
-          contents: params.contents,
-          config: requestConfig,
-        });
-      } catch (err) {
-        lastError = err;
-        const msg = String(err?.message || '');
-        const isTemporary =
-          err?.status === 503 ||
-          err?.status === 429 ||
-          err?.name === 'AbortError' ||
-          msg.includes('503') ||
-          msg.includes('429') ||
-          msg.includes('UNAVAILABLE') ||
-          msg.includes('high demand') ||
-          msg.includes('timeout') ||
-          msg.includes('ETIMEDOUT') ||
-          msg.includes('ECONNRESET') ||
-          msg.includes('fetch failed');
-        if (!isTemporary) {
-          throw err;
-        }
-        console.warn(`模型 ${model} 繁忙或网络波动 (${msg.slice(0, 120)})，8 秒后重试...`);
-        await sleep(8000);
-      }
-    }
-    console.warn(`模型 ${model} 持续拥堵，自动切换至下一个备用模型...`);
+function isTemporaryError(err) {
+  const status = Number(getErrorStatus(err));
+  const msg = String(err?.message || err || '');
+  if ([429, 500, 502, 503, 504].includes(status)) return true;
+  return [
+    '503',
+    '429',
+    '500',
+    '502',
+    '504',
+    'UNAVAILABLE',
+    'high demand',
+    'timeout',
+    'ETIMEDOUT',
+    'ECONNRESET',
+    'fetch failed',
+    'rate limit',
+    'overloaded',
+  ].some((s) => msg.toLowerCase().includes(s.toLowerCase()));
+}
+
+function extractGeminiText(textResponse) {
+  const parts = textResponse?.candidates?.[0]?.content?.parts || [];
+  const text = parts
+    .filter((part) => !part.thought)
+    .map((part) => part.text || '')
+    .join('')
+    .trim() || String(textResponse?.text || '').trim();
+
+  if (!text) {
+    throw new Error('Gemini 返回内容为空');
   }
+  return text;
+}
+
+async function callGeminiWithRetry(model, params, maxRetries = 3, thinkingLevel) {
+  let lastError;
+
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    try {
+      const requestConfig = {
+        ...(params.config || {}),
+        maxOutputTokens: params.config?.maxOutputTokens ?? 16384,
+      };
+
+      if (thinkingLevel) {
+        requestConfig.thinkingConfig = { thinkingLevel };
+      }
+
+      console.log(
+        `正在调用模型: ${model}${thinkingLevel ? ` [思考等级: ${thinkingLevel}]` : ''} (第 ${attempt}/${maxRetries} 次)...`
+      );
+
+      const textResponse = await ai.models.generateContent({
+        model,
+        contents: params.contents,
+        config: requestConfig,
+      });
+
+      return extractGeminiText(textResponse);
+    } catch (err) {
+      lastError = err;
+      const temporary = isTemporaryError(err);
+
+      console.warn(
+        `模型 ${model} 第 ${attempt}/${maxRetries} 次失败：${String(err?.message || err).slice(0, 180)}`
+      );
+
+      if (!temporary) {
+        console.warn(`模型 ${model} 返回不可重试错误，直接切换下一模型。`);
+        break;
+      }
+
+      if (attempt >= maxRetries) break;
+
+      const waitMs = Math.min(1000 * 2 ** (attempt - 1), 30000) + Math.floor(Math.random() * 500);
+      console.warn(`将在 ${waitMs} ms 后重试...`);
+      await sleep(waitMs);
+    }
+  }
+
   throw lastError;
+}
+
+async function callDeepSeekWithRetry(model, prompt, maxRetries = 3) {
+  if (!DEEPSEEK_API_KEY) {
+    throw new Error('缺少环境变量 DEEPSEEK_API_KEY');
+  }
+
+  const deepSeekPrompt = `${prompt}\n\n${DEEPSEEK_JSON_INSTRUCTION}`;
+  let lastError;
+
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    try {
+      console.log(`正在调用模型: ${model} (第 ${attempt}/${maxRetries} 次)...`);
+
+      const response = await fetch('https://api.deepseek.com/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+        },
+        body: JSON.stringify({
+          model,
+          messages: [
+            {
+              role: 'system',
+              content:
+                'You are a senior B2B bamboo flooring and engineered bamboo panel specialist. Return only valid JSON as requested.',
+            },
+            { role: 'user', content: deepSeekPrompt },
+          ],
+          temperature: 0.7,
+          max_tokens: 8192,
+          response_format: { type: 'json_object' },
+        }),
+        signal: AbortSignal.timeout(150000),
+      });
+
+      if (!response.ok) {
+        const errText = await response.text();
+        const err = new Error(`DeepSeek HTTP ${response.status}: ${errText.slice(0, 300)}`);
+        err.status = response.status;
+        throw err;
+      }
+
+      const data = await response.json();
+      const text = data?.choices?.[0]?.message?.content?.trim();
+
+      if (!text) {
+        throw new Error('DeepSeek 返回内容为空');
+      }
+
+      return text;
+    } catch (err) {
+      lastError = err;
+      const temporary = isTemporaryError(err);
+
+      console.warn(
+        `模型 ${model} 第 ${attempt}/${maxRetries} 次失败：${String(err?.message || err).slice(0, 180)}`
+      );
+
+      if (!temporary) {
+        console.warn(`模型 ${model} 返回不可重试错误，直接切换下一模型。`);
+        break;
+      }
+
+      if (attempt >= maxRetries) break;
+
+      const waitMs = Math.min(1000 * 2 ** (attempt - 1), 30000) + Math.floor(Math.random() * 500);
+      console.warn(`将在 ${waitMs} ms 后重试...`);
+      await sleep(waitMs);
+    }
+  }
+
+  throw lastError;
+}
+
+async function generateArticleWithFallback(params) {
+  let lastError;
+
+  for (const tier of MODEL_CHAIN) {
+    try {
+      if (tier.provider === 'gemini') {
+        const rawText = await callGeminiWithRetry(
+          tier.model,
+          params,
+          tier.retries,
+          tier.thinkingLevel
+        );
+        return { rawText, usedModel: tier.model };
+      }
+
+      if (tier.provider === 'deepseek') {
+        const rawText = await callDeepSeekWithRetry(tier.model, params.contents, tier.retries);
+        return { rawText, usedModel: tier.model };
+      }
+
+      throw new Error(`未知模型提供方: ${tier.provider}`);
+    } catch (err) {
+      lastError = err;
+      console.warn(`模型 ${tier.model} 持续失败，自动切换至下一个备用模型...`);
+    }
+  }
+
+  throw lastError || new Error('所有模型均调用失败');
+}
+
+function parseJsonResponse(rawText) {
+  let text = String(rawText || '').trim();
+
+  text = text
+    .replace(/^```(?:json|markdown|md)?\s*\n?/i, '')
+    .replace(/\n?```\s*$/i, '')
+    .trim();
+
+  const firstBrace = text.indexOf('{');
+  const lastBrace = text.lastIndexOf('}');
+
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    text = text.slice(firstBrace, lastBrace + 1);
+  }
+
+  return JSON.parse(text);
 }
 
 function sanitizeSlug(rawText) {
@@ -227,75 +408,65 @@ image: "../../assets/images/gallery/{{SLUG}}-hero.jpg"
 Existing Tag Pool: ${tagsPool.join(', ')}
 `;
 
-  // 3. 调用 Gemini 生成博文与图片提示词
-  const textResponse = await callModelWithRetry(
-    ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-2.5-flash'],
-    {
-      contents: articlePrompt,
-      config: {
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: 'OBJECT',
-          properties: {
-            slug: {
-              type: 'STRING',
-              description: 'Lowercase hyphenated English URL slug containing core keywords, without .md extension.',
-            },
-            newTags: {
-              type: 'ARRAY',
-              items: { type: 'STRING' },
-              description: 'Any newly created tags not present in the existing tag pool. Empty array if none.',
-            },
-            heroImagePrompt: {
-              type: 'STRING',
-              description: 'Detailed English prompt for generating the 16:9 hero cover image.',
-            },
-            inlineImages: {
-              type: 'ARRAY',
-              description: 'Sequential 16:9 inline images embedded in the article body.',
-              items: {
-                type: 'OBJECT',
-                properties: {
-                  index: {
-                    type: 'INTEGER',
-                    description: 'Sequential 1-based image number (1, 2, 3...).',
-                  },
-                  prompt: {
-                    type: 'STRING',
-                    description: 'Detailed English prompt for generating this 16:9 inline image.',
-                  },
+  // 3. 调用模型链生成博文与图片提示词
+  const { rawText, usedModel } = await generateArticleWithFallback({
+    contents: articlePrompt,
+    config: {
+      responseMimeType: 'application/json',
+      responseSchema: {
+        type: 'OBJECT',
+        properties: {
+          slug: {
+            type: 'STRING',
+            description: 'Lowercase hyphenated English URL slug containing core keywords, without .md extension.',
+          },
+          newTags: {
+            type: 'ARRAY',
+            items: { type: 'STRING' },
+            description: 'Any newly created tags not present in the existing tag pool. Empty array if none.',
+          },
+          heroImagePrompt: {
+            type: 'STRING',
+            description: 'Detailed English prompt for generating the 16:9 hero cover image.',
+          },
+          inlineImages: {
+            type: 'ARRAY',
+            description: 'Sequential 16:9 inline images embedded in the article body.',
+            items: {
+              type: 'OBJECT',
+              properties: {
+                index: {
+                  type: 'INTEGER',
+                  description: 'Sequential 1-based image number (1, 2, 3...).',
                 },
-                required: ['index', 'prompt'],
+                prompt: {
+                  type: 'STRING',
+                  description: 'Detailed English prompt for generating this 16:9 inline image.',
+                },
               },
-            },
-            markdownContent: {
-              type: 'STRING',
-              description: 'Complete clean Markdown file starting with YAML frontmatter and ~1500-word body, using {{SLUG}} placeholder in .jpg image paths.',
+              required: ['index', 'prompt'],
             },
           },
-          required: ['slug', 'newTags', 'heroImagePrompt', 'inlineImages', 'markdownContent'],
+          markdownContent: {
+            type: 'STRING',
+            description: 'Complete clean Markdown file starting with YAML frontmatter and ~1500-word body, using {{SLUG}} placeholder in .jpg image paths.',
+          },
         },
+        required: ['slug', 'newTags', 'heroImagePrompt', 'inlineImages', 'markdownContent'],
       },
-    }
-  );
+    },
+  });
 
-  // 过滤思考摘要片段，确保仅解析最终 JSON 输出
-  const parts = textResponse?.candidates?.[0]?.content?.parts || [];
-  const rawJsonText =
-    parts
-      .filter((part) => !part.thought)
-      .map((part) => part.text || '')
-      .join('')
-      .trim() || String(textResponse.text || '').trim();
+  console.log(`文章生成成功，使用模型: ${usedModel}`);
 
-  const result = JSON.parse(rawJsonText);
+  const result = parseJsonResponse(rawText);
 
   // 4. 确定最终 slug 并替换 Markdown 中的图片路径占位符
   const slug = (target.slug ? sanitizeSlug(target.slug) : sanitizeSlug(result.slug)) || `post-${today}`;
   const finalMarkdown = result.markdownContent
     .replace(/^```markdown\n?/i, '')
     .replace(/^```\n?/i, '')
-    .replace(/\n?```\$/i, '')
+    .replace(/\n?```$/i, '')
     .replaceAll('{{SLUG}}', slug)
     .trim();
 
@@ -323,6 +494,7 @@ Existing Tag Pool: ${tagsPool.join(', ')}
     `## ${today} | ${target.title}`,
     `- **博文文件**: \`${fullMdPath}\``,
     `- **图片存放目录**: \`${IMAGE_DIR}/\``,
+    `- **生成模型**: \`${usedModel}\``,
     '',
     `### 1. 封面图文件名: \`${heroFileName}\` (16:9)`,
     '```text',
@@ -368,7 +540,9 @@ Existing Tag Pool: ${tagsPool.join(', ')}
   const safeTitle = target.title.replaceAll('"', '""');
   fs.appendFileSync(URL_LOG_FILE, `${today},"${safeTitle}",${slug},${generatedUrl}\n`, 'utf-8');
 
-  console.log(`全部完成！博文已生成，共 ${1 + inlineImages.length} 组生图提示词已保存至 ${PROMPTS_LOG_FILE}，URL 已记录: ${generatedUrl}`);
+  console.log(
+    `全部完成！博文已生成，共 ${1 + inlineImages.length} 组生图提示词已保存至 ${PROMPTS_LOG_FILE}，URL 已记录: ${generatedUrl}`
+  );
 }
 
 run().catch((err) => {
