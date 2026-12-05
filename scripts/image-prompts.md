@@ -1,3 +1,29 @@
+## 2026-12-05 | BuildDirect Bamboo Flooring Reviews: Sorting Real Feedback From Paid Praise
+- **博文文件**: `src/content/posts/builddirect-bamboo-flooring-reviews.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `gemini-4-hydrogen`
+
+### 1. 封面图文件名: `builddirect-bamboo-flooring-reviews-hero.jpg` (16:9)
+```text
+16:9 wide-angle architectural interior photograph of a sunlit modern living room featuring newly installed natural blonde strand-woven bamboo flooring, crisp white baseboards, dense compressed bamboo grain texture, and two unopened cardboard flooring boxes labeled JASPER BAMBOO stacked neatly beside a glass patio door, natural morning daylight, realistic editorial photography.
+```
+
+### 2. 正文配图 1 文件名: `builddirect-bamboo-flooring-reviews-1.jpg` (16:9)
+```text
+16:9 macro studio photograph of strand-woven bamboo flooring planks arranged at an angle on a dark workshop bench, highlighting precision tongue-and-groove and click-lock milling joints, micro-beveled edges, and a satin aluminum oxide UV-cured finish under raking studio light.
+```
+
+### 3. 正文配图 2 文件名: `builddirect-bamboo-flooring-reviews-2.jpg` (16:9)
+```text
+16:9 technical cross-section photograph comparing two bamboo flooring planks side by side: the left plank shows solid 5/8-inch compressed strand-woven bamboo throughout, while the right plank shows engineered bamboo with a 3mm strand-woven wear layer bonded over a multi-ply eucalyptus core, neutral background, sharp industrial lighting.
+```
+
+### 4. 正文配图 3 文件名: `builddirect-bamboo-flooring-reviews-3.jpg` (16:9)
+```text
+16:9 residential driveway freight delivery inspection photograph showing a shrink-wrapped wooden pallet of boxed bamboo flooring with shipping manifests, a digital pinless moisture meter resting on an open sample plank, and a printed inspection checklist on a clipboard in natural daylight.
+```
+
+---
 ## 2026-12-04 | IKEA Bamboo Flooring: Clever, Cheap, or a Return Waiting to Happen?
 - **博文文件**: `src/content/posts/ikea-bamboo-flooring-review.md`
 - **图片存放目录**: `src/assets/images/gallery/`
