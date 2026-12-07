@@ -64,7 +64,7 @@ Most bamboo click systems demand subfloor flatness within 3/16 inch over a 10-fo
 Choosing bamboo safely requires matching verified lab specifications to real household stresses rather than aesthetic trends. The table below contrasts common social media assumptions against published industry benchmarks.
 
 | Feature or Claim | Viral Photo Impression | Verified Industry Specification | Real-World Mitigation |
-| :--- | :--- | :--- | :--- | :--- |
+| :--- | :--- | :--- | :--- |
 | Scratch Resistance | "Harder than oak, completely dog-proof" | Strand-woven: 3,000–4,000+ lbf; Carbonized horizontal: 1,000–1,180 lbf | Choose strand-woven for pets; use felt pads and walk-off mats |
 | Moisture Tolerance | "Safe for baths and damp basements" | Standard bamboo swells above 55% RH; slab max 75% RH (ASTM F2170) | Restrict standard bamboo to dry rooms; use tile or sealed SPC in baths |
 | Continuous Span | "Zero thresholds across whole floor" | Expansion gap: 3/8"–1/2"; T-molding required every 26–30 ft | Install matching flush T-moldings at doorways and long spans |
@@ -77,13 +77,13 @@ Choosing bamboo safely requires matching verified lab specifications to real hou
 Budget bamboo projects often blow past estimates because buyers price only the plank carton and overlook subfloor preparation, moisture mitigation, and transition trims. Compliant installations cost noticeably more upfront but avoid premature replacement.
 
 | Cost Component | Budget DIY (Viral Shortcut) | Compliant Pro Install (Long-Term) | Key Risk of Cutting Corners |
-| :--- | :--- | :--- | :--- | :--- |
-| Bamboo Plank Material | $2.50 – $3.50 / sq ft (thin horizontal) | $4.00 – $6.50 / sq ft (strand-woven or hybrid) | Early denting, thinner wear layers, brittle click joints |
-| Subfloor Prep & Leveling | $0.00 – $0.25 / sq ft (basic sweep) | $1.00 – $2.50 / sq ft (grinding, self-leveler) | Hollow flex, snapped locking profiles, squeaks |
-| Moisture & Sound Barrier | $0.25 – $0.45 / sq ft (thin foam roll) | $0.60 – $1.50 / sq ft (6-mil poly + dense cork/rubber or trowel urethane) | Vapor blistering, cupping, voided warranty |
-| Transitions & Base Trim | $0.20 / sq ft (omitted at doorways) | $0.50 – $1.00 / sq ft (color-matched T-moldings) | Mid-room tenting during summer humidity spikes |
-| Installation Labor | $0.00 (weekend DIY) | $3.00 – $5.00 / sq ft (licensed crew) | Improper nail spacing, tight wall butts, acclimation errors |
-| **Estimated Total** | **$2.95 – $4.40 / sq ft** | **$9.10 – $16.50 / sq ft** | **Premature failure within 1–3 years** |
+| :--- | :--- | :--- | :--- |
+| Bamboo Plank Material | \$2.50 – \$3.50 / sq ft (thin horizontal) | \$4.00 – \$6.50 / sq ft (strand-woven or hybrid) | Early denting, thinner wear layers, brittle click joints |
+| Subfloor Prep & Leveling | \$0.00 – \$0.25 / sq ft (basic sweep) | \$1.00 – \$2.50 / sq ft (grinding, self-leveler) | Hollow flex, snapped locking profiles, squeaks |
+| Moisture & Sound Barrier | \$0.25 – \$0.45 / sq ft (thin foam roll) | \$0.60 – \$1.50 / sq ft (6-mil poly + dense cork/rubber or trowel urethane) | Vapor blistering, cupping, voided warranty |
+| Transitions & Base Trim | \$0.20 / sq ft (omitted at doorways) | \$0.50 – \$1.00 / sq ft (color-matched T-moldings) | Mid-room tenting during summer humidity spikes |
+| Installation Labor | \$0.00 (weekend DIY) | \$3.00 – \$5.00 / sq ft (licensed crew) | Improper nail spacing, tight wall butts, acclimation errors |
+| **Estimated Total** | **\$2.95 – \$4.40 / sq ft** | **\$9.10 – \$16.50 / sq ft** | **Premature failure within 1–3 years** |
 
 ## Pre-Purchase Checklist for Long-Term Stability
 
