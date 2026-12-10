@@ -67,10 +67,7 @@ Return ONLY one valid JSON object (no Markdown code fences, no commentary) with 
   "slug": "lowercase-hyphenated-english-url-slug-without-.md",
   "newTags": ["any-new-tags-not-in-existing-pool"],
   "heroImagePrompt": "detailed English prompt for a 16:9 hero cover image",
-  "inlineImages": [
-    { "index": 1, "prompt": "detailed English prompt for the first 16:9 inline image" }
-  ],
-  "markdownContent": "complete Markdown file starting with YAML frontmatter and the full article body; use {{SLUG}} placeholder in all .jpg image paths"
+  "markdownContent": "complete Markdown file starting with YAML frontmatter and the full article body; use {{SLUG}} placeholder in the hero image path"
 }
 All fields are required. Ensure JSON strings are properly escaped, especially newlines inside markdownContent.
 `;
@@ -374,7 +371,7 @@ async function run() {
 
   console.log(`开始处理标题: ${target.title}`);
 
-  // 2. 完整写作提示词
+  // 2. 完整写作提示词（仅生成 1 张 16:9 封面图，正文不插图）
   const articlePrompt = `
 Write a comprehensive, ~1,500-word English blog post in pure Markdown format based on the following title and strict rules:
 
@@ -386,9 +383,7 @@ Requirements:
 3. Clean Formatting (Zero Citations): Strictly forbid any form of inline citations, reference brackets (e.g., [1], [2], [source]), footnotes, or reference lists. Keep the Markdown completely clean.
 4. Filename / Slug: Generate a concise, keyword-rich lowercase hyphenated English URL slug (without the .md extension) for this post.
 5. Heading Hierarchy: Use H2 (##) and H3 (###) headings only. Never use H4 (####). Keep H3 headings concise so they never wrap onto multiple lines.
-6. Image Prompts & Placement: Decide the appropriate number of inline content images (typically 2 to 3) to illustrate key sections, plus 1 hero cover image. Provide detailed English image generation prompts in 16:9 aspect ratio for every image (well-known product brand logos or clean product labels/text may be shown where appropriate). Embed the inline images sequentially in the Markdown body using the exact .jpg path format:
-   ![Descriptive Alt Text](../../assets/images/gallery/{{SLUG}}-1.jpg)
-   ![Descriptive Alt Text](../../assets/images/gallery/{{SLUG}}-2.jpg)
+6. Cover Image Prompt Only: Generate only 1 hero cover image prompt in 16:9 aspect ratio (well-known product brand logos or clean product labels/text may be shown where appropriate). Do NOT generate inline body image prompts and do NOT embed images inside the Markdown article body.
 7. Exact YAML Frontmatter Template: Start the Markdown file directly with this exact Frontmatter structure:
 ---
 title: "${target.title}"
@@ -408,7 +403,7 @@ image: "../../assets/images/gallery/{{SLUG}}-hero.jpg"
 Existing Tag Pool: ${tagsPool.join(', ')}
 `;
 
-  // 3. 调用模型链生成博文与图片提示词
+  // 3. 调用模型链生成博文与封面图提示词
   const { rawText, usedModel } = await generateArticleWithFallback({
     contents: articlePrompt,
     config: {
@@ -427,32 +422,14 @@ Existing Tag Pool: ${tagsPool.join(', ')}
           },
           heroImagePrompt: {
             type: 'STRING',
-            description: 'Detailed English prompt for generating the 16:9 hero cover image.',
-          },
-          inlineImages: {
-            type: 'ARRAY',
-            description: 'Sequential 16:9 inline images embedded in the article body.',
-            items: {
-              type: 'OBJECT',
-              properties: {
-                index: {
-                  type: 'INTEGER',
-                  description: 'Sequential 1-based image number (1, 2, 3...).',
-                },
-                prompt: {
-                  type: 'STRING',
-                  description: 'Detailed English prompt for generating this 16:9 inline image.',
-                },
-              },
-              required: ['index', 'prompt'],
-            },
+            description: 'Detailed English prompt for generating the single 16:9 hero cover image.',
           },
           markdownContent: {
             type: 'STRING',
-            description: 'Complete clean Markdown file starting with YAML frontmatter and ~1500-word body, using {{SLUG}} placeholder in .jpg image paths.',
+            description: 'Complete clean Markdown file starting with YAML frontmatter and ~1500-word body, using {{SLUG}} placeholder in the hero image path.',
           },
         },
-        required: ['slug', 'newTags', 'heroImagePrompt', 'inlineImages', 'markdownContent'],
+        required: ['slug', 'newTags', 'heroImagePrompt', 'markdownContent'],
       },
     },
   });
@@ -461,7 +438,7 @@ Existing Tag Pool: ${tagsPool.join(', ')}
 
   const result = parseJsonResponse(rawText);
 
-  // 4. 确定最终 slug 并替换 Markdown 中的图片路径占位符
+  // 4. 确定最终 slug 并替换 Markdown 中的封面图路径占位符
   const slug = (target.slug ? sanitizeSlug(target.slug) : sanitizeSlug(result.slug)) || `post-${today}`;
   const finalMarkdown = result.markdownContent
     .replace(/^```markdown\n?/i, '')
@@ -472,42 +449,29 @@ Existing Tag Pool: ${tagsPool.join(', ')}
 
   console.log(`已生成关键词文件名: ${slug}.md`);
 
-  // 5. 创建临时占位图（确保文件名称已就位，方便你后续直接用同名文件覆盖）
+  // 5. 创建临时封面占位图（确保文件名称已就位，方便你后续直接用同名文件覆盖）
   fs.mkdirSync(IMAGE_DIR, { recursive: true });
   fs.mkdirSync(BLOG_DIR, { recursive: true });
 
   const heroFileName = `${slug}-hero.jpg`;
   createPlaceholderImage(path.join(IMAGE_DIR, heroFileName));
 
-  const inlineImages = Array.isArray(result.inlineImages) ? result.inlineImages : [];
-  for (const img of inlineImages) {
-    const inlineFileName = `${slug}-${img.index}.jpg`;
-    createPlaceholderImage(path.join(IMAGE_DIR, inlineFileName));
-  }
-
   // 6. 保存 Markdown 博文文件
   const fullMdPath = path.join(BLOG_DIR, `${slug}.md`);
   fs.writeFileSync(fullMdPath, `${finalMarkdown}\n`, 'utf-8');
 
-  // 7. 将本次生图提示词与对应文件名写入 scripts/image-prompts.md 最顶部（方便复制）
+  // 7. 将本次封面图生图提示词与对应文件名写入 scripts/image-prompts.md 最顶部（方便复制）
   const promptBlock = [
     `## ${today} | ${target.title}`,
     `- **博文文件**: \`${fullMdPath}\``,
     `- **图片存放目录**: \`${IMAGE_DIR}/\``,
     `- **生成模型**: \`${usedModel}\``,
     '',
-    `### 1. 封面图文件名: \`${heroFileName}\` (16:9)`,
+    `### 封面图文件名: \`${heroFileName}\` (16:9)`,
     '```text',
     result.heroImagePrompt.trim(),
     '```',
     '',
-    ...inlineImages.flatMap((img) => [
-      `### ${img.index + 1}. 正文配图 ${img.index} 文件名: \`${slug}-${img.index}.jpg\` (16:9)`,
-      '```text',
-      img.prompt.trim(),
-      '```',
-      '',
-    ]),
     '---',
     '',
   ].join('\n');
@@ -541,7 +505,7 @@ Existing Tag Pool: ${tagsPool.join(', ')}
   fs.appendFileSync(URL_LOG_FILE, `${today},"${safeTitle}",${slug},${generatedUrl}\n`, 'utf-8');
 
   console.log(
-    `全部完成！博文已生成，共 ${1 + inlineImages.length} 组生图提示词已保存至 ${PROMPTS_LOG_FILE}，URL 已记录: ${generatedUrl}`
+    `全部完成！博文已生成，1 组封面图生图提示词已保存至 ${PROMPTS_LOG_FILE}，URL 已记录: ${generatedUrl}`
   );
 }
 
