@@ -1,3 +1,14 @@
+## 2026-12-12 | US Bamboo Flooring Market: Regional Humidity & Buyer Habits
+- **博文文件**: `src/content/posts/us-bamboo-flooring-market-humidity-buyer-habits.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `gemini-4-hydrogen`
+
+### 封面图文件名: `us-bamboo-flooring-market-humidity-buyer-habits-hero.jpg` (16:9)
+```text
+Photorealistic architectural interior photograph in 16:9 widescreen composition of a modern American living room featuring wide-plank natural matte strand-woven bamboo flooring with subtle grain detail. On a minimalist oak coffee table in the foreground sit neatly arranged flooring sample boards displaying multi-ply eucalyptus-core engineered bamboo and rigid-core hybrid cross-sections beside a sleek modern digital hygrometer reading 45 percent relative humidity. Soft natural daylight enters through large architectural windows, crisp focus, high-resolution commercial editorial photography.
+```
+
+---
 ## 2026-12-12 | Strand Woven vs Engineered Bamboo: Which Core Lasts Longer?
 - **博文文件**: `src/content/posts/strand-woven-vs-engineered-bamboo-core-longevity.md`
 - **图片存放目录**: `src/assets/images/gallery/`
