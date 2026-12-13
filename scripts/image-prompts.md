@@ -1,3 +1,14 @@
+## 2026-12-13 | How to Source Wholesale Bamboo Flooring From China Safely
+- **博文文件**: `src/content/posts/source-wholesale-bamboo-flooring-china.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `gemini-4-hydrogen`
+
+### 封面图文件名: `source-wholesale-bamboo-flooring-china-hero.jpg` (16:9)
+```text
+Wide-angle 16:9 editorial photograph inside a modern Chinese bamboo flooring manufacturing and export warehouse in Anji, showing neat stacks of strand-woven bamboo flooring planks on heat-treated wooden pallets with clean quality control inspection labels, a quality inspector holding a digital pinless moisture meter next to open sample cartons, and steel shipping containers visible through large loading bay doors in natural daylight, sharp focus, photorealistic commercial photography.
+```
+
+---
 ## 2026-12-12 | US Bamboo Flooring Market: Regional Humidity & Buyer Habits
 - **博文文件**: `src/content/posts/us-bamboo-flooring-market-humidity-buyer-habits.md`
 - **图片存放目录**: `src/assets/images/gallery/`
