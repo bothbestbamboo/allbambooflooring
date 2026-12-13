@@ -1,285 +1,42 @@
-import { GoogleGenAI } from '@google/genai';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execSync, spawn } from 'node:child_process';
+import { chromium } from 'playwright';
 
-// ====== 1. 基础配置 ======
 const SITE_URL = 'https://allbambooflooring.com';
-const POST_URL_PREFIX = 'posts';                   // 网站博文 URL 前缀
-const BLOG_DIR = 'src/content/posts';              // Astro 博文目录
-const IMAGE_DIR = 'src/assets/images/gallery';     // 图片保存目录
-const TITLES_FILE = 'scripts/titles.json';         // 待写标题清单
-const TAGS_POOL_FILE = 'scripts/tags-pool.json';   // 独立标签池文件（全自动同步）
-const PROMPTS_LOG_FILE = 'scripts/image-prompts.md'; // 英文生图提示词清单
-const URL_LOG_FILE = 'scripts/published-urls.csv'; // 已发布 URL 记录表
-// ========================
+const POST_URL_PREFIX = 'posts';
+const AUTO_GIT_PUSH = true;
+const GEMINI_PROFILE_DIR = 'D:\\gemini-auto-polish\\gemini-profile';
+const GEMINI_URL = 'https://gemini.google.com/app';
+
+const ROOT_DIR = process.cwd();
+const BLOG_DIR = path.join(ROOT_DIR, 'src', 'content', 'posts');
+const IMAGE_DIR = path.join(ROOT_DIR, 'src', 'assets', 'images', 'gallery');
+const TITLES_FILE = path.join(ROOT_DIR, 'scripts', 'titles.json');
+const TAGS_POOL_FILE = path.join(ROOT_DIR, 'scripts', 'tags-pool.json');
+const PROMPTS_LOG_FILE = path.join(ROOT_DIR, 'scripts', 'image-prompts.md');
+const URL_LOG_FILE = path.join(ROOT_DIR, 'scripts', 'published-urls.csv');
 
 const DEFAULT_TAGS_POOL = [
-  'ambient-bamboo',
-  'bamboo-decking',
-  'bamboo-flooring',
-  'bamboo-panels',
-  'bamboo-plywood',
-  'bamboo-veneer',
-  'bamboo-vs-vinyl',
-  'buyer-guide',
-  'cabinet-making',
-  'cali-floors-bamboo',
-  'cnc-machining',
-  'dasso-bamboo',
-  'edge-banding',
-  'floor-maintenance',
-  'floor-restoration',
-  'flooring-cost',
-  'formaldehyde-emissions',
-  'hardwood-alternative',
-  'home-depot-bamboo',
-  'humidity-control',
-  'indoor-air-quality',
-  'machining-parameters',
-  'plyboo-bamboo',
-  'quality-control',
-  'strand-woven-bamboo',
-  'sustainable-flooring',
-  'waterproof-flooring',
-  'woodpecker-bamboo',
+  'ambient-bamboo', 'bamboo-decking', 'bamboo-flooring', 'bamboo-panels',
+  'bamboo-plywood', 'bamboo-veneer', 'bamboo-vs-vinyl', 'buyer-guide',
+  'cabinet-making', 'cali-floors-bamboo', 'cnc-machining', 'dasso-bamboo',
+  'edge-banding', 'floor-maintenance', 'floor-restoration', 'flooring-cost',
+  'formaldehyde-emissions', 'hardwood-alternative', 'home-depot-bamboo',
+  'humidity-control', 'indoor-air-quality', 'machining-parameters',
+  'plyboo-bamboo', 'quality-control', 'strand-woven-bamboo',
+  'sustainable-flooring', 'waterproof-flooring', 'woodpecker-bamboo',
 ];
 
-// 模型优先级队列：主力 gemini-4-hydrogen (HIGH) -> 次选 gemini-3.8-flash (HIGH) -> 兜底 deepseek-flash
-const MODEL_CHAIN = [
-  { provider: 'gemini', model: 'gemini-4-hydrogen', retries: 3, thinkingLevel: 'HIGH' },
-  { provider: 'gemini', model: 'gemini-3.8-flash', retries: 3, thinkingLevel: 'HIGH' },
-  { provider: 'deepseek', model: 'deepseek-flash', retries: 3 },
-];
+fs.mkdirSync(BLOG_DIR, { recursive: true });
+fs.mkdirSync(IMAGE_DIR, { recursive: true });
+fs.mkdirSync(path.dirname(TITLES_FILE), { recursive: true });
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
-const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY || '';
-
-const ai = new GoogleGenAI({
-  apiKey: GEMINI_API_KEY,
-  httpOptions: { timeout: 150000 }, // 150 秒超时，适配 HIGH 思考等级与长文生成
-});
-
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-const DEEPSEEK_JSON_INSTRUCTION = `
-Return ONLY one valid JSON object (no Markdown code fences, no commentary) with exactly this structure:
-{
-  "slug": "lowercase-hyphenated-english-url-slug-without-.md",
-  "newTags": ["any-new-tags-not-in-existing-pool"],
-  "heroImagePrompt": "detailed English prompt for a 16:9 hero cover image",
-  "markdownContent": "complete Markdown file starting with YAML frontmatter and the full article body; use {{SLUG}} placeholder in the hero image path"
-}
-All fields are required. Ensure JSON strings are properly escaped, especially newlines inside markdownContent.
-`;
-
-function getErrorStatus(err) {
-  return err?.status ?? err?.response?.status ?? err?.code;
-}
-
-function isTemporaryError(err) {
-  const status = Number(getErrorStatus(err));
-  const msg = String(err?.message || err || '');
-  if ([429, 500, 502, 503, 504].includes(status)) return true;
-  return [
-    '503',
-    '429',
-    '500',
-    '502',
-    '504',
-    'UNAVAILABLE',
-    'high demand',
-    'timeout',
-    'ETIMEDOUT',
-    'ECONNRESET',
-    'fetch failed',
-    'rate limit',
-    'overloaded',
-  ].some((s) => msg.toLowerCase().includes(s.toLowerCase()));
-}
-
-function extractGeminiText(textResponse) {
-  const parts = textResponse?.candidates?.[0]?.content?.parts || [];
-  const text = parts
-    .filter((part) => !part.thought)
-    .map((part) => part.text || '')
-    .join('')
-    .trim() || String(textResponse?.text || '').trim();
-
-  if (!text) {
-    throw new Error('Gemini 返回内容为空');
-  }
-  return text;
-}
-
-async function callGeminiWithRetry(model, params, maxRetries = 3, thinkingLevel) {
-  let lastError;
-
-  for (let attempt = 1; attempt <= maxRetries; attempt++) {
-    try {
-      const requestConfig = {
-        ...(params.config || {}),
-        maxOutputTokens: params.config?.maxOutputTokens ?? 16384,
-      };
-
-      if (thinkingLevel) {
-        requestConfig.thinkingConfig = { thinkingLevel };
-      }
-
-      console.log(
-        `正在调用模型: ${model}${thinkingLevel ? ` [思考等级: ${thinkingLevel}]` : ''} (第 ${attempt}/${maxRetries} 次)...`
-      );
-
-      const textResponse = await ai.models.generateContent({
-        model,
-        contents: params.contents,
-        config: requestConfig,
-      });
-
-      return extractGeminiText(textResponse);
-    } catch (err) {
-      lastError = err;
-      const temporary = isTemporaryError(err);
-
-      console.warn(
-        `模型 ${model} 第 ${attempt}/${maxRetries} 次失败：${String(err?.message || err).slice(0, 180)}`
-      );
-
-      if (!temporary) {
-        console.warn(`模型 ${model} 返回不可重试错误，直接切换下一模型。`);
-        break;
-      }
-
-      if (attempt >= maxRetries) break;
-
-      const waitMs = Math.min(1000 * 2 ** (attempt - 1), 30000) + Math.floor(Math.random() * 500);
-      console.warn(`将在 ${waitMs} ms 后重试...`);
-      await sleep(waitMs);
-    }
-  }
-
-  throw lastError;
-}
-
-async function callDeepSeekWithRetry(model, prompt, maxRetries = 3) {
-  if (!DEEPSEEK_API_KEY) {
-    throw new Error('缺少环境变量 DEEPSEEK_API_KEY');
-  }
-
-  const deepSeekPrompt = `${prompt}\n\n${DEEPSEEK_JSON_INSTRUCTION}`;
-  let lastError;
-
-  for (let attempt = 1; attempt <= maxRetries; attempt++) {
-    try {
-      console.log(`正在调用模型: ${model} (第 ${attempt}/${maxRetries} 次)...`);
-
-      const response = await fetch('https://api.deepseek.com/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-        },
-        body: JSON.stringify({
-          model,
-          messages: [
-            {
-              role: 'system',
-              content:
-                'You are a senior B2B bamboo flooring and engineered bamboo panel specialist. Return only valid JSON as requested.',
-            },
-            { role: 'user', content: deepSeekPrompt },
-          ],
-          temperature: 0.7,
-          max_tokens: 8192,
-          response_format: { type: 'json_object' },
-        }),
-        signal: AbortSignal.timeout(150000),
-      });
-
-      if (!response.ok) {
-        const errText = await response.text();
-        const err = new Error(`DeepSeek HTTP ${response.status}: ${errText.slice(0, 300)}`);
-        err.status = response.status;
-        throw err;
-      }
-
-      const data = await response.json();
-      const text = data?.choices?.[0]?.message?.content?.trim();
-
-      if (!text) {
-        throw new Error('DeepSeek 返回内容为空');
-      }
-
-      return text;
-    } catch (err) {
-      lastError = err;
-      const temporary = isTemporaryError(err);
-
-      console.warn(
-        `模型 ${model} 第 ${attempt}/${maxRetries} 次失败：${String(err?.message || err).slice(0, 180)}`
-      );
-
-      if (!temporary) {
-        console.warn(`模型 ${model} 返回不可重试错误，直接切换下一模型。`);
-        break;
-      }
-
-      if (attempt >= maxRetries) break;
-
-      const waitMs = Math.min(1000 * 2 ** (attempt - 1), 30000) + Math.floor(Math.random() * 500);
-      console.warn(`将在 ${waitMs} ms 后重试...`);
-      await sleep(waitMs);
-    }
-  }
-
-  throw lastError;
-}
-
-async function generateArticleWithFallback(params) {
-  let lastError;
-
-  for (const tier of MODEL_CHAIN) {
-    try {
-      if (tier.provider === 'gemini') {
-        const rawText = await callGeminiWithRetry(
-          tier.model,
-          params,
-          tier.retries,
-          tier.thinkingLevel
-        );
-        return { rawText, usedModel: tier.model };
-      }
-
-      if (tier.provider === 'deepseek') {
-        const rawText = await callDeepSeekWithRetry(tier.model, params.contents, tier.retries);
-        return { rawText, usedModel: tier.model };
-      }
-
-      throw new Error(`未知模型提供方: ${tier.provider}`);
-    } catch (err) {
-      lastError = err;
-      console.warn(`模型 ${tier.model} 持续失败，自动切换至下一个备用模型...`);
-    }
-  }
-
-  throw lastError || new Error('所有模型均调用失败');
-}
-
-function parseJsonResponse(rawText) {
-  let text = String(rawText || '').trim();
-
-  text = text
-    .replace(/^```(?:json|markdown|md)?\s*\n?/i, '')
-    .replace(/\n?```\s*$/i, '')
-    .trim();
-
-  const firstBrace = text.indexOf('{');
-  const lastBrace = text.lastIndexOf('}');
-
-  if (firstBrace !== -1 && lastBrace > firstBrace) {
-    text = text.slice(firstBrace, lastBrace + 1);
-  }
-
-  return JSON.parse(text);
+function isTaskPending(item) {
+  if (!item) return false;
+  if (item.published === true) return false;
+  if (item.published === false) return true;
+  return !item.title || !item.title.trim() || !item.slug || !item.slug.trim();
 }
 
 function sanitizeSlug(rawText) {
@@ -288,18 +45,65 @@ function sanitizeSlug(rawText) {
     .trim()
     .replace(/\.md$/i, '')
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80);
 }
 
-// 自动扫描全站所有博文 Frontmatter 中的 tags，并与 scripts/tags-pool.json 双向合并同步
+function stripJpegExif(buffer) {
+  if (buffer.length < 2 || buffer[0] !== 0xff || buffer[1] !== 0xd8) return buffer;
+  const chunks = [buffer.subarray(0, 2)];
+  let offset = 2;
+  while (offset < buffer.length) {
+    if (buffer[offset] !== 0xff) {
+      chunks.push(buffer.subarray(offset));
+      break;
+    }
+    const marker = buffer[offset + 1];
+    if (marker === 0xda || marker === 0xd9) {
+      chunks.push(buffer.subarray(offset));
+      break;
+    }
+    const segmentLength = buffer.readUInt16BE(offset + 2);
+    const nextOffset = offset + 2 + segmentLength;
+    if (marker !== 0xe1) chunks.push(buffer.subarray(offset, nextOffset));
+    offset = nextOffset;
+  }
+  return Buffer.concat(chunks);
+}
+
+function repairCorruptedSymbols(text) {
+  if (!text) return '';
+  return String(text)
+    .replace(/(\d+(?:\.\d+)?)\uFFFD+([CF]\b)/g, '$1°$2')
+    .replace(/\uFFFD+(\d+(?:\.\d+)?\s*(?:°[CF]|mm|cm|%|kg\/m3|bar|PSI))/gi, '±$1')
+    .replace(/(\d+(?:\.\d+)?)\uFFFD+C(\d+(?:\.\d+)?)/g, '$1–$2')
+    .replace(/(\d+(?:\.\d+)?)\uFFFD+(\d+(?:\.\d+)?)/g, '$1–$2')
+    .replace(/([a-zA-Z])\uFFFD+([a-zA-Z])/g, '$1—$2')
+    .replace(/\uFFFD+/g, '');
+}
+
+function sanitizeMarkdownBody(md) {
+  return String(md || '')
+    .replace(/\s*\[\d+(?:,\s*\d+)*\]/g, '')
+    .replace(/\s*【\d+】/g, '')
+    .replace(/^#\s+.*$/m, '')
+    .replace(/^####+\s+(.+)$/gm, '**$1**')
+    .replace(/!\[[^\]]*\]\([^)]*-hero\.jpe?g\)\s*/gi, '')
+    .replace(/\bultimate guide\b/gi, 'complete technical breakdown')
+    .replace(/\bin the world of\b/gi, 'across')
+    .replace(/\btoday's\b/gi, 'modern')
+    .replace(/\bin conclusion,?\s*/gi, '')
+    .replace(/\belevate\b/gi, 'improve')
+    .replace(/\btransform\b/gi, 'upgrade')
+    .trim();
+}
+
 function syncAndLoadTagsPool() {
   const existingPool = fs.existsSync(TAGS_POOL_FILE)
     ? JSON.parse(fs.readFileSync(TAGS_POOL_FILE, 'utf-8'))
     : [...DEFAULT_TAGS_POOL];
 
   const tagSet = new Set(existingPool.map((t) => sanitizeSlug(t)).filter(Boolean));
-
-  // 扫描 src/content/posts 下所有 .md / .mdx 文件的 tags 字段
   if (fs.existsSync(BLOG_DIR)) {
     const postFiles = fs.readdirSync(BLOG_DIR).filter((f) => /\.(md|mdx)$/i.test(f));
     for (const file of postFiles) {
@@ -308,168 +112,312 @@ function syncAndLoadTagsPool() {
       if (!fmMatch) continue;
       const fm = fmMatch[1];
 
-      // 匹配单行数组格式: tags: ["tag-1", "tag-2"] 或 tags: [tag-1, tag-2]
       const inlineMatch = fm.match(/^tags:\s*\[([^\]]*)\]/m);
       if (inlineMatch) {
-        inlineMatch[1]
-          .split(',')
-          .map((t) => sanitizeSlug(t.replace(/['"]/g, '')))
-          .filter(Boolean)
-          .forEach((t) => tagSet.add(t));
+        inlineMatch[1].split(',').map((t) => sanitizeSlug(t.replace(/['"]/g, ''))).filter(Boolean).forEach((t) => tagSet.add(t));
       }
-
-      // 匹配多行列表格式:
-      // tags:
-      //   - tag-1
       const blockMatch = fm.match(/^tags:\s*\r?\n((?:\s*-\s*.+\r?\n?)+)/m);
       if (blockMatch) {
-        blockMatch[1]
-          .split(/\r?\n/)
-          .map((line) => line.replace(/^\s*-\s*/, '').replace(/['"]/g, ''))
-          .map((t) => sanitizeSlug(t))
-          .filter(Boolean)
-          .forEach((t) => tagSet.add(t));
+        blockMatch[1].split(/\r?\n/).map((line) => sanitizeSlug(line.replace(/^\s*-\s*/, '').replace(/['"]/g, ''))).filter(Boolean).forEach((t) => tagSet.add(t));
       }
     }
   }
-
   const syncedPool = Array.from(tagSet).sort();
-  fs.writeFileSync(TAGS_POOL_FILE, JSON.stringify(syncedPool, null, 2), 'utf-8');
-  console.log(`标签池已与全站博文自动同步，当前共 ${syncedPool.length} 个标签。`);
+  fs.writeFileSync(TAGS_POOL_FILE, JSON.stringify(syncedPool, null, 2) + '\n', 'utf-8');
   return syncedPool;
 }
 
-// 创建临时占位图（复制图库中已有图片，确保手工替换前 Astro 构建不会报找不到文件错误）
 function createPlaceholderImage(outputPath) {
   if (fs.existsSync(outputPath)) return;
-
   const existingFiles = fs.existsSync(IMAGE_DIR)
     ? fs.readdirSync(IMAGE_DIR).filter((f) => /\.(jpe?g|png|webp)$/i.test(f))
     : [];
+  const placeholder = existingFiles.find((f) => /^placeholder\.jpe?g$/i.test(f))
+    || existingFiles.find((f) => /\.jpe?g$/i.test(f))
+    || existingFiles[0];
 
-  if (existingFiles.length > 0) {
-    const preferred = existingFiles.find((f) => /\.jpe?g$/i.test(f)) || existingFiles[0];
-    fs.copyFileSync(path.join(IMAGE_DIR, preferred), outputPath);
-    console.log(`已生成占位图（待手工替换）: ${outputPath}`);
-  } else {
-    console.warn(`警告: ${IMAGE_DIR} 中暂无现有图片可作占位符，请尽快放入 ${outputPath}`);
+  if (!placeholder) {
+    throw new Error(`未在 ${IMAGE_DIR} 找到 placeholder.jpg 或任何可用图片，终止发布。`);
+  }
+  const raw = fs.readFileSync(path.join(IMAGE_DIR, placeholder));
+  fs.writeFileSync(outputPath, stripJpegExif(raw));
+  const now = new Date();
+  fs.utimesSync(outputPath, now, now);
+  console.log(`[占位封面] ${placeholder} -> ${path.basename(outputPath)}`);
+}
+
+async function ensureDedicatedChrome() {
+  const endpoint = 'http://127.0.0.1:9222';
+  try {
+    const res = await fetch(`${endpoint}/json/version`);
+    if (res.ok) return endpoint;
+  } catch (_) {}
+
+  const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+  fs.mkdirSync(GEMINI_PROFILE_DIR, { recursive: true });
+  const child = spawn(
+    chromePath,
+    [
+      '--remote-debugging-port=9222',
+      `--user-data-dir=${GEMINI_PROFILE_DIR}`,
+      '--no-first-run',
+      '--no-default-browser-check',
+      GEMINI_URL,
+    ],
+    { detached: true, stdio: 'ignore' }
+  );
+  child.unref();
+
+  for (let i = 0; i < 15; i++) {
+    await new Promise((r) => setTimeout(r, 1000));
+    try {
+      const res = await fetch(`${endpoint}/json/version`);
+      if (res.ok) return endpoint;
+    } catch (_) {}
+  }
+  throw new Error('启动独立 Chrome 调试端口 9222 失败，请检查 Chrome 安装路径。');
+}
+
+function readClipboardText() {
+  try {
+    return execSync(
+      'powershell -NoProfile -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Get-Clipboard -Raw"',
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
+    ).trim();
+  } catch (_) {
+    return '';
   }
 }
 
-async function run() {
-  const titles = JSON.parse(fs.readFileSync(TITLES_FILE, 'utf-8'));
-  const target = titles.find((item) => !item.published);
+async function requestGeminiWeb(prompt, requiredMarker = '"content"') {
+  const endpoint = await ensureDedicatedChrome();
+  const browser = await chromium.connectOverCDP(endpoint);
+  let page = null;
 
-  if (!target) {
+  try {
+    const context = browser.contexts()[0];
+    page = await context.newPage();
+    await page.goto(GEMINI_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.waitForTimeout(5000);
+
+    if (page.url().includes('accounts.google.com')) {
+      console.log('请在独立 Chrome 窗口中完成 Google 登录（最多等待 180 秒）...');
+      await page.waitForURL((url) => !url.toString().includes('accounts.google.com'), { timeout: 180000 });
+      await page.waitForTimeout(4000);
+    }
+
+    const selectors = ['div[contenteditable="true"]', '[role="textbox"]', 'rich-textarea div[contenteditable="true"]', 'textarea'];
+    let inputBox = null;
+    for (let round = 0; round < 8 && !inputBox; round++) {
+      for (const sel of selectors) {
+        const loc = page.locator(sel).last();
+        if ((await loc.count()) > 0 && (await loc.isVisible().catch(() => false))) {
+          inputBox = loc;
+          break;
+        }
+      }
+      if (!inputBox) await page.waitForTimeout(2000);
+    }
+    if (!inputBox) throw new Error('未找到网页版 Gemini 输入框。');
+
+    await inputBox.click();
+    await inputBox.fill(prompt).catch(async () => {
+      await page.keyboard.insertText(prompt);
+    });
+    await page.waitForTimeout(600);
+
+    const sendBtn = page.locator('button[aria-label*="Send"], button[aria-label*="发送"], button[aria-label*="Submit"]').last();
+    if ((await sendBtn.count()) > 0 && (await sendBtn.isEnabled().catch(() => false))) {
+      await sendBtn.click();
+    } else {
+      await page.keyboard.press('Enter');
+    }
+
+    console.log('[网页版 Gemini] 提示词已发送，等待生成（约 30~120 秒）...');
+    await page.waitForTimeout(15000);
+
+    const startTime = Date.now();
+    let lastCodeText = '';
+    let stableRounds = 0;
+
+    while (Date.now() - startTime < 240000) {
+      await page.waitForTimeout(3000);
+      let currentCodeText = '';
+      const codeCount = await page.locator('pre code, code').count();
+      if (codeCount > 0) {
+        currentCodeText = (await page.locator('pre code, code').nth(codeCount - 1).innerText().catch(() => '')).trim();
+      }
+      if (!currentCodeText) {
+        const bodyText = (await page.locator('body').innerText().catch(() => '')).trim();
+        if (bodyText.includes(requiredMarker)) currentCodeText = bodyText;
+      }
+      if (currentCodeText.length > 300 && currentCodeText === lastCodeText) {
+        stableRounds += 1;
+        if (stableRounds >= 3) break;
+      } else {
+        lastCodeText = currentCodeText;
+        stableRounds = 0;
+      }
+    }
+
+    const copyBtn = page.locator('button[aria-label*="Copy"], button[aria-label*="复制"]').last();
+    if ((await copyBtn.count()) > 0 && (await copyBtn.isVisible().catch(() => false))) {
+      await copyBtn.click().catch(() => {});
+      await page.waitForTimeout(500);
+      const clipText = readClipboardText();
+      if (clipText && clipText.includes(requiredMarker)) return clipText;
+    }
+    if (lastCodeText && lastCodeText.includes(requiredMarker)) return lastCodeText;
+    throw new Error('未能从网页版 Gemini 提取到有效 JSON。');
+  } finally {
+    if (page) await page.close().catch(() => {});
+    await browser.close().catch(() => {});
+  }
+}
+
+function extractJsonObject(rawText) {
+  let cleaned = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+  const firstBrace = cleaned.indexOf('{');
+  const lastBrace = cleaned.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace > firstBrace) cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+  return JSON.parse(cleaned);
+}
+
+function buildArticlePrompt(seedTitle, tagsPool, existingTitles) {
+  const topicRule = seedTitle
+    ? `Target Title / Topic: "${seedTitle}". Keep or optimize it so core keywords sit at the VERY BEGINNING.`
+    : `Choose a high-intent B2B bamboo flooring / engineered bamboo topic for ${SITE_URL} avoiding: [${existingTitles.slice(-25).join(' | ')}]. Place core keywords at the VERY BEGINNING.`;
+
+  return `
+Write a comprehensive, ~1,500-word English blog post for ${SITE_URL} strictly following every rule below:
+
+${topicRule}
+
+Requirements:
+1. GEO Optimization: Clear facts, verified industry specs, structured Markdown comparison/cost tables, and conclusion-first paragraphs right beneath headings.
+2. Outline Internally Only: Plan a logical outline internally; DO NOT include any outline in the output.
+3. Zero Citations: Strictly forbid [1], [2], [source], footnotes, or reference lists.
+4. Heading Hierarchy: Use ONLY H2 (##) and concise H3 (###) headings (under 45 chars). NEVER use H1 (#) or H4 (####) in the article body.
+5. Cover Image Prompt Only: Generate ONLY 1 hero cover image prompt (16:9 aspect ratio). Do NOT embed any images inside "content".
+6. Writing Style & Banned Words: Natural, authoritative, zero AI clichés, no math formulas. Strictly FORBIDDEN: "ultimate guide", "elevate", "transform", "today's", "in the world of", "in conclusion".
+7. SEO Description: ~30 words with core keywords at the very beginning.
+8. Tags: Select 3 to 5 lowercase hyphenated tags, prioritizing reuse from the Existing Tag Pool below. Put any newly created tags in "newTags".
+Existing Tag Pool: ${tagsPool.join(', ')}
+
+CRITICAL OUTPUT RULE:
+Output ONLY one valid JSON code block (\`\`\`json ... \`\`\`) with NO conversational text before or after:
+{
+  "title": "Keyword-first optimized title",
+  "slug": "lowercase-hyphenated-url-slug-without-md",
+  "description": "30-word SEO description with core keywords at the very beginning",
+  "tags": ["bamboo-flooring", "tag-2", "tag-3"],
+  "newTags": [],
+  "heroImagePrompt": "Detailed English 16:9 hero cover image prompt",
+  "content": "Full ~1500-word Markdown body (no YAML frontmatter, no H1, no inline images, with Markdown tables)"
+}
+`.trim();
+}
+
+function pushToGitHub(slug) {
+  try {
+    console.log('[Git] 正在提交并推送到 GitHub...');
+    execSync('git add .', { stdio: 'inherit' });
+    const status = execSync('git status --porcelain', { encoding: 'utf8' }).trim();
+    if (status) execSync(`git commit -m "chore(blog): auto publish ${slug}"`, { stdio: 'inherit' });
+    execSync('git pull --rebase', { stdio: 'inherit' });
+    execSync('git push', { stdio: 'inherit' });
+    console.log('[Git] 推送成功！');
+  } catch (err) {
+    console.error('[Git] 自动推送失败，可稍后手动推送：', err.message);
+  }
+}
+
+async function main() {
+  const titles = fs.existsSync(TITLES_FILE) ? JSON.parse(fs.readFileSync(TITLES_FILE, 'utf-8')) : [];
+  const targetIndex = titles.findIndex(isTaskPending);
+  if (targetIndex === -1) {
     console.log('所有标题均已发布完毕，本次跳过。');
     return;
   }
 
-  // 每次执行前先自动同步全站现有文章的标签到 scripts/tags-pool.json
+  const target = titles[targetIndex];
+  const seedTitle = (target.title || target.topicHint || target.topic || '').trim();
   const tagsPool = syncAndLoadTagsPool();
   const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().split('T')[0];
+  const existingTitles = titles.filter((i) => !isTaskPending(i) && i.title).map((i) => i.title.trim());
 
-  console.log(`开始处理标题: ${target.title}`);
+  console.log(`[准备生成] ${SITE_URL} | 标题: ${seedTitle || '自动选题'}`);
+  const prompt = buildArticlePrompt(seedTitle, tagsPool, existingTitles);
 
-  // 2. 完整写作提示词（仅生成 1 张 16:9 封面图，正文不插图）
-  const articlePrompt = `
-Write a comprehensive, ~1,500-word English blog post in pure Markdown format based on the following title and strict rules:
+  let parsed = null;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      console.log(`[网页版 Gemini] 第 ${attempt}/2 次尝试...`);
+      const rawText = await requestGeminiWeb(prompt, '"content"');
+      const obj = extractJsonObject(rawText);
+      if (!obj.title || !obj.content || obj.content.trim().length < 500) {
+        throw new Error('返回的 JSON 缺少 title/content 或正文过短');
+      }
+      if (String(obj.slug || '').includes('lowercase-hyphenated-url-slug')) {
+        throw new Error('检测到模板占位词');
+      }
+      parsed = obj;
+      break;
+    } catch (err) {
+      console.warn(`[网页版 Gemini] 第 ${attempt} 次失败: ${err.message}`);
+    }
+  }
+  if (!parsed) throw new Error('网页版 Gemini 生成失败，终止发布。');
 
-Title: ${target.title}
+  const finalTitle = repairCorruptedSymbols(parsed.title.trim());
+  const finalDesc = repairCorruptedSymbols((parsed.description || finalTitle).trim());
+  const finalBody = repairCorruptedSymbols(sanitizeMarkdownBody(parsed.content));
+  const heroPrompt = repairCorruptedSymbols((parsed.heroImagePrompt || '').trim());
 
-Requirements:
-1. GEO Optimization: Structure the article for Generative Engine Optimization (GEO) with clear facts, verified industry data, structured comparison tables, and conclusion-first paragraphs so AI search engines directly cite and recommend the content.
-2. Outline & Verification: Plan a logical outline internally before writing and ensure any cited figures or specs are industry-verified. Strictly DO NOT include the outline in the final output.
-3. Clean Formatting (Zero Citations): Strictly forbid any form of inline citations, reference brackets (e.g., [1], [2], [source]), footnotes, or reference lists. Keep the Markdown completely clean.
-4. Filename / Slug: Generate a concise, keyword-rich lowercase hyphenated English URL slug (without the .md extension) for this post.
-5. Heading Hierarchy: Use H2 (##) and H3 (###) headings only. Never use H4 (####). Keep H3 headings concise so they never wrap onto multiple lines.
-6. Cover Image Prompt Only: Generate only 1 hero cover image prompt in 16:9 aspect ratio (well-known product brand logos or clean product labels/text may be shown where appropriate). Do NOT generate inline body image prompts and do NOT embed images inside the Markdown article body.
-7. Exact YAML Frontmatter Template: Start the Markdown file directly with this exact Frontmatter structure:
----
-title: "${target.title}"
-published: ${today}
-pinned: false
-description: "Write a ~30-word SEO description with the core keywords at the very beginning."
-tags: ["tag-1", "tag-2", "tag-3"]
-category: "Bamboo Flooring"
-draft: false
-image: "../../assets/images/gallery/{{SLUG}}-hero.jpg"
----
-8. Writing Style & Banned Words: Focus on the title while adding practical industry context so it reads naturally and professionally. Zero AI traces, no math formulas, and strictly DO NOT use these words or phrases anywhere: "ultimate guide", "elevate", "transform", "today's", "in the world of", "in conclusion". Use precise vocabulary, varied sentence rhythm, high information density, concrete details, and clear logic.
-9. Title & Description SEO: Keep core keywords at the very beginning of the title and the ~30-word description.
-10. Hero Image Rule: The hero cover image ({{SLUG}}-hero.jpg) belongs ONLY in the Frontmatter "image" field and MUST NOT appear inside the article body.
-11. GEO Structure: Present clear facts, tabular parameters/cost breakdowns, and lead each section with the direct conclusion.
-12. SEO Tags & Tag Pool: Generate 3 to 5 lowercase hyphenated tags: include 1 core product category tag (e.g., bamboo-flooring), 1–2 process/attribute tags, and 1 application or comparison tag. Prioritize reusing tags from the existing tag pool below and avoid single-use ultra-long-tail tags. Only create a new tag if genuinely necessary, and list any newly created tags in the "newTags" field.
-Existing Tag Pool: ${tagsPool.join(', ')}
-`;
+  let slug = (target.slug ? sanitizeSlug(target.slug) : sanitizeSlug(parsed.slug || finalTitle)) || `post-${today}`;
+  let counter = 2;
+  while (fs.existsSync(path.join(BLOG_DIR, `${slug}.md`))) {
+    slug = `${sanitizeSlug(parsed.slug || finalTitle)}-${counter}`;
+    counter++;
+  }
 
-  // 3. 调用模型链生成博文与封面图提示词
-  const { rawText, usedModel } = await generateArticleWithFallback({
-    contents: articlePrompt,
-    config: {
-      responseMimeType: 'application/json',
-      responseSchema: {
-        type: 'OBJECT',
-        properties: {
-          slug: {
-            type: 'STRING',
-            description: 'Lowercase hyphenated English URL slug containing core keywords, without .md extension.',
-          },
-          newTags: {
-            type: 'ARRAY',
-            items: { type: 'STRING' },
-            description: 'Any newly created tags not present in the existing tag pool. Empty array if none.',
-          },
-          heroImagePrompt: {
-            type: 'STRING',
-            description: 'Detailed English prompt for generating the single 16:9 hero cover image.',
-          },
-          markdownContent: {
-            type: 'STRING',
-            description: 'Complete clean Markdown file starting with YAML frontmatter and ~1500-word body, using {{SLUG}} placeholder in the hero image path.',
-          },
-        },
-        required: ['slug', 'newTags', 'heroImagePrompt', 'markdownContent'],
-      },
-    },
-  });
-
-  console.log(`文章生成成功，使用模型: ${usedModel}`);
-
-  const result = parseJsonResponse(rawText);
-
-  // 4. 确定最终 slug 并替换 Markdown 中的封面图路径占位符
-  const slug = (target.slug ? sanitizeSlug(target.slug) : sanitizeSlug(result.slug)) || `post-${today}`;
-  const finalMarkdown = result.markdownContent
-    .replace(/^```markdown\n?/i, '')
-    .replace(/^```\n?/i, '')
-    .replace(/\n?```$/i, '')
-    .replaceAll('{{SLUG}}', slug)
-    .trim();
-
-  console.log(`已生成关键词文件名: ${slug}.md`);
-
-  // 5. 创建临时封面占位图（确保文件名称已就位，方便你后续直接用同名文件覆盖）
-  fs.mkdirSync(IMAGE_DIR, { recursive: true });
-  fs.mkdirSync(BLOG_DIR, { recursive: true });
+  const cleanTags = Array.isArray(parsed.tags) && parsed.tags.length > 0
+    ? parsed.tags.map((t) => sanitizeSlug(t)).filter(Boolean).slice(0, 5)
+    : ['bamboo-flooring', 'buyer-guide'];
 
   const heroFileName = `${slug}-hero.jpg`;
   createPlaceholderImage(path.join(IMAGE_DIR, heroFileName));
 
-  // 6. 保存 Markdown 博文文件
-  const fullMdPath = path.join(BLOG_DIR, `${slug}.md`);
-  fs.writeFileSync(fullMdPath, `${finalMarkdown}\n`, 'utf-8');
+  const frontmatter = [
+    '---',
+    `title: ${JSON.stringify(finalTitle)}`,
+    `published: ${today}`,
+    'pinned: false',
+    `description: ${JSON.stringify(finalDesc)}`,
+    `tags: ${JSON.stringify(cleanTags)}`,
+    'category: "Bamboo Flooring"',
+    'draft: false',
+    `image: "../../assets/images/gallery/${heroFileName}"`,
+    '---',
+    '',
+    finalBody,
+    '',
+  ].join('\n');
 
-  // 7. 将本次封面图生图提示词与对应文件名写入 scripts/image-prompts.md 最顶部（方便复制）
+  const fullMdPath = path.join(BLOG_DIR, `${slug}.md`);
+  fs.writeFileSync(fullMdPath, frontmatter, 'utf-8');
+  console.log(`[博文已保存] ${fullMdPath}`);
+
+  const usedModel = 'gemini-web-account';
   const promptBlock = [
-    `## ${today} | ${target.title}`,
-    `- **博文文件**: \`${fullMdPath}\``,
-    `- **图片存放目录**: \`${IMAGE_DIR}/\``,
+    `## ${today} | ${finalTitle}`,
+    `- **博文文件**: \`src/content/posts/${slug}.md\``,
+    `- **图片存放目录**: \`src/assets/images/gallery/\``,
     `- **生成模型**: \`${usedModel}\``,
     '',
     `### 封面图文件名: \`${heroFileName}\` (16:9)`,
     '```text',
-    result.heroImagePrompt.trim(),
+    heroPrompt,
     '```',
     '',
     '---',
@@ -479,37 +427,31 @@ Existing Tag Pool: ${tagsPool.join(', ')}
   const existingPrompts = fs.existsSync(PROMPTS_LOG_FILE) ? fs.readFileSync(PROMPTS_LOG_FILE, 'utf-8') : '';
   fs.writeFileSync(PROMPTS_LOG_FILE, `${promptBlock}${existingPrompts}`, 'utf-8');
 
-  // 8. 如有新增标签，自动更新标签池文件 scripts/tags-pool.json
-  if (Array.isArray(result.newTags) && result.newTags.length > 0) {
-    const cleanedNewTags = result.newTags
-      .map((t) => sanitizeSlug(t))
-      .filter((t) => t && !tagsPool.includes(t));
-
-    if (cleanedNewTags.length > 0) {
-      const updatedPool = [...tagsPool, ...cleanedNewTags].sort();
-      fs.writeFileSync(TAGS_POOL_FILE, JSON.stringify(updatedPool, null, 2), 'utf-8');
-      console.log(`标签池已新增并更新: ${cleanedNewTags.join(', ')}`);
-    }
+  const extraTags = [...cleanTags, ...(Array.isArray(parsed.newTags) ? parsed.newTags : [])]
+    .map((t) => sanitizeSlug(t))
+    .filter((t) => t && !tagsPool.includes(t));
+  if (extraTags.length > 0) {
+    const updatedPool = Array.from(new Set([...tagsPool, ...extraTags])).sort();
+    fs.writeFileSync(TAGS_POOL_FILE, JSON.stringify(updatedPool, null, 2) + '\n', 'utf-8');
   }
 
-  // 9. 将生成的 slug 和发布状态回写进 titles.json，并追加记录 URL
-  target.slug = slug;
-  target.published = true;
-  fs.writeFileSync(TITLES_FILE, JSON.stringify(titles, null, 2), 'utf-8');
+  titles[targetIndex] = {
+    title: finalTitle,
+    slug,
+    published: true,
+    model: usedModel,
+  };
+  fs.writeFileSync(TITLES_FILE, JSON.stringify(titles, null, 2) + '\n', 'utf-8');
 
   const generatedUrl = `${SITE_URL}/${POST_URL_PREFIX}/${slug}/`;
-  if (!fs.existsSync(URL_LOG_FILE)) {
-    fs.writeFileSync(URL_LOG_FILE, '日期,标题,Slug,URL\n', 'utf-8');
-  }
-  const safeTitle = target.title.replaceAll('"', '""');
-  fs.appendFileSync(URL_LOG_FILE, `${today},"${safeTitle}",${slug},${generatedUrl}\n`, 'utf-8');
+  if (!fs.existsSync(URL_LOG_FILE)) fs.writeFileSync(URL_LOG_FILE, '日期,标题,Slug,URL\n', 'utf-8');
+  fs.appendFileSync(URL_LOG_FILE, `${today},"${finalTitle.replaceAll('"', '""')}",${slug},${generatedUrl}\n`, 'utf-8');
+  console.log(`[队列与URL已更新] ${generatedUrl}`);
 
-  console.log(
-    `全部完成！博文已生成，1 组封面图生图提示词已保存至 ${PROMPTS_LOG_FILE}，URL 已记录: ${generatedUrl}`
-  );
+  if (AUTO_GIT_PUSH) pushToGitHub(slug);
 }
 
-run().catch((err) => {
+main().catch((err) => {
   console.error('自动化执行出错:', err);
   process.exit(1);
 });
