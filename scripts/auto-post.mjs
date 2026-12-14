@@ -324,8 +324,8 @@ function pushToGitHub(slug) {
     execSync('git add .', { stdio: 'inherit' });
     const status = execSync('git status --porcelain', { encoding: 'utf8' }).trim();
     if (status) execSync(`git commit -m "chore(blog): auto publish ${slug}"`, { stdio: 'inherit' });
-    execSync('git pull --rebase', { stdio: 'inherit' });
-    execSync('git push', { stdio: 'inherit' });
+    execSync('git pull --rebase origin master', { stdio: 'inherit', timeout: 60000, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_EDITOR: 'true' } });
+    execSync('git push origin master', { stdio: 'inherit', timeout: 60000, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
     console.log('[Git] 推送成功！');
   } catch (err) {
     console.error('[Git] 自动推送失败，可稍后手动推送：', err.message);
