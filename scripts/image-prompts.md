@@ -1,3 +1,14 @@
+## 2026-12-14 | Bamboo Flooring Acclimation Guide: Time, Humidity & Checklist
+- **博文文件**: `src/content/posts/bamboo-flooring-acclimation-guide.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `gemini-web-account`
+
+### 封面图文件名: `bamboo-flooring-acclimation-guide-hero.jpg` (16:9)
+```text
+Wide-angle 16:9 editorial interior photograph of opened cartons of strand-woven bamboo flooring planks neatly crib-stacked on wood spacers inside a sunlit modern living room before installation. A digital pinless moisture meter and a sleek room hygrometer displaying 45% relative humidity rest on the top bamboo plank beside a clean plywood subfloor. Natural daylight streams through large windows, crisp architectural photography, realistic grain texture, shallow depth of field, warm neutral tones, ultra-high resolution, no text or watermarks.
+```
+
+---
 ## 2026-12-13 | How to Source Wholesale Bamboo Flooring From China Safely
 - **博文文件**: `src/content/posts/source-wholesale-bamboo-flooring-china.md`
 - **图片存放目录**: `src/assets/images/gallery/`

@@ -16,8 +16,9 @@
   },
   {
     "title": "Bamboo Flooring Acclimation Guide: Time, Humidity & Checklist",
-    "slug": "",
-    "published": false
+    "slug": "bamboo-flooring-acclimation-guide",
+    "published": true,
+    "model": "gemini-web-account"
   },
   {
     "title": "Bamboo Stair Treads & Nosings: Matching Your Bamboo Floors",
