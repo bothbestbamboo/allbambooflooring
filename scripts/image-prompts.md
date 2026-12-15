@@ -1,3 +1,14 @@
+## 2026-12-16 | Bamboo Flooring Myths: 7 Misconceptions That Cost Homeowners Thousands
+- **博文文件**: `src/content/posts/bamboo-flooring-myths-cost-homeowners-thousands.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `gemini-web-account`
+
+### 封面图文件名: `bamboo-flooring-myths-cost-homeowners-thousands-hero.jpg` (16:9)
+```text
+Wide-angle architectural interior photograph in 16:9 aspect ratio showing a sunlit modern living room with natural strand-woven bamboo flooring planks, clean matte finish, warm oak-toned grain texture, minimalist furniture, natural daylight streaming through large windows, sharp focus on the tongue-and-groove plank seams and wood-like fiber detail, realistic editorial interior photography, no text or watermarks.
+```
+
+---
 ## 2026-12-15 | Bamboo Stair Treads & Nosings: Matching Your Bamboo Floors
 - **博文文件**: `src/content/posts/bamboo-stair-treads-nosings-matching-bamboo-floors.md`
 - **图片存放目录**: `src/assets/images/gallery/`
