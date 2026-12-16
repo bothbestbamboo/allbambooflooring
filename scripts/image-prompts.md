@@ -1,3 +1,14 @@
+## 2026-12-17 | China Bamboo Flooring Industry: Origin Hubs, Export Quality & Wholesale Sourcing
+- **博文文件**: `src/content/posts/china-bamboo-flooring-industry-origin-hubs-export-quality.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `gemini-web-account`
+
+### 封面图文件名: `china-bamboo-flooring-industry-origin-hubs-export-quality-hero.jpg` (16:9)
+```text
+Wide-angle architectural editorial photograph of a modern Chinese bamboo flooring manufacturing and inspection facility in Anji, Zhejiang, showing stacked precision-milled strand woven bamboo planks on wooden pallets beside sunlit windows overlooking misty green Moso bamboo mountain forests, crisp natural daylight, clean industrial aesthetic, shallow depth of field, 16:9 aspect ratio
+```
+
+---
 ## 2026-12-16 | Bamboo Flooring Myths: 7 Misconceptions That Cost Homeowners Thousands
 - **博文文件**: `src/content/posts/bamboo-flooring-myths-cost-homeowners-thousands.md`
 - **图片存放目录**: `src/assets/images/gallery/`
