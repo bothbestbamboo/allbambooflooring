@@ -1,3 +1,14 @@
+## 2026-12-19 | US Bamboo Flooring Distribution Channels: Retail vs Wholesale
+- **博文文件**: `src/content/posts/us-bamboo-flooring-distribution-channels-retail-vs-wholesale.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `gemini-web-account`
+
+### 封面图文件名: `us-bamboo-flooring-distribution-channels-retail-vs-wholesale-hero.jpg` (16:9)
+```text
+Editorial architectural photography in 16:9 widescreen format showing a split-composition commercial flooring logistics scene: on the left side, a sunlit modern US flooring showroom displaying neatly arranged strand-woven and natural bamboo plank sample boards on oak racks; on the right side, a clean organized wholesale distribution warehouse with ISPM-15 wooden pallets stacked with boxed bamboo flooring cartons ready for LTL forklift loading. Crisp natural daylight, sharp focus, realistic industrial and retail textures, neutral warm wood palette, no text or watermarks.
+```
+
+---
 ## 2026-12-17 | China Bamboo Flooring Industry: Origin Hubs, Export Quality & Wholesale Sourcing
 - **博文文件**: `src/content/posts/china-bamboo-flooring-industry-origin-hubs-export-quality.md`
 - **图片存放目录**: `src/assets/images/gallery/`

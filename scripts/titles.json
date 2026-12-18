@@ -40,8 +40,9 @@
   },
   {
     "title": "US Bamboo Flooring Distribution Channels: Retail vs Wholesale",
-    "slug": "",
-    "published": false
+    "slug": "us-bamboo-flooring-distribution-channels-retail-vs-wholesale",
+    "published": true,
+    "model": "gemini-web-account"
   },
   {
     "title": "7 Bamboo Flooring Installation Mistakes That Cause Buckling",
