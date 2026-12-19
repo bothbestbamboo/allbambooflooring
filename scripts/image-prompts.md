@@ -1,3 +1,14 @@
+## 2026-12-20 | Bamboo Flooring Installation Mistakes: 7 Errors That Cause Buckling
+- **博文文件**: `src/content/posts/bamboo-flooring-installation-mistakes-buckling.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `gemini-web-account`
+
+### 封面图文件名: `bamboo-flooring-installation-mistakes-buckling-hero.jpg` (16:9)
+```text
+Wide-angle architectural editorial photograph, 16:9 aspect ratio, natural morning sunlight streaming across a modern residential living room featuring warm carbonized strand-woven bamboo flooring with a subtle but clearly visible buckled seam ridge lifting upward near a white baseboard and doorway transition. Shallow depth of field focused sharply on the raised plank edges and fine compressed bamboo grain texture, clean minimalist interior background out of focus, realistic wood reflections, authentic documentary home-inspection photography style, shot on 35mm lens, balanced contrast, no text, no labels, no overlays, no watermarks.
+```
+
+---
 ## 2026-12-19 | US Bamboo Flooring Distribution Channels: Retail vs Wholesale
 - **博文文件**: `src/content/posts/us-bamboo-flooring-distribution-channels-retail-vs-wholesale.md`
 - **图片存放目录**: `src/assets/images/gallery/`
