@@ -9,6 +9,7 @@ Wide-angle architectural editorial photograph, 16:9 aspect ratio, natural mornin
 ```
 
 ---
+
 ## 2026-12-19 | US Bamboo Flooring Distribution Channels: Retail vs Wholesale
 - **博文文件**: `src/content/posts/us-bamboo-flooring-distribution-channels-retail-vs-wholesale.md`
 - **图片存放目录**: `src/assets/images/gallery/`
@@ -41,18 +42,6 @@ Wide-angle architectural editorial photograph of a modern Chinese bamboo floorin
 ### 封面图文件名: `bamboo-flooring-myths-cost-homeowners-thousands-hero.jpg` (16:9)
 ```text
 Wide-angle architectural interior photograph in 16:9 aspect ratio showing a sunlit modern living room with natural strand-woven bamboo flooring planks, clean matte finish, warm oak-toned grain texture, minimalist furniture, natural daylight streaming through large windows, sharp focus on the tongue-and-groove plank seams and wood-like fiber detail, realistic editorial interior photography, no text or watermarks.
-```
-
----
-
-## 2026-12-15 | Bamboo Stair Treads & Nosings: Matching Your Bamboo Floors
-- **博文文件**: `src/content/posts/bamboo-stair-treads-nosings-matching-bamboo-floors.md`
-- **图片存放目录**: `src/assets/images/gallery/`
-- **生成模型**: `gemini-web-account`
-
-### 封面图文件名: `bamboo-stair-treads-nosings-matching-bamboo-floors-hero.jpg` (16:9)
-```text
-Architectural interior photography of a bright modern residential staircase featuring natural carbonized strand-woven bamboo stair treads with smooth bullnose edges, crisp white painted risers, and a flush bamboo stair nosing seamlessly connecting the top step to matching wide-plank bamboo flooring on the upper landing. Warm diffused daylight streaming through a nearby tall window, minimalist matte black steel balusters with a bamboo handrail, sharp grain detail, realistic satin finish reflection, editorial home design style, 35mm lens, 16:9 widescreen aspect ratio, no text or watermarks.
 ```
 
 ---
