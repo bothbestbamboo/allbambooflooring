@@ -1,3 +1,14 @@
+## 2026-12-21 | Bamboo Flooring Color & Grain Hub: Find Your Room Style
+- **博文文件**: `src/content/posts/bamboo-flooring-color-grain-hub.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `gemini-web-account`
+
+### 封面图文件名: `bamboo-flooring-color-grain-hub-hero.jpg` (16:9)
+```text
+Photorealistic editorial architectural photography in a 16:9 widescreen composition showing four wide-plank bamboo flooring sample boards arranged neatly edge to edge on a warm travertine studio table bathed in soft morning window daylight: pale blonde natural horizontal grain with subtle nodes, caramel carbonized vertical pinstripe grain, marbled honey strand-woven bamboo, and muted matte driftwood-stained bamboo. Soft natural shadows accentuate fine matte wire-brushed surface texture and beveled edges. Minimalist interior design mood board elements sit softly blurred at the edges, including matte ceramic tile, brushed brass hardware, and neutral linen swatch. Sharp overhead-angled 35mm lens focus, clean Scandinavian interior lighting, balanced color accuracy, zero text, no logos, no watermarks.
+```
+
+---
 ## 2026-12-20 | Bamboo Flooring Installation Mistakes: 7 Errors That Cause Buckling
 - **博文文件**: `src/content/posts/bamboo-flooring-installation-mistakes-buckling.md`
 - **图片存放目录**: `src/assets/images/gallery/`

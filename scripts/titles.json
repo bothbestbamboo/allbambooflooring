@@ -52,8 +52,9 @@
   },
   {
     "title": "Bamboo Flooring Color & Grain Hub: Find Your Room Style",
-    "slug": "",
-    "published": false
+    "slug": "bamboo-flooring-color-grain-hub",
+    "published": true,
+    "model": "gemini-web-account"
   },
   {
     "title": "How Carbonization Changes Bamboo Flooring Hardness & Color",
