@@ -37,3 +37,6 @@ Firefly-docs/
 cache/
 package/
 .obsidian/
+scripts/titles.bak.json
+scripts/titles-preview.json
+scripts/auto-titles.log
