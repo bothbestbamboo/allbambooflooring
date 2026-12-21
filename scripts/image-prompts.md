@@ -1,3 +1,14 @@
+## 2026-12-22 | Bamboo Flooring Carbonization: How It Changes Hardness & Color
+- **博文文件**: `src/content/posts/bamboo-flooring-carbonization-hardness-color.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `gemini-web-account`
+
+### 封面图文件名: `bamboo-flooring-carbonization-hardness-color-hero.jpg` (16:9)
+```text
+Wide 16:9 editorial architectural photograph of five Moso bamboo flooring planks arranged diagonally side by side on a clean matte light-gray concrete workbench, graduating smoothly in color from pale natural blonde to light honey amber, warm caramel, deep toasted brown, and dark chocolate espresso. The cut ends of the planks face slightly toward the camera to clearly reveal consistent core-deep carbonized coloration rather than surface staining. A small brushed steel Janka hardness testing sphere rests beside the center caramel plank. Soft diffused natural window light from the left highlights fine linear bamboo fiber texture, subtle satin woodgrain sheen, and precise tongue-and-groove milling profiles. Minimalist studio styling, sharp macro focus across the woodgrain, balanced neutral background, realistic photography, no text, no labels, no logos, no watermarks, 16:9 aspect ratio.
+```
+
+---
 ## 2026-12-21 | Bamboo Flooring Color & Grain Hub: Find Your Room Style
 - **博文文件**: `src/content/posts/bamboo-flooring-color-grain-hub.md`
 - **图片存放目录**: `src/assets/images/gallery/`
