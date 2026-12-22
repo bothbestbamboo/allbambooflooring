@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-21T12:22:48.546Z",
+  "updatedAt": "2026-12-22T05:00:57.548Z",
   "stats": {
     "totalRecords": 88,
     "uniqueTitlesForDedup": 88,
     "uniqueTagsInPool": 29,
-    "unpublishedInQueue": 50,
+    "unpublishedInQueue": 49,
     "lowWatermark": 15,
     "needReplenish": false
   },
@@ -85,6 +85,19 @@
         "waterproof-flooring",
         "humidity-control",
         "buyer-guide"
+      ],
+      "published": true
+    },
+    {
+      "slug": "bamboo-flooring-carbonization-hardness-color",
+      "finalTitle": "Bamboo Flooring Carbonization: How It Changes Hardness & Color",
+      "plannedTitle": "",
+      "tags": [
+        "bamboo-flooring",
+        "strand-woven-bamboo",
+        "buyer-guide",
+        "flooring-cost",
+        "quality-control"
       ],
       "published": true
     },
@@ -514,13 +527,6 @@
     },
     {
       "slug": "",
-      "finalTitle": "How Carbonization Changes Bamboo Flooring Hardness & Color",
-      "plannedTitle": "",
-      "tags": [],
-      "published": false
-    },
-    {
-      "slug": "",
       "finalTitle": "UK Bamboo Flooring Guide: Damp Climate & Older Home Floors",
       "plannedTitle": "",
       "tags": [],
@@ -868,6 +874,7 @@
     "Why Your Bamboo Floor Is Cupping — And How to Stop It Before It's Permanent",
     "Bamboo Flooring Acclimation Guide: Time, Humidity & Checklist",
     "Bamboo Flooring in a Bathroom or Basement: The Moisture Truth",
+    "Bamboo Flooring Carbonization: How It Changes Hardness & Color",
     "Bamboo Flooring Color & Grain Hub: Find Your Room Style",
     "Bamboo Flooring Cost in 2026: Real Prices Per Square Foot From Lowe's, Home Depot, and Costco",
     "Bamboo Flooring Denting: How to Spot a Soft Floor Before You Buy It",
@@ -902,7 +909,6 @@
     "US Bamboo Flooring Market: Regional Humidity & Buyer Habits",
     "Home Depot vs. Specialty Brands Where Should You Buy Your Sustainable Bamboo Floor?",
     "Woodpecker Bamboo Flooring Review: Is the UK Favorite Worth Importing?",
-    "How Carbonization Changes Bamboo Flooring Hardness & Color",
     "UK Bamboo Flooring Guide: Damp Climate & Older Home Floors",
     "EU Bamboo Flooring Importers: Compliance & Sourcing Checklist",
     "Bamboo Flooring Over Radiant Heat: Limits & Safe Specs",
