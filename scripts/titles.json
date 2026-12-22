@@ -64,8 +64,9 @@
   },
   {
     "title": "UK Bamboo Flooring Guide: Damp Climate & Older Home Floors",
-    "slug": "",
-    "published": false
+    "slug": "uk-bamboo-flooring-guide-damp-climate-older-homes",
+    "published": true,
+    "model": "gemini-web-account"
   },
   {
     "title": "EU Bamboo Flooring Importers: Compliance & Sourcing Checklist",

@@ -1,3 +1,14 @@
+## 2026-12-23 | UK Bamboo Flooring Guide: Damp Climate & Older Home Floors
+- **博文文件**: `src/content/posts/uk-bamboo-flooring-guide-damp-climate-older-homes.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `gemini-web-account`
+
+### 封面图文件名: `uk-bamboo-flooring-guide-damp-climate-older-homes-hero.jpg` (16:9)
+```text
+Editorial architectural interior photograph of a restored Victorian terraced living room in the UK featuring wide-plank matte carbonised strand-woven bamboo flooring laid flush beside classic white-painted timber skirting boards and a dark cast-iron radiator. Soft, diffused overcast British daylight streams through a tall bay window across the subtle woven bamboo fibre grain, highlighting natural warm honey-brown tones and a crisp low-sheen finish. Linen sofa, minimalist oak coffee table, muted sage plaster walls, subtle realistic shadows, authentic residential proportions, shot on a 35mm full-frame camera at low eye level, sharp focus across foreground planks, natural colour grading, 16:9 widescreen aspect ratio, no text, no logos, no watermarks.
+```
+
+---
 ## 2026-12-22 | Bamboo Flooring Carbonization: How It Changes Hardness & Color
 - **博文文件**: `src/content/posts/bamboo-flooring-carbonization-hardness-color.md`
 - **图片存放目录**: `src/assets/images/gallery/`
