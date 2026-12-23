@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-22T05:00:57.548Z",
+  "updatedAt": "2026-12-23T05:18:02.908Z",
   "stats": {
     "totalRecords": 88,
     "uniqueTitlesForDedup": 88,
     "uniqueTagsInPool": 29,
-    "unpublishedInQueue": 49,
+    "unpublishedInQueue": 48,
     "lowWatermark": 15,
     "needReplenish": false
   },
@@ -476,6 +476,19 @@
       "published": true
     },
     {
+      "slug": "uk-bamboo-flooring-guide-damp-climate-older-homes",
+      "finalTitle": "UK Bamboo Flooring Guide: Damp Climate & Older Home Floors",
+      "plannedTitle": "",
+      "tags": [
+        "bamboo-flooring",
+        "humidity-control",
+        "strand-woven-bamboo",
+        "flooring-cost",
+        "buyer-guide"
+      ],
+      "published": true
+    },
+    {
       "slug": "us-bamboo-flooring-distribution-channels-retail-vs-wholesale",
       "finalTitle": "US Bamboo Flooring Distribution Channels: Retail vs Wholesale",
       "plannedTitle": "",
@@ -524,13 +537,6 @@
         "buyer-guide"
       ],
       "published": true
-    },
-    {
-      "slug": "",
-      "finalTitle": "UK Bamboo Flooring Guide: Damp Climate & Older Home Floors",
-      "plannedTitle": "",
-      "tags": [],
-      "published": false
     },
     {
       "slug": "",
@@ -905,11 +911,11 @@
     "Strand Woven Bamboo Flooring: Cali Floors vs. Dasso Showdown",
     "Strand Woven vs Engineered Bamboo: Which Core Lasts Longer?",
     "Bamboo Flooring Hacks From TikTok and YouTube: The 3 That Work and the 5 That Void Your Warranty",
+    "UK Bamboo Flooring Guide: Damp Climate & Older Home Floors",
     "US Bamboo Flooring Distribution Channels: Retail vs Wholesale",
     "US Bamboo Flooring Market: Regional Humidity & Buyer Habits",
     "Home Depot vs. Specialty Brands Where Should You Buy Your Sustainable Bamboo Floor?",
     "Woodpecker Bamboo Flooring Review: Is the UK Favorite Worth Importing?",
-    "UK Bamboo Flooring Guide: Damp Climate & Older Home Floors",
     "EU Bamboo Flooring Importers: Compliance & Sourcing Checklist",
     "Bamboo Flooring Over Radiant Heat: Limits & Safe Specs",
     "Subfloor Preparation Checklist Before Installing Bamboo Floors",
