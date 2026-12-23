@@ -70,8 +70,9 @@
   },
   {
     "title": "EU Bamboo Flooring Importers: Compliance & Sourcing Checklist",
-    "slug": "",
-    "published": false
+    "slug": "eu-bamboo-flooring-importers-compliance-sourcing-checklist",
+    "published": true,
+    "model": "gemini-web-account"
   },
   {
     "title": "Bamboo Flooring Over Radiant Heat: Limits & Safe Specs",

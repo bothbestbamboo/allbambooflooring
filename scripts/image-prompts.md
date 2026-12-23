@@ -1,3 +1,14 @@
+## 2026-12-24 | EU Bamboo Flooring Importers: Compliance & Sourcing Checklist
+- **博文文件**: `src/content/posts/eu-bamboo-flooring-importers-compliance-sourcing-checklist.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `gemini-web-account`
+
+### 封面图文件名: `eu-bamboo-flooring-importers-compliance-sourcing-checklist-hero.jpg` (16:9)
+```text
+Photorealistic 16:9 editorial photograph inside a sunlit modern European port warehouse and quality inspection area, showing neatly stacked bundles of natural horizontal, carbonized vertical, and dark strand-woven bamboo flooring planks resting on stamped ISPM 15 heat-treated wooden pallets. On the top exposed plank sit a digital pin-type moisture meter, stainless steel Vernier calipers, and a blank cream technical folder. Crisp architectural daylight streams through tall steel-framed clerestory windows, polished concrete floor, shallow depth of field with soft shipping containers visible through an open loading bay in the distance, realistic wood and bamboo fiber grain textures, clean neutral color palette, shot on a 35mm full-frame lens, no text, no logos, no watermarks.
+```
+
+---
 ## 2026-12-23 | UK Bamboo Flooring Guide: Damp Climate & Older Home Floors
 - **博文文件**: `src/content/posts/uk-bamboo-flooring-guide-damp-climate-older-homes.md`
 - **图片存放目录**: `src/assets/images/gallery/`
@@ -9,6 +20,7 @@ Editorial architectural interior photograph of a restored Victorian terraced liv
 ```
 
 ---
+
 ## 2026-12-22 | Bamboo Flooring Carbonization: How It Changes Hardness & Color
 - **博文文件**: `src/content/posts/bamboo-flooring-carbonization-hardness-color.md`
 - **图片存放目录**: `src/assets/images/gallery/`
@@ -41,18 +53,6 @@ Photorealistic editorial architectural photography in a 16:9 widescreen composit
 ### 封面图文件名: `bamboo-flooring-installation-mistakes-buckling-hero.jpg` (16:9)
 ```text
 Wide-angle architectural editorial photograph, 16:9 aspect ratio, natural morning sunlight streaming across a modern residential living room featuring warm carbonized strand-woven bamboo flooring with a subtle but clearly visible buckled seam ridge lifting upward near a white baseboard and doorway transition. Shallow depth of field focused sharply on the raised plank edges and fine compressed bamboo grain texture, clean minimalist interior background out of focus, realistic wood reflections, authentic documentary home-inspection photography style, shot on 35mm lens, balanced contrast, no text, no labels, no overlays, no watermarks.
-```
-
----
-
-## 2026-12-19 | US Bamboo Flooring Distribution Channels: Retail vs Wholesale
-- **博文文件**: `src/content/posts/us-bamboo-flooring-distribution-channels-retail-vs-wholesale.md`
-- **图片存放目录**: `src/assets/images/gallery/`
-- **生成模型**: `gemini-web-account`
-
-### 封面图文件名: `us-bamboo-flooring-distribution-channels-retail-vs-wholesale-hero.jpg` (16:9)
-```text
-Editorial architectural photography in 16:9 widescreen format showing a split-composition commercial flooring logistics scene: on the left side, a sunlit modern US flooring showroom displaying neatly arranged strand-woven and natural bamboo plank sample boards on oak racks; on the right side, a clean organized wholesale distribution warehouse with ISPM-15 wooden pallets stacked with boxed bamboo flooring cartons ready for LTL forklift loading. Crisp natural daylight, sharp focus, realistic industrial and retail textures, neutral warm wood palette, no text or watermarks.
 ```
 
 ---
