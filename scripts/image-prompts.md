@@ -1,3 +1,14 @@
+## 2026-12-25 | Bamboo Flooring Over Radiant Heat: Limits & Safe Specs
+- **博文文件**: `src/content/posts/bamboo-flooring-over-radiant-heat.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `gemini-web-account`
+
+### 封面图文件名: `bamboo-flooring-over-radiant-heat-hero.jpg` (16:9)
+```text
+Wide-angle architectural interior photograph of a sunlit modern living room with wide-plank natural engineered bamboo flooring, warm golden sunlight streaming across the smooth matte grain floor, minimalist neutral sofa and low oak coffee table, cozy residential atmosphere suggesting invisible underfloor radiant warmth, crisp architectural lighting, photorealistic editorial style, 16:9 wide aspect ratio, no text, no labels, no watermarks.
+```
+
+---
 ## 2026-12-24 | EU Bamboo Flooring Importers: Compliance & Sourcing Checklist
 - **博文文件**: `src/content/posts/eu-bamboo-flooring-importers-compliance-sourcing-checklist.md`
 - **图片存放目录**: `src/assets/images/gallery/`
