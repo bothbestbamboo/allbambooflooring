@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-23T05:18:02.908Z",
+  "updatedAt": "2026-12-24T02:32:34.015Z",
   "stats": {
     "totalRecords": 88,
     "uniqueTitlesForDedup": 88,
     "uniqueTagsInPool": 29,
-    "unpublishedInQueue": 48,
+    "unpublishedInQueue": 47,
     "lowWatermark": 15,
     "needReplenish": false
   },
@@ -304,6 +304,19 @@
       "published": true
     },
     {
+      "slug": "eu-bamboo-flooring-importers-compliance-sourcing-checklist",
+      "finalTitle": "EU Bamboo Flooring Importers: Compliance & Sourcing Checklist",
+      "plannedTitle": "",
+      "tags": [
+        "bamboo-flooring",
+        "buyer-guide",
+        "formaldehyde-emissions",
+        "quality-control",
+        "flooring-cost"
+      ],
+      "published": true
+    },
+    {
       "slug": "Guide-to-Spotting-Cheap-vs-Premium-Quality-Bamboo-Flooring",
       "finalTitle": "Buyer Guide Spotting Premium Quality Bamboo Flooring",
       "plannedTitle": "",
@@ -537,13 +550,6 @@
         "buyer-guide"
       ],
       "published": true
-    },
-    {
-      "slug": "",
-      "finalTitle": "EU Bamboo Flooring Importers: Compliance & Sourcing Checklist",
-      "plannedTitle": "",
-      "tags": [],
-      "published": false
     },
     {
       "slug": "",
@@ -897,6 +903,7 @@
     "Dasso Bamboo Flooring and Decking Review: Specs, Cost, and Real Performance",
     "Dasso Bamboo vs. Mannington Hardwood: Ten Years of Wear Compared",
     "Edge Banding with Bamboo Veneer",
+    "EU Bamboo Flooring Importers: Compliance & Sourcing Checklist",
     "Buyer Guide Spotting Premium Quality Bamboo Flooring",
     "How to Clean and Maintain Your Natural Eco Bamboo Floor",
     "Is Bamboo Flooring Safe for Kids? Formaldehyde, VOC, and the CARB Puzzle",
@@ -916,7 +923,6 @@
     "US Bamboo Flooring Market: Regional Humidity & Buyer Habits",
     "Home Depot vs. Specialty Brands Where Should You Buy Your Sustainable Bamboo Floor?",
     "Woodpecker Bamboo Flooring Review: Is the UK Favorite Worth Importing?",
-    "EU Bamboo Flooring Importers: Compliance & Sourcing Checklist",
     "Bamboo Flooring Over Radiant Heat: Limits & Safe Specs",
     "Subfloor Preparation Checklist Before Installing Bamboo Floors",
     "Australia Bamboo Flooring: Bushfire, UV & Coastal Humidity",
