@@ -9,6 +9,7 @@ Wide-angle architectural interior photograph of a sunlit modern living room with
 ```
 
 ---
+
 ## 2026-12-24 | EU Bamboo Flooring Importers: Compliance & Sourcing Checklist
 - **博文文件**: `src/content/posts/eu-bamboo-flooring-importers-compliance-sourcing-checklist.md`
 - **图片存放目录**: `src/assets/images/gallery/`
@@ -20,6 +21,7 @@ Photorealistic 16:9 editorial photograph inside a sunlit modern European port wa
 ```
 
 ---
+
 ## 2026-12-23 | UK Bamboo Flooring Guide: Damp Climate & Older Home Floors
 - **博文文件**: `src/content/posts/uk-bamboo-flooring-guide-damp-climate-older-homes.md`
 - **图片存放目录**: `src/assets/images/gallery/`
@@ -52,18 +54,6 @@ Wide 16:9 editorial architectural photograph of five Moso bamboo flooring planks
 ### 封面图文件名: `bamboo-flooring-color-grain-hub-hero.jpg` (16:9)
 ```text
 Photorealistic editorial architectural photography in a 16:9 widescreen composition showing four wide-plank bamboo flooring sample boards arranged neatly edge to edge on a warm travertine studio table bathed in soft morning window daylight: pale blonde natural horizontal grain with subtle nodes, caramel carbonized vertical pinstripe grain, marbled honey strand-woven bamboo, and muted matte driftwood-stained bamboo. Soft natural shadows accentuate fine matte wire-brushed surface texture and beveled edges. Minimalist interior design mood board elements sit softly blurred at the edges, including matte ceramic tile, brushed brass hardware, and neutral linen swatch. Sharp overhead-angled 35mm lens focus, clean Scandinavian interior lighting, balanced color accuracy, zero text, no logos, no watermarks.
-```
-
----
-
-## 2026-12-20 | Bamboo Flooring Installation Mistakes: 7 Errors That Cause Buckling
-- **博文文件**: `src/content/posts/bamboo-flooring-installation-mistakes-buckling.md`
-- **图片存放目录**: `src/assets/images/gallery/`
-- **生成模型**: `gemini-web-account`
-
-### 封面图文件名: `bamboo-flooring-installation-mistakes-buckling-hero.jpg` (16:9)
-```text
-Wide-angle architectural editorial photograph, 16:9 aspect ratio, natural morning sunlight streaming across a modern residential living room featuring warm carbonized strand-woven bamboo flooring with a subtle but clearly visible buckled seam ridge lifting upward near a white baseboard and doorway transition. Shallow depth of field focused sharply on the raised plank edges and fine compressed bamboo grain texture, clean minimalist interior background out of focus, realistic wood reflections, authentic documentary home-inspection photography style, shot on 35mm lens, balanced contrast, no text, no labels, no overlays, no watermarks.
 ```
 
 ---
