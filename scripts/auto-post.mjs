@@ -1,13 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execSync, spawn } from 'node:child_process';
-import { chromium } from 'playwright';
+import { execSync } from 'node:child_process';
 
 const SITE_URL = 'https://allbambooflooring.com';
 const POST_URL_PREFIX = 'posts';
 const AUTO_GIT_PUSH = true;
-const GEMINI_PROFILE_DIR = 'D:\\gemini-auto-polish\\gemini-profile';
-const GEMINI_URL = 'https://gemini.google.com/app';
 
 const ROOT_DIR = process.cwd();
 const BLOG_DIR = path.join(ROOT_DIR, 'src', 'content', 'posts');
@@ -146,94 +143,134 @@ function createPlaceholderImage(outputPath) {
   console.log(`[占位封面] ${placeholder} -> ${path.basename(outputPath)}`);
 }
 
-async function ensureDedicatedChrome() {
-  const endpoint = 'http://127.0.0.1:9222';
-  try {
-    const res = await fetch(`${endpoint}/json/version`);
-    if (res.ok) return endpoint;
-  } catch (_) {}
-
-  const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-  fs.mkdirSync(GEMINI_PROFILE_DIR, { recursive: true });
-  const child = spawn(
-    chromePath,
-    [
-      '--remote-debugging-port=9222',
-      `--user-data-dir=${GEMINI_PROFILE_DIR}`,
-      '--no-first-run',
-      '--no-default-browser-check',
-      GEMINI_URL,
-    ],
-    { detached: true, stdio: 'ignore' }
-  );
-  child.unref();
-
-  for (let i = 0; i < 15; i++) {
-    await new Promise((r) => setTimeout(r, 1000));
-    try {
-      const res = await fetch(`${endpoint}/json/version`);
-      if (res.ok) return endpoint;
-    } catch (_) {}
-  }
-  throw new Error('启动独立 Chrome 调试端口 9222 失败，请检查 Chrome 安装路径。');
-}
-
-function readClipboardText() {
-  try {
-    return execSync(
-      'powershell -NoProfile -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Get-Clipboard -Raw"',
-      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
-    ).trim();
-  } catch (_) {
-    return '';
-  }
-}
-
-async function requestGeminiWeb(prompt, requiredMarker = '"content"') {
+async function requestGeminiWeb(prompt, requiredMarker = '===BODY===') {
   const { requestGeminiWeb: sharedRequest } = await import('file:///D:/gemini-auto-polish/gemini-web-client.mjs');
   return await sharedRequest(prompt, requiredMarker, process.cwd());
 }
 
-function extractJsonObject(rawText) {
-  let cleaned = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+function cleanSingleLine(val) {
+  return String(val || '')
+    .replace(/^```[a-z]*\s*/i, '')
+    .replace(/\s*```$/g, '')
+    .replace(/^["'“”`]+|["'“”`]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function parseTagList(raw) {
+  if (Array.isArray(raw)) {
+    return raw.map((t) => sanitizeSlug(t)).filter(Boolean);
+  }
+  const str = cleanSingleLine(raw);
+  if (!str || /^(?:none|n\/a|null|无|-)$/i.test(str)) return [];
+  return str
+    .replace(/^\[|\]$/g, '')
+    .split(/[,，;|/\r\n]+/)
+    .map((t) => sanitizeSlug(t.replace(/^[-*•\s]+/, '').replace(/['"`]/g, '')))
+    .filter((t) => t && t !== 'none' && t !== 'na');
+}
+
+function extractJsonObjectFallback(rawText) {
+  let cleaned = String(rawText || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
   const firstBrace = cleaned.indexOf('{');
   const lastBrace = cleaned.lastIndexOf('}');
-  if (firstBrace !== -1 && lastBrace > firstBrace) cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+  }
   return JSON.parse(cleaned);
+}
+
+function parseArticleResponse(rawText) {
+  const cleaned = String(rawText || '')
+    .replace(/^\s*```(?:markdown|md|text|txt)?\s*\r?\n/i, '')
+    .replace(/\r?\n```\s*$/g, '')
+    .trim();
+
+  const headerRegex =
+    /^[ \t]*(?:#+\s*)?(?:\*\*|__)?={2,}\s*(TITLE|SLUG|DESCRIPTION|TAGS|NEW_TAGS|HERO_IMAGE_PROMPT|BODY|CONTENT|END)\s*={2,}(?:\*\*|__)?[ \t]*(.*)$/gim;
+
+  const matches = [...cleaned.matchAll(headerRegex)];
+  if (matches.length > 0) {
+    const sections = {};
+    for (let i = 0; i < matches.length; i++) {
+      const key = matches[i][1].toUpperCase();
+      if (key === 'END') break;
+      const inlineVal = (matches[i][2] || '').trim();
+      const contentStart = matches[i].index + matches[i][0].length;
+      const contentEnd = i + 1 < matches.length ? matches[i + 1].index : cleaned.length;
+      const blockVal = cleaned.slice(contentStart, contentEnd).trim();
+      sections[key] = [inlineVal, blockVal].filter(Boolean).join('\n').trim();
+    }
+
+    const bodyText = (sections.BODY || sections.CONTENT || '')
+      .replace(/\r?\n```\s*$/g, '')
+      .trim();
+
+    if (sections.TITLE && bodyText) {
+      return {
+        title: cleanSingleLine(sections.TITLE),
+        slug: cleanSingleLine(sections.SLUG || ''),
+        description: cleanSingleLine(sections.DESCRIPTION || ''),
+        tags: parseTagList(sections.TAGS),
+        newTags: parseTagList(sections.NEW_TAGS),
+        heroImagePrompt: cleanSingleLine(sections.HERO_IMAGE_PROMPT || ''),
+        content: bodyText,
+      };
+    }
+  }
+
+  // 兜底兼容：若模型仍返回 JSON，直接自动解析
+  const obj = extractJsonObjectFallback(cleaned);
+  return {
+    title: cleanSingleLine(obj.title),
+    slug: cleanSingleLine(obj.slug || ''),
+    description: cleanSingleLine(obj.description || ''),
+    tags: parseTagList(obj.tags),
+    newTags: parseTagList(obj.newTags),
+    heroImagePrompt: cleanSingleLine(obj.heroImagePrompt || ''),
+    content: String(obj.content || obj.body || '').trim(),
+  };
 }
 
 function buildArticlePrompt(seedTitle, tagsPool, existingTitles) {
   const topicRule = seedTitle
-    ? `Target Title / Topic: "${seedTitle}". Keep or optimize it so core keywords sit at the VERY BEGINNING.`
-    : `Choose a high-intent B2B bamboo flooring / engineered bamboo topic for ${SITE_URL} avoiding: [${existingTitles.slice(-25).join(' | ')}]. Place core keywords at the VERY BEGINNING.`;
+    ? `Target Title / Topic: "${seedTitle}". Keep or refine it so the core keywords appear at the very beginning.`
+    : `Select a practical, high-intent B2B bamboo flooring or engineered bamboo topic for ${SITE_URL} that differs from these existing posts: [${existingTitles.slice(-25).join(' | ')}]. Place the core keywords at the very beginning of the title.`;
 
   return `
-Write a comprehensive, ~1,500-word English blog post for ${SITE_URL} strictly following every rule below:
+You are a technical bamboo flooring editor writing an original, ~1,500-word English blog post for ${SITE_URL}.
 
 ${topicRule}
 
-Requirements:
-1. GEO Optimization: Clear facts, verified industry specs, structured Markdown comparison/cost tables, and conclusion-first paragraphs right beneath headings.
-2. Outline Internally Only: Plan a logical outline internally; DO NOT include any outline in the output.
-3. Zero Citations: Strictly forbid [1], [2], [source], footnotes, or reference lists.
-4. Heading Hierarchy: Use ONLY H2 (##) and concise H3 (###) headings (under 45 chars). NEVER use H1 (#) or H4 (####) in the article body.
-5. Cover Image Prompt Only: Generate ONLY 1 hero cover image prompt (16:9 aspect ratio). Do NOT embed any images inside "content".
-6. Writing Style & Banned Words: Natural, authoritative, zero AI clichés, no math formulas. Strictly FORBIDDEN: "ultimate guide", "elevate", "transform", "today's", "in the world of", "in conclusion".
-7. SEO Description: ~30 words with core keywords at the very beginning.
-8. Tags: Select 3 to 5 lowercase hyphenated tags, prioritizing reuse from the Existing Tag Pool below. Put any newly created tags in "newTags".
+Editorial Guidelines:
+1. GEO Structure: Open each main section with a direct conclusion-first takeaway, include realistic industry specifications, and add 1–2 structured Markdown comparison or cost tables.
+2. No Visible Outline: Plan your structure internally and begin directly with the article body.
+3. Clean References: Omit inline citation brackets such as [1], [2], [source], footnotes, or reference lists.
+4. Heading Hierarchy: Use only H2 (##) and concise H3 (###) headings (under 45 characters). Avoid H1 (#) and H4 (####) inside the article body.
+5. Single Cover Image Prompt: Provide one detailed 16:9 English hero cover image prompt. Do not embed image links inside the article body.
+6. Tone & Word Choice: Write in a clear, grounded B2B style without math formulas or clichés ("ultimate guide", "elevate", "transform", "today's", "in the world of", "in conclusion").
+7. SEO Description: Around 30 words, starting with the core keywords.
+8. Tags: Choose 3 to 5 lowercase hyphenated tags, preferring reuse from the Existing Tag Pool below. List any newly created tags under NEW_TAGS (or write "none").
 Existing Tag Pool: ${tagsPool.join(', ')}
 
-CRITICAL OUTPUT RULE:
-Output ONLY one valid JSON code block (\`\`\`json ... \`\`\`) with NO conversational text before or after:
-{
-  "title": "Keyword-first optimized title",
-  "slug": "lowercase-hyphenated-url-slug-without-md",
-  "description": "30-word SEO description with core keywords at the very beginning",
-  "tags": ["bamboo-flooring", "tag-2", "tag-3"],
-  "newTags": [],
-  "heroImagePrompt": "Detailed English 16:9 hero cover image prompt",
-  "content": "Full ~1500-word Markdown body (no YAML frontmatter, no H1, no inline images, with Markdown tables)"
-}
+Output Format:
+Reply in plain text using the exact section markers below (do not use JSON):
+
+===TITLE===
+Keyword-first article title here
+===SLUG===
+lowercase-hyphenated-url-slug
+===DESCRIPTION===
+Concise 30-word SEO description starting with core keywords
+===TAGS===
+bamboo-flooring, tag-2, tag-3
+===NEW_TAGS===
+none
+===HERO_IMAGE_PROMPT===
+Detailed 16:9 photorealistic architectural photography prompt for the cover image
+===BODY===
+Full ~1,500-word Markdown article body here (no YAML frontmatter, no H1, no inline images, with structured Markdown tables)
+===END===
 `.trim();
 }
 
@@ -272,12 +309,15 @@ async function main() {
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
       console.log(`[网页版 Gemini] 第 ${attempt}/2 次尝试...`);
-      const rawText = await requestGeminiWeb(prompt, '"content"');
-      const obj = extractJsonObject(rawText);
+      const rawText = await requestGeminiWeb(prompt, '===BODY===');
+      const obj = parseArticleResponse(rawText);
       if (!obj.title || !obj.content || obj.content.trim().length < 500) {
-        throw new Error('返回的 JSON 缺少 title/content 或正文过短');
+        throw new Error('返回内容缺少标题/正文或正文过短');
       }
-      if (String(obj.slug || '').includes('lowercase-hyphenated-url-slug')) {
+      if (
+        String(obj.slug || '').includes('lowercase-hyphenated-url-slug') ||
+        String(obj.title || '').includes('Keyword-first article title here')
+      ) {
         throw new Error('检测到模板占位词');
       }
       parsed = obj;
@@ -291,7 +331,12 @@ async function main() {
   const finalTitle = repairCorruptedSymbols(parsed.title.trim());
   const finalDesc = repairCorruptedSymbols((parsed.description || finalTitle).trim());
   const finalBody = repairCorruptedSymbols(sanitizeMarkdownBody(parsed.content));
-  const heroPrompt = repairCorruptedSymbols((parsed.heroImagePrompt || '').trim());
+  const heroPrompt = repairCorruptedSymbols(
+    (
+      parsed.heroImagePrompt ||
+      `Photorealistic 16:9 architectural interior photograph illustrating ${finalTitle}, warm natural daylight, clean wood and bamboo textures, no text or watermarks`
+    ).trim()
+  );
 
   let slug = (target.slug ? sanitizeSlug(target.slug) : sanitizeSlug(parsed.slug || finalTitle)) || `post-${today}`;
   let counter = 2;

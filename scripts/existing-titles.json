@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-24T05:00:54.009Z",
+  "updatedAt": "2026-12-25T05:01:33.022Z",
   "stats": {
     "totalRecords": 88,
     "uniqueTitlesForDedup": 88,
-    "uniqueTagsInPool": 29,
-    "unpublishedInQueue": 47,
+    "uniqueTagsInPool": 30,
+    "unpublishedInQueue": 46,
     "lowWatermark": 15,
     "needReplenish": false
   },
@@ -34,6 +34,7 @@
     "machining-parameters",
     "plyboo-bamboo",
     "quality-control",
+    "radiant-heat",
     "strand-woven-bamboo",
     "sustainable-flooring",
     "waterproof-flooring",
@@ -162,6 +163,19 @@
         "buyer-guide",
         "flooring-cost",
         "humidity-control"
+      ],
+      "published": true
+    },
+    {
+      "slug": "bamboo-flooring-over-radiant-heat",
+      "finalTitle": "Bamboo Flooring Over Radiant Heat: Limits & Safe Specs",
+      "plannedTitle": "",
+      "tags": [
+        "bamboo-flooring",
+        "strand-woven-bamboo",
+        "humidity-control",
+        "buyer-guide",
+        "radiant-heat"
       ],
       "published": true
     },
@@ -553,13 +567,6 @@
     },
     {
       "slug": "",
-      "finalTitle": "Bamboo Flooring Over Radiant Heat: Limits & Safe Specs",
-      "plannedTitle": "",
-      "tags": [],
-      "published": false
-    },
-    {
-      "slug": "",
       "finalTitle": "Subfloor Preparation Checklist Before Installing Bamboo Floors",
       "plannedTitle": "",
       "tags": [],
@@ -892,6 +899,7 @@
     "Bamboo Flooring Denting: How to Spot a Soft Floor Before You Buy It",
     "Bamboo Flooring Installation Mistakes: 7 Errors That Cause Buckling",
     "Bamboo Flooring Myths: 7 Misconceptions That Cost Homeowners Thousands",
+    "Bamboo Flooring Over Radiant Heat: Limits & Safe Specs",
     "Bamboo Flooring Pros and Cons A Complete Guide for Eco-Conscious Buyers",
     "Bamboo Flooring: Shaw Floors vs. Mannington - Is Either Worth It?",
     "Bamboo Flooring vs. Hardwood Cost: A Line-by-Line Price Breakdown",
@@ -923,7 +931,6 @@
     "US Bamboo Flooring Market: Regional Humidity & Buyer Habits",
     "Home Depot vs. Specialty Brands Where Should You Buy Your Sustainable Bamboo Floor?",
     "Woodpecker Bamboo Flooring Review: Is the UK Favorite Worth Importing?",
-    "Bamboo Flooring Over Radiant Heat: Limits & Safe Specs",
     "Subfloor Preparation Checklist Before Installing Bamboo Floors",
     "Australia Bamboo Flooring: Bushfire, UV & Coastal Humidity",
     "Bamboo Skirting & Transition Strips: Clean Floor Finishing",
