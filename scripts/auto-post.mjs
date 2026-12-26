@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 
-const SITE_URL = 'https://allbambooflooring.com';
+const SITE_URL = '[https://allbambooflooring.com](https://allbambooflooring.com)';
 const POST_URL_PREFIX = 'posts';
 const AUTO_GIT_PUSH = true;
 
@@ -143,7 +143,7 @@ function createPlaceholderImage(outputPath) {
   console.log(`[占位封面] ${placeholder} -> ${path.basename(outputPath)}`);
 }
 
-async function requestGeminiWeb(prompt, requiredMarker = '===BODY===') {
+async function requestGeminiWeb(prompt, requiredMarker = '[[BODY]]') {
   const { requestGeminiWeb: sharedRequest } = await import('file:///D:/gemini-auto-polish/gemini-web-client.mjs');
   return await sharedRequest(prompt, requiredMarker, process.cwd());
 }
@@ -186,8 +186,9 @@ function parseArticleResponse(rawText) {
     .replace(/\r?\n```\s*$/g, '')
     .trim();
 
+  // 主格式 [[KEY]]，同时兼容被 Markdown 吞字后的 =KEY= / ===KEY=== / @@KEY@@
   const headerRegex =
-    /^[ \t]*(?:#+\s*)?(?:\*\*|__)?={2,}\s*(TITLE|SLUG|DESCRIPTION|TAGS|NEW_TAGS|HERO_IMAGE_PROMPT|BODY|CONTENT|END)\s*={2,}(?:\*\*|__)?[ \t]*(.*)$/gim;
+    /^[ \t]*(?:#+\s*)?(?:\*\*|__)?(?:\[\[|={1,3}|@@)\s*(TITLE|SLUG|DESCRIPTION|TAGS|NEW_TAGS|HERO_IMAGE_PROMPT|BODY|CONTENT|END)\s*(?:\]\]|={1,3}|@@)(?:\*\*|__)?[ \t]*(.*)$/gim;
 
   const matches = [...cleaned.matchAll(headerRegex)];
   if (matches.length > 0) {
@@ -256,21 +257,21 @@ Existing Tag Pool: ${tagsPool.join(', ')}
 Output Format:
 Reply in plain text using the exact section markers below (do not use JSON):
 
-===TITLE===
+[[TITLE]]
 Keyword-first article title here
-===SLUG===
+[[SLUG]]
 lowercase-hyphenated-url-slug
-===DESCRIPTION===
+[[DESCRIPTION]]
 Concise 30-word SEO description starting with core keywords
-===TAGS===
+[[TAGS]]
 bamboo-flooring, tag-2, tag-3
-===NEW_TAGS===
+[[NEW_TAGS]]
 none
-===HERO_IMAGE_PROMPT===
+[[HERO_IMAGE_PROMPT]]
 Detailed 16:9 photorealistic architectural photography prompt for the cover image
-===BODY===
+[[BODY]]
 Full ~1,500-word Markdown article body here (no YAML frontmatter, no H1, no inline images, with structured Markdown tables)
-===END===
+[[END]]
 `.trim();
 }
 
@@ -309,7 +310,7 @@ async function main() {
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
       console.log(`[网页版 Gemini] 第 ${attempt}/2 次尝试...`);
-      const rawText = await requestGeminiWeb(prompt, '===BODY===');
+      const rawText = await requestGeminiWeb(prompt, '[[BODY]]');
       const obj = parseArticleResponse(rawText);
       if (!obj.title || !obj.content || obj.content.trim().length < 500) {
         throw new Error('返回内容缺少标题/正文或正文过短');
@@ -324,6 +325,9 @@ async function main() {
       break;
     } catch (err) {
       console.warn(`[网页版 Gemini] 第 ${attempt} 次失败: ${err.message}`);
+      if (err.code === 'PREFLIGHT_FAILED' || err.code === 'QUOTA_LIMIT') {
+        throw err;
+      }
     }
   }
   if (!parsed) throw new Error('网页版 Gemini 生成失败，终止发布。');
