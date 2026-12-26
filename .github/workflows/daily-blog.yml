@@ -1,9 +1,9 @@
 name: Daily Auto Blog
 
 on:
-  schedule:
-    # 每天 UTC 22:00 执行（对应北京时间每天上午 06:00）
-    - cron: '0 22 * * *'
+  # [已迁移至 Antigravity Cloud Automations，停用旧定时触发，保留手动按钮]
+  #   # 每天 UTC 22:00 执行（对应北京时间每天上午 06:00）
+  #   - cron: '0 22 * * *'
   workflow_dispatch:
 
 jobs:
