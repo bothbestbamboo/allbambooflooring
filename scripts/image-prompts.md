@@ -1,3 +1,14 @@
+## 2026-12-27 | Australia Bamboo Flooring: Bushfire, UV & Coastal Humidity
+- **博文文件**: `src/content/posts/australia-bamboo-flooring-bushfire-uv-coastal-humidity.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `Pro`
+
+### 封面图文件名: `australia-bamboo-flooring-bushfire-uv-coastal-humidity-hero.jpg` (16:9)
+```text
+Photorealistic 16:9 editorial architectural interior photograph of a contemporary coastal Australian living room featuring wide-plank pale natural matte strand-woven bamboo flooring. Floor-to-ceiling black aluminum-framed sliding glass doors open partially onto a sheltered exterior verandah overlooking native eucalyptus trees and distant bright coastal daylight. Crisp angled Australian morning sunlight falls gently across the brushed bamboo fiber grain without blown-out highlights, highlighting authentic low-sheen micro-bevel plank joints. Minimalist oatmeal linen sofa, pale timber low coffee table, clean plaster walls, subtle realistic shadows cast by sheer linen curtains along the perimeter. Shot on a 35mm full-frame camera at a low diagonal eye-level angle with balanced architectural composition, shallow depth of field toward the garden, realistic natural color grading, no text, no words, no letters, no watermark
+```
+
+---
 ## 2026-12-26 | Subfloor Preparation Checklist Before Installing Bamboo Floors
 - **博文文件**: `src/content/posts/subfloor-preparation-checklist-bamboo-floors.md`
 - **图片存放目录**: `src/assets/images/gallery/`
