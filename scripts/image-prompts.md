@@ -9,6 +9,7 @@ Photorealistic 16:9 editorial architectural interior photograph of a contemporar
 ```
 
 ---
+
 ## 2026-12-26 | Subfloor Preparation Checklist Before Installing Bamboo Floors
 - **博文文件**: `src/content/posts/subfloor-preparation-checklist-bamboo-floors.md`
 - **图片存放目录**: `src/assets/images/gallery/`
@@ -41,18 +42,6 @@ Wide-angle architectural interior photograph of a sunlit modern living room with
 ### 封面图文件名: `eu-bamboo-flooring-importers-compliance-sourcing-checklist-hero.jpg` (16:9)
 ```text
 Photorealistic 16:9 editorial photograph inside a sunlit modern European port warehouse and quality inspection area, showing neatly stacked bundles of natural horizontal, carbonized vertical, and dark strand-woven bamboo flooring planks resting on stamped ISPM 15 heat-treated wooden pallets. On the top exposed plank sit a digital pin-type moisture meter, stainless steel Vernier calipers, and a blank cream technical folder. Crisp architectural daylight streams through tall steel-framed clerestory windows, polished concrete floor, shallow depth of field with soft shipping containers visible through an open loading bay in the distance, realistic wood and bamboo fiber grain textures, clean neutral color palette, shot on a 35mm full-frame lens, no text, no logos, no watermarks.
-```
-
----
-
-## 2026-12-23 | UK Bamboo Flooring Guide: Damp Climate & Older Home Floors
-- **博文文件**: `src/content/posts/uk-bamboo-flooring-guide-damp-climate-older-homes.md`
-- **图片存放目录**: `src/assets/images/gallery/`
-- **生成模型**: `gemini-web-account`
-
-### 封面图文件名: `uk-bamboo-flooring-guide-damp-climate-older-homes-hero.jpg` (16:9)
-```text
-Editorial architectural interior photograph of a restored Victorian terraced living room in the UK featuring wide-plank matte carbonised strand-woven bamboo flooring laid flush beside classic white-painted timber skirting boards and a dark cast-iron radiator. Soft, diffused overcast British daylight streams through a tall bay window across the subtle woven bamboo fibre grain, highlighting natural warm honey-brown tones and a crisp low-sheen finish. Linen sofa, minimalist oak coffee table, muted sage plaster walls, subtle realistic shadows, authentic residential proportions, shot on a 35mm full-frame camera at low eye level, sharp focus across foreground planks, natural colour grading, 16:9 widescreen aspect ratio, no text, no logos, no watermarks.
 ```
 
 ---
