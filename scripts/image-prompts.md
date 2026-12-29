@@ -1,3 +1,14 @@
+## 2026-12-29 | Water-Resistant vs Waterproof Bamboo Flooring Explained
+- **博文文件**: `src/content/posts/water-resistant-vs-waterproof-bamboo-flooring.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `Pro`
+
+### 封面图文件名: `water-resistant-vs-waterproof-bamboo-flooring-hero.jpg` (16:9)
+```text
+Photorealistic 16:9 editorial architectural interior photograph inside a bright contemporary residential kitchen focusing on wide-plank natural honey matte rigid-core strand-woven bamboo flooring directly beside pale stone base cabinetry and a matte brushed stainless dishwasher toe-kick. A few small, realistic clear water droplets bead cleanly on the sealed flat surface of the bamboo plank near the foreground seam, illustrating surface spill resistance without heavy puddles or flooding. Natural late-morning daylight enters from an off-camera window at a low raking angle, revealing authentic woven bamboo fiber grain, crisp tight click-lock micro-bevel plank joints, subtle matte low-sheen finish reflections, and a neat flush silicone-sealed stone perimeter. Clean neutral Scandinavian-modern palette, shot on a 35mm full-frame camera from a slightly raised low diagonal perspective with shallow depth of field gently softening the background cabinetry, accurate natural color grading, no text, no words, no letters, no watermark
+```
+
+---
 ## 2026-12-28 | Bamboo Skirting & Transition Strips: Clean Floor Finishing
 - **博文文件**: `src/content/posts/bamboo-skirting-transition-strips-clean-floor-finishing.md`
 - **图片存放目录**: `src/assets/images/gallery/`
