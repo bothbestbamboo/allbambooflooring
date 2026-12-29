@@ -15,16 +15,16 @@ Left unaddressed, swollen board edges press relentlessly against neighboring pla
 
 ## The Mechanical Physics of Bamboo Cupping
 
-Bamboo is not standard timber; it is an arborescent grass composed of dense vascular bundles embedded in parenchymal tissue. In horizontal and vertical bamboo, these fibers maintain linear structural orientations. In strand-woven bamboo, fibers are shredded, coated with phenolic or polyurethane resin, and compressed under hydraulic presses exceeding 2,500 metric tons. This process increases density to between 1.05 and 1.15 grams per cubic centimeter.
+Bamboo is not standard timber; it is an arborescent grass composed of dense vascular bundles embedded in parenchymal tissue. In [horizontal and vertical](/posts/bamboo-flooring-color-grain-hub/) bamboo, these fibers maintain linear structural orientations. In strand-woven bamboo, fibers are shredded, coated with phenolic or polyurethane resin, and compressed under hydraulic presses exceeding 2,500 metric tons. This process increases density to between 1.05 and 1.15 grams per cubic centimeter.
 
 ![Macro view of cupped bamboo floor joints demonstrating edge elevation](../../assets/images/gallery/bamboo-floor-cupping-causes-solutions-1.jpg)
 
-Despite high resin content, strand-woven bamboo remains hygroscopic. The material continuously exchanges moisture vapor with its surrounding microclimate until it reaches Equilibrium Moisture Content (EMC). Under ideal indoor parameters of 40% to 50% relative humidity at 20 degrees Celsius, bamboo stabilizes at roughly 8% moisture content.
+Despite high resin content, strand-woven bamboo remains hygroscopic. The material continuously exchanges moisture vapor with its surrounding microclimate until it reaches [Equilibrium Moisture Content](/posts/bamboo-flooring-acclimation-guide/) (EMC). Under ideal indoor parameters of 40% to 50% relative humidity at 20 degrees Celsius, bamboo stabilizes at roughly 8% moisture content.
 
 Cupping develops when an imbalance forms between the two primary faces of the plank:
 
 * **Bottom Expansion**: Excess moisture migrating upward through the subfloor enters the bottom face. The underside swells along its transverse axis, pushing the edges upward.
-* **Surface Desiccation**: Rapid drops in indoor relative humidity dry the top surface faster than moisture can equalize from the subfloor. The top shrinks, pulling the edges upward into a concave curve.
+* **Surface Desiccation**: Rapid drops in indoor [relative humidity](/archive/tag/humidity-control/) dry the top surface faster than moisture can equalize from the subfloor. The top shrinks, pulling the edges upward into a concave curve.
 * **Restricted Lateral Movement**: If perimeter expansion gaps are absent or blocked, overall floor expansion meets immovable perimeter walls, deflecting plank edges upward.
 
 ## Diagnostic Thresholds and Severity Parameters

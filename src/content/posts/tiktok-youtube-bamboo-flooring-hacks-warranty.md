@@ -11,7 +11,7 @@ image: "../../assets/images/gallery/bamboo-flooring-hacks-tiktok-youtube-hero.jp
 
 A short video showing someone revive a scratched floor with a tea towel and an iron gets shared because it looks like magic and costs nothing. Some of those clips are genuinely useful. Others will cost you a five thousand dollar floor and a denied claim, and the video never mentions the second part.
 
-The dividing line is not skill or difficulty. It is whether the method puts heat, acid, abrasion, or a new coating onto the factory finish. Warranties on bamboo flooring are written around exactly those four things, and a thirty second clip cannot show you the clause.
+The dividing line is not skill or difficulty. It is whether the method puts heat, acid, abrasion, or a new coating onto the factory finish. Warranties on [bamboo flooring](/archive/category/bamboo-flooring/) are written around exactly those four things, and a thirty second clip cannot show you the clause.
 
 ## Why a Viral Tip Can Cost You the Warranty
 
@@ -29,7 +29,7 @@ Moisture, abrasion, and coating changes are the three ways a floor fails a warra
 
 ### Hack one: the low angle flashlight check
 
-Lay a bright flashlight on the floor at one end of a room and look across the surface from the other end with your eye close to the floor. Any cupping, crowning, or lifted seam shows as a shadow line that flat overhead light hides completely.
+Lay a bright flashlight on the floor at one end of a room and look across the surface from the other end with your eye close to the floor. Any [cupping](/posts/bamboo-floor-cupping-causes-solutions/), crowning, or lifted seam shows as a shadow line that flat overhead light hides completely.
 
 This one is free and does no harm, and it is the most useful clip in the category. Run it once a season, especially after a humid summer, because catching a cupped edge early is the difference between a repair and a replacement.
 

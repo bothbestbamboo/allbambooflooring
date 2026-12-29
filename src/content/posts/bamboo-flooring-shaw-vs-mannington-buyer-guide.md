@@ -11,7 +11,7 @@ image: "../../assets/images/gallery/shaw-vs-mannington-bamboo-hero.jpg"
 
 When you step into a flooring showroom, you are immediately bombarded with massive displays from industry giants. Brands like Shaw Floors and Mannington dominate the hard surface market, offering everything from luxury vinyl plank to premium engineered hardwood. But when it comes to their bamboo lines, the conversation shifts dramatically. Bamboo is a unique beast. It is a grass compressed into a highly durable floor covering, meaning it behaves differently than traditional oak, maple, or hickory. 
 
-Buyers often assume that purchasing a bamboo floor from a massive, reputable brand guarantees a flawless experience. The reality is far more nuanced. Both Shaw and Mannington have offered various iterations of bamboo flooring over the years, testing different construction methods, core materials, and locking mechanisms. Knowing whether either brand's bamboo line is worth your investment requires looking past the glossy marketing brochures and directly into the milling quality, the core stability, and the extremely strict fine print of their warranties.
+Buyers often assume that purchasing a bamboo floor from a massive, reputable brand guarantees a flawless experience. The reality is far more nuanced. Both Shaw and Mannington have offered various iterations of [bamboo flooring](/archive/category/bamboo-flooring/) over the years, testing different construction methods, core materials, and locking mechanisms. Knowing whether either brand's bamboo line is worth your investment requires looking past the glossy marketing brochures and directly into the milling quality, the core stability, and the extremely strict fine print of their warranties.
 
 ## Examining Shaw Floors Bamboo
 
@@ -21,9 +21,9 @@ This engineered approach is highly deliberate. Bamboo is naturally hygroscopic, 
 
 ### Where Shaw Excels
 
-The primary advantage of Shaw’s engineered bamboo lines is dimensional stability. If you live in a region with distinct seasonal changes—where summers are humid and winters are bone-dry from indoor heating—an engineered core will resist cupping and crowning much better than solid horizontal or vertical bamboo. 
+The primary advantage of Shaw’s engineered bamboo lines is dimensional stability. If you live in a region with distinct seasonal changes—where summers are humid and winters are bone-dry from indoor heating—an engineered core will resist [cupping](/posts/bamboo-floor-cupping-causes-solutions/) and crowning much better than solid horizontal or vertical bamboo. 
 
-Additionally, Shaw utilizes advanced finishing techniques. Their factory-applied aluminum oxide finishes are cured under UV light, creating a wear layer that is highly resistant to micro-scratches from pet claws and shoe soles. For homeowners who want the exotic look of bamboo without the extreme climate sensitivity of solid planks, Shaw's engineered constructions provide a safer entry point. Their locking mechanisms are also highly engineered, allowing for floating installations that move as a single cohesive unit rather than fighting against individual plank expansion.
+Additionally, Shaw utilizes advanced finishing techniques. Their factory-applied aluminum oxide finishes are cured under UV light, creating a wear layer that is highly resistant to micro-scratches from [pet claws](/posts/pet-safe-baby-safe-allergy-safe-bamboo-flooring/) and shoe soles. For homeowners who want the exotic look of bamboo without the extreme climate sensitivity of solid planks, Shaw's engineered constructions provide a safer entry point. Their locking mechanisms are also highly engineered, allowing for floating installations that move as a single cohesive unit rather than fighting against individual plank expansion.
 
 ### Where Shaw Falls Short
 

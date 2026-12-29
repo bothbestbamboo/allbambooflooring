@@ -13,7 +13,7 @@ Buying bamboo flooring in the United States involves choosing between two fundam
 
 ## How US Bamboo Flooring Distribution Works
 
-Over 90% of commercial bamboo flooring sold in the United States originates from Moso bamboo (*Phyllostachys edulis*) mills in China, primarily in Zhejiang, Fujian, and Jiangxi provinces, before splitting into distinct domestic sales paths. Each intermediary layer adds warehousing, customs brokerage, quality inspection, and working capital expenses in exchange for smaller order minimums and faster delivery.
+Over 90% of commercial [bamboo flooring](/archive/category/bamboo-flooring/) sold in the United States originates from Moso bamboo (*Phyllostachys edulis*) mills in China, primarily in Zhejiang, Fujian, and Jiangxi provinces, before splitting into distinct domestic sales paths. Each intermediary layer adds warehousing, customs brokerage, quality inspection, and working capital expenses in exchange for smaller order minimums and faster delivery.
 
 Traditional two-step distribution moves product from overseas mills to US importers, then to regional flooring distributors, and finally to local retail showrooms or commercial installers. Modern direct-to-consumer brands and national home improvement chains compress those steps by importing private-label containers directly into domestic regional hubs.
 
@@ -32,7 +32,7 @@ Retail channels prioritize immediate access, carton-level ordering, and consumer
 
 ### Big-Box Home Improvement Chains
 
-National chains such as Home Depot, Lowe's, and Floor & Decor dominate mass-market bamboo sales by importing private-label SKUs directly from overseas factories at container scale. Floor & Decor carries dedicated in-stock lines like Eco Forest and AquaGuard ranging from $3.59 to $5.29 per square foot, while Home Depot stocks private brands such as Home Decorators Collection and Lifeproof between $3.50 and $4.30 per square foot.
+National chains such as [Home Depot](/posts/bamboo-flooring-cost-2026-lowes-home-depot-costco/), Lowe's, and Floor & Decor dominate mass-market bamboo sales by importing private-label SKUs directly from overseas factories at container scale. Floor & Decor carries dedicated in-stock lines like Eco Forest and AquaGuard ranging from $3.59 to $5.29 per square foot, while Home Depot stocks private brands such as Home Decorators Collection and Lifeproof between $3.50 and $4.30 per square foot.
 
 Stocked big-box offerings skew heavily toward 3/8-inch to 1/2-inch engineered click-lock planks with 1.2 mm to 2.0 mm wear layers designed for floating DIY installations. While big-box stores provide unmatched carton-by-carton return policies and zero shipping fees for in-store pickup, SKU continuity is short, making it difficult to source matching transition moldings or replacement boxes two years after installation.
 
@@ -40,7 +40,7 @@ Stocked big-box offerings skew heavily toward 3/8-inch to 1/2-inch engineered cl
 
 Independent flooring showrooms account for the largest share of mid-to-high-end residential bamboo sales because they carry thicker architectural specifications rarely stocked at home centers. Dealers typically represent established specification brands like Teragren, Plyboo, Dasso, and higher-tier CALI collections, retailing between $5.50 and $10.00 per square foot.
 
-These dealers earn their markup through technical oversight rather than volume discounting. Showroom staff verify subfloor moisture readings, specify compatible elastomeric urethane adhesives, order color-matched stair treads and flush vents, and stand behind installation warranties when humidity shifts occur.
+These dealers earn their markup through technical oversight rather than volume discounting. Showroom staff verify subfloor moisture readings, specify compatible elastomeric urethane adhesives, order color-matched [stair treads](/posts/bamboo-stair-treads-nosings-matching-bamboo-floors/) and flush vents, and stand behind installation warranties when humidity shifts occur.
 
 ### Direct-to-Consumer Online Brands
 

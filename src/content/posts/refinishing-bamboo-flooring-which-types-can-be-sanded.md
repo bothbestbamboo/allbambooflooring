@@ -19,7 +19,7 @@ Homeowners get caught out because the word bamboo covers at least four different
 
 ## Why Construction Decides Everything
 
-Bamboo flooring starts as strips of grass, not lumber. How those strips are arranged and bonded decides whether a sander can ever touch the surface again.
+[Bamboo flooring](/archive/category/bamboo-flooring/) starts as strips of grass, not lumber. How those strips are arranged and bonded decides whether a sander can ever touch the surface again.
 
 ### Horizontal and vertical planks
 
@@ -63,7 +63,7 @@ A floating floor is not fastened to the subfloor. A drum sander pushes laterally
 
 ### Carbonized and hand-scraped surfaces
 
-Carbonized bamboo is heat-treated to darken the fibers, and that color only goes partway into the material. Sanding removes the tone and leaves a pale, uneven surface you cannot match to the rest of the room. Hand-scraped and wire-brushed finishes are shaped into the surface itself, so sanding flattens them permanently.
+[Carbonized bamboo](/posts/bamboo-flooring-carbonization-hardness-color/) is heat-treated to darken the fibers, and that color only goes partway into the material. Sanding removes the tone and leaves a pale, uneven surface you cannot match to the rest of the room. Hand-scraped and wire-brushed finishes are shaped into the surface itself, so sanding flattens them permanently.
 
 ![Lifted click-lock bamboo plank showing a thin top veneer and a fiberboard core, joints slightly separated at the seam](@assets/images/gallery/refinishing-bamboo-flooring-click-lock-core.jpg)
 
@@ -83,7 +83,7 @@ The catch is compatibility. A screen and recoat only works over a polyurethane f
 
 ## When the Floor Is Past Saving
 
-Cupping that will not flatten after a month of stable humidity, planks separating at the seams, dark staining spreading from below, or soft spots near a sink all point to moisture damage in the core. Sanding a swollen floor removes the symptom and leaves the cause in place. Replacement is the honest answer in those cases, and no amount of skill changes it.
+[Cupping](/posts/bamboo-floor-cupping-causes-solutions/) that will not flatten after a month of stable humidity, planks separating at the seams, dark staining spreading from below, or soft spots near a sink all point to moisture damage in the core. Sanding a swollen floor removes the symptom and leaves the cause in place. Replacement is the honest answer in those cases, and no amount of skill changes it.
 
 ## What It Costs Against Replacement
 

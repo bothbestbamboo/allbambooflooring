@@ -11,7 +11,7 @@ image: "../../assets/images/gallery/dasso-bamboo-vs-mannington-hardwood-hero.jpg
 
 Showroom samples lie by omission. Every plank looks crisp under overhead store lights, freshly milled and untouched by grit, pet nails, sliding dining chairs, or ten cycles of winter furnace air. The real divide between Dasso bamboo and Mannington hardwood shows up around year seven to year ten, long after the installation crew has packed up and the floor has absorbed a decade of ordinary household abuse.
 
-After ten years of residential wear, **Dasso strand-woven bamboo holds a clear lead in dent resistance and structural density, while Mannington engineered hardwood hides fine surface scratches more gracefully and ages with a softer, more traditional patina.** Both floors can easily pass the ten-year mark without needing replacement, yet they show their mileage in completely different ways. Understanding those wear patterns upfront saves you from buying the wrong surface for how your household actually lives.
+After ten years of residential wear, **Dasso strand-woven bamboo holds a clear lead in [dent resistance](/posts/bamboo-flooring-denting-how-to-spot-a-soft-floor-before-you-buy/) and structural density, while Mannington engineered hardwood hides fine surface scratches more gracefully and ages with a softer, more traditional patina.** Both floors can easily pass the ten-year mark without needing replacement, yet they show their mileage in completely different ways. Understanding those wear patterns upfront saves you from buying the wrong surface for how your household actually lives.
 
 ## Surface Scratches and Dent Resistance at Year Ten
 
@@ -19,7 +19,7 @@ Most homeowners lump scratches and dents together, but flooring engineers treat 
 
 ### Janka Hardness vs. Real Impact
 
-Dasso built its reputation on high-density strand-woven and fused bamboo, compressing shredded Moso bamboo fibers under intense heat and pressure until the finished board reaches a density of roughly 1,150 to 1,200 kilograms per cubic meter. On the Janka hardness scale, quality strand-woven bamboo routinely scores above 3,000 pounds-force and often pushes past 4,000 pounds-force, while Dasso's fused bamboo lines test at 80 to 100 Newtons per square millimeter on the Brinell scale.
+Dasso built its reputation on high-density strand-woven and fused bamboo, compressing shredded Moso bamboo fibers under intense heat and pressure until the finished board reaches a density of roughly 1,150 to 1,200 kilograms per cubic meter. On the [Janka hardness](/posts/bamboo-flooring-carbonization-hardness-color/) scale, quality strand-woven bamboo routinely scores above 3,000 pounds-force and often pushes past 4,000 pounds-force, while Dasso's fused bamboo lines test at 80 to 100 Newtons per square millimeter on the Brinell scale.
 
 Compare that against the wood species Mannington uses across its engineered hardwood collections. Northern red oak sits around 1,290 pounds-force on the Janka scale, white oak lands near 1,360, hard maple reaches 1,450, and hickory tops out around 1,820. Even hickory—one of the toughest domestic hardwoods—gives way under concentrated point loads far sooner than compressed strand bamboo.
 
@@ -43,7 +43,7 @@ Ten years means ten dry winters with the heat running and ten humid summers with
 
 Mannington manufactures primarily multi-ply engineered hardwood, available in thicknesses ranging from 3/8 inch up to 5/8 inch and plank widths stretching from 5 inches to 9.5 inches. Cross-layered plywood cores counteract natural wood movement much better than traditional 3/4-inch solid oak planks, which is why Mannington backs its hardwood with a limited lifetime structural warranty against buckling, warping, twisting, or ply separation under normal indoor conditions.
 
-Even so, real wood veneers still react to indoor air that gets too dry. Mannington's warranty explicitly notes that extreme humidity swings can cause checking—fine hairline splits along the wood grain—and excludes that damage when homes lack climate control. Keeping indoor relative humidity between 35 and 55 percent is non-negotiable if you want wide-plank Mannington oak to stay tight through year ten.
+Even so, real wood veneers still react to indoor air that gets too dry. Mannington's warranty explicitly notes that extreme humidity swings can cause checking—fine hairline splits along the wood grain—and excludes that damage when homes lack climate control. Keeping indoor [relative humidity](/archive/tag/humidity-control/) between 35 and 55 percent is non-negotiable if you want wide-plank Mannington oak to stay tight through year ten.
 
 Dasso's compressed bamboo products behave differently because the original cellular structure of the grass has been shredded, infused with resin, and fused under extreme pressure. In Dasso's fused bamboo lines, sugars and starches are extracted and replaced with phenolic resin, dropping width swelling rates to around 0.6 percent and earning Durability Class 1 ratings. Standard interior strand-woven bamboo still expands and contracts with seasonal moisture shifts—and needs proper acclimation before installation—yet well-milled high-density bamboo planks resist cupping and warping remarkably well once the home's humidity stays steady.
 

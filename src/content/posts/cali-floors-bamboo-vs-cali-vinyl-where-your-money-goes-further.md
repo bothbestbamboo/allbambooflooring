@@ -29,7 +29,7 @@ Cali vinyl is a rigid core plank, either stone polymer or wood polymer composite
 
 ![Close-up of a strand woven bamboo plank showing dense compressed fibers and a tight organic grain](../../assets/images/gallery/cali-floors-bamboo-vs-cali-vinyl-bamboo-plank.jpg)
 
-Cali's fossilized bamboo carries a Janka hardness rating well above five thousand, which places it ahead of red oak and maple. Hardness decides how a floor takes abuse, and it cuts both ways.
+Cali's fossilized bamboo carries a [Janka hardness](/posts/bamboo-flooring-carbonization-hardness-color/) rating well above five thousand, which places it ahead of red oak and maple. Hardness decides how a floor takes abuse, and it cuts both ways.
 
 ### Where bamboo's hardness shows
 
@@ -61,7 +61,7 @@ This is where the two products split hardest, and where most buyers should actua
 
 ### Bamboo and moisture
 
-Bamboo is a grass, and it responds to humidity the way grass does. A bamboo floor in a bathroom, a laundry room, or a below-grade basement is a warranty risk. It needs time to acclimate before installation and a stable indoor humidity after, and standing water can make it cup, swell, or grow mold at the seams.
+Bamboo is a grass, and it responds to humidity the way grass does. A bamboo floor in a bathroom, a laundry room, or a [below-grade](/posts/bamboo-flooring-bathroom-basement-moisture-truth/) basement is a warranty risk. It needs time to acclimate before installation and a stable indoor humidity after, and standing water can make it cup, swell, or grow mold at the seams.
 
 ### Vinyl and water
 
@@ -75,7 +75,7 @@ The sticker price of the plank is only part of the story, and for bamboo the gap
 
 ### Bamboo is a glue and nail job
 
-Solid and engineered bamboo is generally nailed or glued down, which means professional labor, subfloor preparation, and time. The planks also have to sit in the room for days to acclimate before they go down. Labor pushes the installed cost well above the price printed on the box.
+Solid and engineered bamboo is generally nailed or glued down, which means professional labor, [subfloor preparation](/posts/subfloor-preparation-checklist-bamboo-floors/), and time. The planks also have to sit in the room for days to acclimate before they go down. Labor pushes the installed cost well above the price printed on the box.
 
 ### Vinyl is a weekend job
 

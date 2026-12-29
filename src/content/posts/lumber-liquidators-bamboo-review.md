@@ -21,11 +21,11 @@ Lumber Liquidators does not manufacture its own flooring; it sources Morning Sta
 | Engineered Click-Lock | Thin bamboo veneer over HDF or ply core | 3/8 in – 9/16 in | 2,500 – 3,200 lbf (surface) | $2.49 – $3.69 | Floating click-lock |
 | Solid Strand-Woven (Standard & XD) | Compressed bamboo fibers + resin | 1/2 in – 9/16 in | 3,000 – 4,000+ lbf | $3.19 – $4.49 | Nail-down, glue-down, or float |
 
-Traditional horizontal and vertical Morning Star planks offer the classic segmented node pattern, yet their lower Janka hardness makes them roughly as dent-prone as Red Oak (1,290 lbf). Most buyers seeking durability gravitate toward Morning Star Solid Strand or Morning Star XD. In strand-woven manufacturing, shredded bamboo stalks are bound with phenolic resin under extreme heat and hydraulic pressure, creating a dense composite that resists heel indentations and dropped kitchenware better than hickory or maple.
+Traditional horizontal and vertical Morning Star planks offer the classic segmented node pattern, yet their lower [Janka hardness](/posts/bamboo-flooring-carbonization-hardness-color/) makes them roughly as dent-prone as Red Oak (1,290 lbf). Most buyers seeking durability gravitate toward Morning Star Solid Strand or Morning Star XD. In strand-woven manufacturing, shredded bamboo stalks are bound with phenolic resin under extreme heat and hydraulic pressure, creating a dense composite that resists heel indentations and dropped kitchenware better than hickory or maple.
 
 ## Price vs. Specialty Brands: Where the Savings Come From
 
-Morning Star bamboo costs significantly less upfront than direct-to-consumer brands such as Ambient Bamboo or Cali Floors, but accessories, waste allowances, and adhesive costs narrow the total project gap. Retailers that advertise $2.49-per-square-foot flooring frequently recover margin on transitions, stair nosings, underlayment, and proprietary moisture-barrier adhesives.
+Morning Star bamboo costs significantly less upfront than direct-to-consumer brands such as Ambient Bamboo or Cali Floors, but accessories, waste allowances, and adhesive costs narrow the total project gap. Retailers that advertise $2.49-per-square-foot flooring frequently recover margin on transitions, [stair nosings](/posts/bamboo-stair-treads-nosings-matching-bamboo-floors/), underlayment, and proprietary moisture-barrier adhesives.
 
 | Feature / Cost Factor | Lumber Liquidators (Morning Star) | Cali Floors (Cali Bamboo) | Ambient Bamboo | Big-Box Retail (Home Decorators) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -41,7 +41,7 @@ The extra 5% waste factor required for Morning Star is not an exaggeration. Spec
 
 ## Real-World Performance and Quality Control Issues
 
-Morning Star strand-woven bamboo delivers exceptional structural density for the money, yet three quality-control variables—milling tolerances, topcoat scratch visibility, and adhesive emissions—separate smooth installations from frustrating callbacks.
+Morning Star [strand-woven bamboo](/archive/tag/strand-woven-bamboo/) delivers exceptional structural density for the money, yet three quality-control variables—milling tolerances, topcoat scratch visibility, and adhesive emissions—separate smooth installations from frustrating callbacks.
 
 ### Milling Consistency and Grading Variance
 

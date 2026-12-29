@@ -11,7 +11,7 @@ image: "../../assets/images/gallery/woodpecker-bamboo-flooring-review-hero.jpg"
 
 Woodpecker Flooring, a family-run timber and bamboo specialist headquartered in Caerphilly, South Wales, has built a strong reputation across the United Kingdom for architectural wood and bamboo surfaces. Homeowners and interior designers outside Britain frequently ask whether Woodpecker Bamboo Flooring is worth importing to North America, Australia, or other international markets. While the planks offer high structural density, dependable click-lock milling, and refined European matt finishes, cross-border freight charges, import tariffs, and regional warranty exclusions rarely make individual residential imports financially practical.
 
-For buyers living in the UK or Ireland, Woodpecker remains one of the most reliable mid-to-upper-tier bamboo flooring brands available through independent showrooms. For overseas buyers, however, understanding how these boards are built—and how their landed cost compares against local equivalents—prevents costly procurement mistakes.
+For buyers living in the UK or Ireland, Woodpecker remains one of the most reliable mid-to-upper-tier [bamboo flooring](/archive/category/bamboo-flooring/) brands available through independent showrooms. For overseas buyers, however, understanding how these boards are built—and how their landed cost compares against local equivalents—prevents costly procurement mistakes.
 
 ## What Defines Woodpecker Bamboo Flooring in the UK Market?
 
@@ -37,13 +37,13 @@ Evaluating any bamboo floor requires looking beneath the topcoat at fiber compre
 
 Standard horizontal or vertical laminated bamboo floors can dent under heavy furniture or stiletto heels, whereas strand-woven construction changes the mechanical profile entirely. During manufacturing, shredded Moso bamboo fibers are coated in low-emission resin and compressed under extreme hydraulic pressure into dense timber-like blocks before being milled into planks.
 
-This process produces Janka hardness ratings typically measuring between 2,800 and 3,200 lbf (over 13 kN), roughly double the indentation resistance of traditional European oak or North American red oak. In busy family homes with large dogs, rolling dining chairs, and constant foot traffic, the underlying bamboo core resists dents remarkably well.
+This process produces [Janka hardness](/posts/bamboo-flooring-carbonization-hardness-color/) ratings typically measuring between 2,800 and 3,200 lbf (over 13 kN), roughly double the indentation resistance of traditional European oak or North American red oak. In busy family homes with large dogs, rolling dining chairs, and constant foot traffic, the underlying bamboo core resists dents remarkably well.
 
 Surface finish plays an equally important role in daily livability. Woodpecker applies multiple coats of UV-cured matt lacquer over a lightly brushed texture. While no lacquered wood or bamboo surface is immune to sharp grit dragged beneath shoes, a low-sheen brushed finish diffuses overhead light and hides minor surface scuffs far better than semi-gloss coatings.
 
 ### Easiloc Milling and Installation Flexibility
 
-Precision milling determines whether a floor lays flat without squeaks or micro-gaps. On click-profile lines such as Brecon, Woodpecker utilizes its Easiloc locking mechanism, allowing planks to angle and snap together cleanly over a quality acoustic underlayment. Floating installations keep subfloor preparation manageable over existing timber boards or level concrete screeds.
+Precision milling determines whether a floor lays flat without squeaks or micro-gaps. On click-profile lines such as Brecon, Woodpecker utilizes its Easiloc locking mechanism, allowing planks to angle and snap together cleanly over a quality acoustic underlayment. Floating installations keep [subfloor preparation](/posts/subfloor-preparation-checklist-bamboo-floors/) manageable over existing timber boards or level concrete screeds.
 
 For solid tongue-and-groove strand-woven profiles or larger rooms where installers want zero hollow footsteps, full-surface glue-down installation using a flexible silane-modified polymer adhesive delivers rock-solid underfoot acoustics. Installers generally report consistent board thickness and square end-milling across boxes, reducing waste during layout and cutting.
 

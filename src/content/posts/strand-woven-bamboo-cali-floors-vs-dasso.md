@@ -15,7 +15,7 @@ Two prominent brands have established heavy footprints in this sector: Cali Floo
 
 ## Understanding Strand Woven Technology
 
-The fundamental advantage of strand woven bamboo lies in its engineered density. Traditional horizontal or vertical bamboo flooring retains the natural tubular structure of the plant, simply gluing machined strips together. Strand woven processing completely deconstructs the raw material to build something much stronger.
+The fundamental advantage of strand woven bamboo lies in its engineered density. Traditional horizontal or vertical [bamboo flooring](/archive/category/bamboo-flooring/) retains the natural tubular structure of the plant, simply gluing machined strips together. Strand woven processing completely deconstructs the raw material to build something much stronger.
 
 ![Bamboo Compression Technology](../../assets/images/gallery/bamboo-compression-technology.jpg)
 
@@ -27,7 +27,7 @@ Once dried, the fibers are immersed in phenolic or polyurethane-based resins. Th
 
 ### Density and Janka Hardness
 
-Because of this intensive compression, strand woven bamboo achieves a density that rivals tropical hardwoods like Brazilian Walnut (Ipe) or Cumaru. On the Janka hardness scale, which measures the force required to embed a steel ball halfway into the wood, standard oak generally scores around 1,300 lbf. Strand woven bamboo routinely tests between 3,000 and 5,000 lbf. This incredible hardness translates directly to extreme dent resistance, making the material highly suitable for heavy foot traffic, large pets, and commercial environments. 
+Because of this intensive compression, strand woven bamboo achieves a density that rivals tropical hardwoods like Brazilian Walnut (Ipe) or Cumaru. On the [Janka hardness](/posts/bamboo-flooring-carbonization-hardness-color/) scale, which measures the force required to embed a steel ball halfway into the wood, standard oak generally scores around 1,300 lbf. Strand woven bamboo routinely tests between 3,000 and 5,000 lbf. This incredible hardness translates directly to extreme dent resistance, making the material highly suitable for heavy foot traffic, large pets, and commercial environments. 
 
 ## Cali Floors Bamboo Profile
 
@@ -39,7 +39,7 @@ Cali Floors has built a massive reputation around its interior strand woven bamb
 
 The proprietary Fossilized process used by Cali Floors results in one of the hardest interior flooring options available on the residential market. Testing consistently places their top-tier strand woven bamboo above 5,000 on the Janka scale. This makes the flooring highly resistant to the common pitfalls of domestic hardwoods, such as indentations from high heels, dropped heavy objects, or the claws of large dogs.
 
-The interior focus of Cali Floors allows them to apply sophisticated surface finishes. Their planks are typically coated with up to ten layers of UV-cured aluminum oxide. This factory finish acts as a transparent armor, providing exceptional scratch resistance while preserving the visual clarity of the bamboo grain. Because the finish is applied and cured in a controlled factory setting, it performs significantly better than finishes applied on-site.
+The interior focus of Cali Floors allows them to apply sophisticated surface finishes. Their planks are typically coated with up to ten layers of UV-cured aluminum oxide. This factory finish acts as a transparent armor, providing exceptional [scratch resistance](/posts/pet-safe-baby-safe-allergy-safe-bamboo-flooring/) while preserving the visual clarity of the bamboo grain. Because the finish is applied and cured in a controlled factory setting, it performs significantly better than finishes applied on-site.
 
 ### Installation and Acclimation
 

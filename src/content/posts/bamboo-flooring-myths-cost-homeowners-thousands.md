@@ -11,13 +11,13 @@ image: "../../assets/images/gallery/bamboo-flooring-myths-cost-homeowners-thousa
 
 Misinformation about bamboo flooring leads thousands of homeowners into avoidable repairs, premature replacements, and overpriced alternatives every year. While traditional hardwood buyers rely on centuries-old grading standards, bamboo shoppers face conflicting claims about Janka hardness, water resistance, indoor air emissions, and refinishing limits. Buying the wrong plank construction for your subfloor or climate can turn a $3,500 installation into a $9,000 tear-out within two seasons.
 
-Understanding the verified engineering specs behind modern bamboo products prevents costly specification errors. Below are seven persistent bamboo flooring myths, the material science that disproves them, and the exact financial impact of getting each decision wrong.
+Understanding the verified engineering specs behind modern bamboo products prevents costly specification errors. Below are seven persistent [bamboo flooring](/archive/category/bamboo-flooring/) myths, the material science that disproves them, and the exact financial impact of getting each decision wrong.
 
 ## Myth 1: All Bamboo Flooring Is Soft and Dents Easily
 
-**Horizontal and vertical bamboo match traditional oak in hardness, whereas strand-woven bamboo is two to three times harder than northern red oak on the Janka scale.** Buyers who assume all bamboo is soft often overpay for exotic hardwoods, while buyers who assume all bamboo is indestructible install soft carbonized planks in high-traffic pet households.
+**[Horizontal and vertical](/posts/bamboo-flooring-color-grain-hub/) bamboo match traditional oak in hardness, whereas strand-woven bamboo is two to three times harder than northern red oak on the Janka scale.** Buyers who assume all bamboo is soft often overpay for exotic hardwoods, while buyers who assume all bamboo is indestructible install soft carbonized planks in high-traffic pet households.
 
-The confusion stems from first-generation bamboo floors introduced in the 1990s. Those planks were laminated from flat horizontal or edge-glued vertical strips of raw Moso bamboo culms, yielding Janka ratings around 1,180 to 1,380 pounds-force (lbf). Carbonizing the strips with pressurized steam to achieve a rich caramel color breaks down natural sugars and lowers Janka hardness by roughly 15 to 20 percent.
+The confusion stems from first-generation bamboo floors introduced in the 1990s. Those planks were laminated from flat horizontal or edge-glued vertical strips of raw Moso bamboo culms, yielding Janka ratings around 1,180 to 1,380 pounds-force (lbf). Carbonizing the strips with pressurized steam to achieve a rich caramel color breaks down natural sugars and lowers [Janka hardness](/posts/bamboo-flooring-carbonization-hardness-color/) by roughly 15 to 20 percent.
 
 Modern strand-woven bamboo uses a completely different manufacturing process. Manufacturers shred mature 5-to-7-year-old Moso culms into fibrous strands, saturate them with low-VOC phenolic resin, and compress them under extreme heat and hydraulic pressure exceeding 2,500 tons. The resulting billet reaches densities near 1,150 to 1,200 kg/m³ and Janka scores between 3,000 and 5,000+ lbf.
 

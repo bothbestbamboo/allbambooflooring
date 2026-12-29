@@ -24,7 +24,7 @@ The orientation of these strips dictates how the material will react to a spinni
 * **Horizontal Grain:** The wide faces of the strips are laid flat, showcasing the characteristic nodes or "knuckles" of the bamboo stalk. The alternating density between the hard nodes and softer internode sections can cause subtle variations in cutting resistance.
 * **Strand Woven:** This variety is made by crushing the bamboo fibers, mixing them with heavy resins, and compressing them into ultra-dense blocks before slicing. Strand woven material is incredibly hard and abrasive, behaving more like a dense composite or a tropical hardwood than a traditional laminate.
 
-Beyond the fibers themselves, the manufacturing process introduces a high concentration of silica—a naturally occurring mineral that bamboo absorbs from the soil. When combined with the tough phenolic or urea-formaldehyde resins used to glue the plies together, you get a material that acts like fine sandpaper against cutting edges. The high silica content is the primary culprit behind accelerated tool dulling, making tool selection and feed rate optimization critical.
+Beyond the fibers themselves, the manufacturing process introduces a high concentration of silica—a naturally occurring mineral that bamboo absorbs from the soil. When combined with the tough phenolic or [urea-formaldehyde](/posts/is-bamboo-flooring-safe-for-kids/) resins used to glue the plies together, you get a material that acts like fine sandpaper against cutting edges. The high silica content is the primary culprit behind accelerated tool dulling, making tool selection and feed rate optimization critical.
 
 ---
 
@@ -94,7 +94,7 @@ A high-velocity dust collection system equipped with a fine-particle filter is e
 
 The unique properties of bamboo plywood make it a popular alternative to traditional sheet goods in various interior applications. Its water resistance and dimensional stability often lead designers to specify it for spaces that see frequent use and cleaning. 
 
-Interestingly, many fabrication shops treat bamboo plywood using workflows adapted from the production of **bamboo flooring**, a commercial segment that pioneered the mass milling of this material. The lessons learned in the flooring industry regarding tool geometry and heat management translate directly to the CNC router table. For instance, the heavy-duty sealer coats applied to flooring products highlight the need for sharp, clean edges during the raw fabrication phase, as any loose fibers will prevent finishes from adhering evenly.
+Interestingly, many fabrication shops treat bamboo plywood using workflows adapted from the production of **[bamboo flooring](/archive/category/bamboo-flooring/)**, a commercial segment that pioneered the mass milling of this material. The lessons learned in the flooring industry regarding tool geometry and heat management translate directly to the CNC router table. For instance, the heavy-duty sealer coats applied to flooring products highlight the need for sharp, clean edges during the raw fabrication phase, as any loose fibers will prevent finishes from adhering evenly.
 
 ---
 

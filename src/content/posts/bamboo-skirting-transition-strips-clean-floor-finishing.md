@@ -13,7 +13,7 @@ Clean bamboo floor finishing depends on pairing matched skirting boards with pro
 
 ## Why Finishing Trim Protects Bamboo Floors
 
-Perimeter skirting and floor transitions perform structural protection work beyond visual framing. Bamboo expands laterally as indoor relative humidity rises from winter heating to summer moisture, requiring open clearance along every wall, cabinet toe-kick, hearthstone, and doorway threshold. Leaving raw plank ends exposed risks moisture intrusion, frayed veneer edges, vacuum impact damage, and dust buildup inside expansion channels.
+Perimeter skirting and floor transitions perform structural protection work beyond visual framing. Bamboo expands laterally as indoor [relative humidity](/archive/tag/humidity-control/) rises from winter heating to summer moisture, requiring open clearance along every wall, cabinet toe-kick, hearthstone, and doorway threshold. Leaving raw plank ends exposed risks moisture intrusion, frayed veneer edges, vacuum impact damage, and dust buildup inside expansion channels.
 
 Correctly matched trim also controls floating-floor stress across large layouts. Most manufacturers require a physical break with a T-molding in doorways narrower than 4 feet and across continuous plank runs exceeding 30 to 40 feet in either direction (check exact brand limits for strand-woven lines). Dividing connected floor areas lets adjacent rooms settle independently instead of pushing force sideways into narrow hall junctions and peaking butt joints.
 
@@ -36,11 +36,11 @@ Standard bamboo skirting boards carry square modern edges, subtle top chamfers, 
 
 ### Quarter-Round and Scotia Trim
 
-When remodeling homes with tall historic baseboards or intact painted trim you do not want to pull off the plaster, quarter-round (symmetric curved profile, usually 3/4 by 3/4 inch) or concave scotia trim bridges the remaining expansion gap. Shoe molding offers a slightly slimmer 1/2-inch depth and 3/4-inch height that looks less bulky against narrow casings. Use scotia or shoe molding strictly where planks stop short of fixed trim; avoid stacking quarter-round on brand-new bamboo skirting where thicker baseboards already give full coverage.
+When remodeling homes with tall historic baseboards or intact painted trim you do not want to pull off the plaster, quarter-round (symmetric curved profile, usually 3/4 by 3/4 inch) or concave scotia trim bridges the remaining [expansion gap](/posts/bamboo-flooring-installation-mistakes-buckling/). Shoe molding offers a slightly slimmer 1/2-inch depth and 3/4-inch height that looks less bulky against narrow casings. Use scotia or shoe molding strictly where planks stop short of fixed trim; avoid stacking quarter-round on brand-new bamboo skirting where thicker baseboards already give full coverage.
 
 ### Floor-to-Floor Transition Profiles
 
-Doorway junctions require choosing among three core shapes. T-moldings sit symmetrically across two equal-height hard surfaces, hiding separate expansion spaces on both sides of the central stem. Reducers taper down cleanly where thicker bamboo (typically 3/8 to 5/8 inch) meets thinner sheet vinyl, glue-down LVT, or stained concrete, eliminating stubbed toes. End caps finish one-sided dead ends—such as recessed aluminum sliding glass door tracks, brick fireplace hearths, or cabinet toe-kicks—where no second flooring material continues past the seam. For open step edges and second-floor landings, specify dedicated bullnose bamboo stair nosings matched to your tread thickness rather than adapting standard end caps.
+Doorway junctions require choosing among three core shapes. T-moldings sit symmetrically across two equal-height hard surfaces, hiding separate expansion spaces on both sides of the central stem. Reducers taper down cleanly where thicker bamboo (typically 3/8 to 5/8 inch) meets thinner sheet vinyl, glue-down LVT, or stained concrete, eliminating stubbed toes. End caps finish one-sided dead ends—such as recessed aluminum sliding glass door tracks, brick fireplace hearths, or cabinet toe-kicks—where no second flooring material continues past the seam. For open step edges and second-floor landings, specify dedicated bullnose [bamboo stair nosings](/posts/bamboo-stair-treads-nosings-matching-bamboo-floors/) matched to your tread thickness rather than adapting standard end caps.
 
 ### Flush vs. Overlap Molding Design
 

@@ -17,7 +17,7 @@ Part of the markup pays for three decades of brand equity, U.S. warehousing, and
 
 ## Where the Price Gap Actually Comes From
 
-Smith & Fong Co., founded in San Francisco in 1989, launched the Plyboo brand in 1993 as the first U.S. company to bring bamboo flooring into North America, followed by bamboo plywood in 1996. Because the company built its business around commercial architects and custom millwork shops rather than retail clearance aisles, its cost structure looks nothing like a direct-import warehouse.
+Smith & Fong Co., founded in San Francisco in 1989, launched the Plyboo brand in 1993 as the first U.S. company to bring [bamboo flooring](/archive/category/bamboo-flooring/) into North America, followed by bamboo plywood in 1996. Because the company built its business around commercial architects and custom millwork shops rather than retail clearance aisles, its cost structure looks nothing like a direct-import warehouse.
 
 Every sheet of branded architectural bamboo carries overhead that never appears on a factory invoice. That includes regional distributor margins, stocked U.S. inventory across more than 50 plywood configurations, custom sample programs, and dedicated technical support teams who answer specification questions. When you buy a $180 generic sheet online or a $2.25-per-square-foot closeout plank, you strip away that distribution layer immediately.
 
@@ -27,7 +27,7 @@ Still, distribution overhead only explains part of the spread. Two mills sitting
 
 ### Adhesive Chemistry and Air Quality
 
-The single biggest invisible difference between Plyboo and low-cost bamboo sits in the glue line. Standard budget bamboo plywood and bargain flooring still rely heavily on urea-formaldehyde or lower-grade melamine resins because they cure fast and keep factory press times short. Even when those boards technically clear federal minimums, off-gassing spikes in warm, tightly sealed interiors, and weak glue bonds can creep or separate under seasonal moisture swings.
+The single biggest invisible difference between Plyboo and low-cost bamboo sits in the glue line. Standard budget bamboo plywood and bargain flooring still rely heavily on [urea-formaldehyde](/posts/is-bamboo-flooring-safe-for-kids/) or lower-grade melamine resins because they cure fast and keep factory press times short. Even when those boards technically clear federal minimums, off-gassing spikes in warm, tightly sealed interiors, and weak glue bonds can creep or separate under seasonal moisture swings.
 
 Plyboo developed its proprietary SoyBond system with Ashland Inc. using soy-based adhesive technology formulated with no added urea-formaldehyde. Under ASTM D6007 chamber testing, Plyboo's flat- and edge-grain lines measure at 0.006 parts per million for formaldehyde emissions, passing California Section 01350 indoor air quality standards and earning both SCS Indoor Advantage Gold and FloorScore certifications. For nurseries, schools, healthcare spaces, or clients sensitive to indoor VOCs, verified low-emission chemistry is not marketing fluff.
 
@@ -71,7 +71,7 @@ Any institutional or commercial build—corporate offices, universities, boutiqu
 
 ### Exposed Millwork and Busy Floors
 
-Clear-finished kitchen cabinets, reception desks, floating stair treads, and high-traffic living areas expose every flaw in raw material quality. Plyboo's factory prefinished flat- and edge-grain floors test between 20,000 and 28,000 Taber abrasion wear-through cycles, and its 3,000-lbf strand flooring shrugs off heavy foot traffic and pets. When your edges stay exposed without edge banding—a signature look of multi-ply bamboo—void-free cores and tight glue lines save hours of shop-floor sanding, filling, and sorting.
+Clear-finished kitchen cabinets, reception desks, floating [stair treads](/posts/bamboo-stair-treads-nosings-matching-bamboo-floors/), and high-traffic living areas expose every flaw in raw material quality. Plyboo's factory prefinished flat- and edge-grain floors test between 20,000 and 28,000 Taber abrasion wear-through cycles, and its 3,000-lbf strand flooring shrugs off heavy foot traffic and pets. When your edges stay exposed without edge banding—a signature look of multi-ply bamboo—void-free cores and tight glue lines save hours of shop-floor sanding, filling, and sorting.
 
 ![Side-by-side surface wear and grain consistency comparison between Plyboo strand bamboo flooring and budget bamboo planks](../../assets/images/gallery/plyboo-strand-vs-budget-bamboo-flooring.jpg)
 

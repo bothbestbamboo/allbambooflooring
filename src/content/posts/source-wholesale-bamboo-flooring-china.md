@@ -36,7 +36,7 @@ Define exact density, moisture content, plank dimensions, and wear-layer ratings
 
 ### Controlling Moisture and Acclimation
 
-Specify target equilibrium moisture content based on your destination market's climate rather than accepting a factory's generic export baseline. Shipments bound for dry North American or continental European interiors require kiln drying to 7% to 9% moisture content, whereas coastal or tropical destinations perform reliably at 9% to 11%. Over-dried strand-woven planks absorb ambient humidity rapidly and cup after installation, while excessively wet planks shrink and open end-joint gaps during winter heating seasons.
+Specify target [equilibrium moisture content](/posts/bamboo-flooring-acclimation-guide/) based on your destination market's climate rather than accepting a factory's generic export baseline. Shipments bound for dry North American or continental European interiors require kiln drying to 7% to 9% moisture content, whereas coastal or tropical destinations perform reliably at 9% to 11%. Over-dried strand-woven planks absorb ambient humidity rapidly and cup after installation, while excessively wet planks shrink and open end-joint gaps during winter heating seasons.
 
 ### Evaluating Locking Systems and Finishes
 
@@ -44,7 +44,7 @@ Inspect milling precision and surface coatings directly on full-size trial plank
 
 ## Certifications, Emissions, and Customs Compliance
 
-Demand verifiable, entity-matched third-party test reports for formaldehyde emissions, forestry chain-of-custody, and customs declarations, because borrowed or altered certificates remain a common compliance risk in wholesale flooring imports. Port authorities and national retail chains reject cargo immediately when compliance paperwork fails verification against the factory's registered legal name.
+Demand verifiable, entity-matched third-party test reports for [formaldehyde emissions](/posts/is-bamboo-flooring-safe-for-kids/), forestry chain-of-custody, and customs declarations, because borrowed or altered certificates remain a common compliance risk in wholesale flooring imports. Port authorities and national retail chains reject cargo immediately when compliance paperwork fails verification against the factory's registered legal name.
 
 | Standard or Regulation | Governing Body | Emission Limit or Requirement | Target Market |
 | :--- | :--- | :--- | :--- |
@@ -60,7 +60,7 @@ Prioritize factories utilizing formaldehyde-free MDI (methylene diphenyl diisocy
 
 ### Navigating Import Duties and Documentation
 
-Confirm exact Harmonized Tariff Schedule classifications with a licensed customs broker before booking ocean freight, because misclassification triggers retroactive duties and costly port holds. Bamboo flooring typically clears under HS subheadings 4418.75 or 4418.99 depending on multilayer versus solid construction, and wood-backed engineered SKUs must be carefully reviewed against regional anti-dumping regulations. Ensure every shipment includes a commercial invoice, detailed packing list, Certificate of Origin, ISPM 15 heat-treated pallet stamps, and accurate Lacey Act harvest origin filings.
+Confirm exact Harmonized Tariff Schedule classifications with a licensed customs broker before booking ocean freight, because misclassification triggers retroactive duties and costly port holds. [Bamboo flooring](/archive/category/bamboo-flooring/) typically clears under HS subheadings 4418.75 or 4418.99 depending on multilayer versus solid construction, and wood-backed engineered SKUs must be carefully reviewed against regional anti-dumping regulations. Ensure every shipment includes a commercial invoice, detailed packing list, Certificate of Origin, ISPM 15 heat-treated pallet stamps, and accurate Lacey Act harvest origin filings.
 
 ## Wholesale Pricing, MOQs, and Payment Protection
 

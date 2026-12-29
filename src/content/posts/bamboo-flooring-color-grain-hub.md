@@ -13,7 +13,7 @@ Choosing bamboo flooring hinges on two decisions: grain construction and color p
 
 ## How Bamboo Grain Construction Shapes Appearance
 
-Grain construction controls both visual rhythm and dent resistance. Horizontal and vertical planks show intact bamboo strips with moderate hardness, while strand-woven boards compress shredded fibers for an organic wood-like grain and much higher impact strength.
+Grain construction controls both visual rhythm and [dent resistance](/posts/bamboo-flooring-denting-how-to-spot-a-soft-floor-before-you-buy/). Horizontal and vertical planks show intact bamboo strips with moderate hardness, while strand-woven boards compress shredded fibers for an organic wood-like grain and much higher impact strength.
 
 ### Horizontal Grain
 
@@ -25,11 +25,11 @@ Turning those same strips 90 degrees onto their narrow edges produces tight, par
 
 ### Strand-Woven Grain
 
-Mills shred stalks into fibers, blend low-VOC resin, and compress blocks inside high-pressure heated molds. The result shows marbled, swirling grain closer to hickory or oak than grass. Typical Janka ratings climb to ~2,800–4,200 lbf depending on density and test method, delivering heavy underfoot stability and strong indentation resistance in kitchens, hallways, and active family zones.
+Mills shred stalks into fibers, blend [low-VOC](/posts/is-bamboo-flooring-safe-for-kids/) resin, and compress blocks inside high-pressure heated molds. The result shows marbled, swirling grain closer to hickory or oak than grass. Typical Janka ratings climb to ~2,800–4,200 lbf depending on density and test method, delivering heavy underfoot stability and strong indentation resistance in kitchens, hallways, and active family zones.
 
 ## Bamboo Flooring Color Processes Compared
 
-Color treatments govern room brightness, UV aging, and how scratches read. Bamboo arrives factory-colored via natural drying, steam carbonization, or surface staining—each trading off fiber density, tonal evenness, and touch-up ease.
+Color treatments govern room brightness, UV aging, and how scratches read. Bamboo arrives factory-colored via natural drying, [steam carbonization](/posts/bamboo-flooring-carbonization-hardness-color/), or surface staining—each trading off fiber density, tonal evenness, and touch-up ease.
 
 ### Natural Blonde Bamboo
 

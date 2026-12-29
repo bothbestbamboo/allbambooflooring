@@ -13,7 +13,7 @@ Styled social media photography routinely conceals the hygroscopic movement, sur
 
 ## Why Viral Bamboo Rooms Fail Inspection
 
-Most viral bamboo flooring photos are captured within 48 hours of installation under diffused studio lighting before furniture, foot traffic, or seasonal climate cycles test the material. Because bamboo is a grass culm engineered with adhesives rather than a single solid sawn timber board, its dimensional stability depends heavily on resin chemistry, strand density, and moisture equilibrium.
+Most viral [bamboo flooring](/archive/category/bamboo-flooring/) photos are captured within 48 hours of installation under diffused studio lighting before furniture, foot traffic, or seasonal climate cycles test the material. Because bamboo is a grass culm engineered with adhesives rather than a single solid sawn timber board, its dimensional stability depends heavily on resin chemistry, strand density, and moisture equilibrium.
 
 When homeowners copy visual trends without matching plank construction to room exposure, predictable failures occur within the first two heating and cooling seasons. Understanding what each staged photo omits prevents costly tear-outs and voided warranties.
 
@@ -29,7 +29,7 @@ In reality, ultraviolet radiation breaks down lignin in bamboo fibers and yellow
 
 Solid and standard engineered bamboo floors should never run into full bathrooms or wet zones, regardless of how serene those spa-inspired pins appear. Bamboo fibers are strongly hygroscopic, meaning unsealed end joints and tongue-and-groove profiles wick standing water and ambient steam within minutes.
 
-Once moisture penetrates the seam, edges swell faster than the plank core, producing permanent cupping along tub aprons and shower glass. Even newer water-resistant bamboo hybrids built on stone-plastic composite (SPC) cores rely on perimeter silicone sealing to block subfloor seepage. Without airtight caulking and immediate wipe-ups, trapped moisture fosters mildew beneath floating underlayment.
+Once moisture penetrates the seam, edges swell faster than the plank core, producing permanent [cupping](/posts/bamboo-floor-cupping-causes-solutions/) along tub aprons and shower glass. Even newer water-resistant bamboo hybrids built on stone-plastic composite (SPC) cores rely on perimeter silicone sealing to block subfloor seepage. Without airtight caulking and immediate wipe-ups, trapped moisture fosters mildew beneath floating underlayment.
 
 ![UV fading and edge cupping on bamboo flooring near glass doors and wet zones](../../assets/images/gallery/pinterest-bamboo-flooring-ideas-vs-reality-1.jpg)
 
@@ -37,7 +37,7 @@ Once moisture penetrates the seam, edges swell faster than the plank core, produ
 
 Installing bamboo seamlessly across 40-foot open living and kitchen spans without transition moldings routinely leads to mid-floor buckling and lock-joint shear. Pinterest interiors favor uninterrupted sightlines through doorways, disguising the expansion joints required by nearly every manufacturer.
 
-Bamboo expands and contracts across its grain whenever indoor relative humidity drifts outside the 35% to 55% comfort band. Skipping a 3/8-inch to 1/2-inch perimeter gap at walls—or omitting T-moldings on runs exceeding 26 to 30 linear feet—forces planks to push against framing until rows tent upward or click tongues snap cleanly off.
+Bamboo expands and contracts across its grain whenever indoor relative humidity drifts outside the 35% to 55% comfort band. Skipping a 3/8-inch to 1/2-inch perimeter gap at walls—or omitting [T-moldings](/posts/bamboo-skirting-transition-strips-clean-floor-finishing/) on runs exceeding 26 to 30 linear feet—forces planks to push against framing until rows tent upward or click tongues snap cleanly off.
 
 ### 4. Mirror-Gloss Carbonized Espresso
 

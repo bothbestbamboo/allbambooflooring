@@ -11,7 +11,7 @@ image: "../../assets/images/gallery/bamboo-flooring-denting-soft-floor-hero.jpg"
 
 You cannot tell a soft bamboo floor by touching it. The finish feels the same on a dense strand woven board and on a low-density horizontal plank, and both survive a hand rub without complaint. The difference appears about eighteen months later, as a ring of shallow craters under the dining chairs, and by then the money is spent.
 
-The number that predicts denting is density. Horizontal and vertical bamboo typically runs between 600 and 700 kilograms per cubic meter. Strand woven bamboo is pressed to roughly 1000 to 1200. A board below 700 will dent under ordinary furniture loads. A board above 1000 will resist most of them. Everything else on the label, including the finish, matters far less than that one figure.
+The number that predicts denting is density. [Horizontal and vertical](/posts/bamboo-flooring-color-grain-hub/) bamboo typically runs between 600 and 700 kilograms per cubic meter. Strand woven bamboo is pressed to roughly 1000 to 1200. A board below 700 will dent under ordinary furniture loads. A board above 1000 will resist most of them. Everything else on the label, including the finish, matters far less than that one figure.
 
 ## Why Bamboo Gives Way Under Load
 
@@ -23,7 +23,7 @@ In a horizontal plank, the wide face of the strip becomes the wear surface, and 
 
 ### Strand woven rearranges the fibers
 
-Strand woven bamboo shreds the strips into fibers, mixes them with resin, and presses the mass into a block under heat. The result has no soft layer to collapse. Fibers run in every direction, packed tight, and the surface compresses far less under a point load.
+[Strand woven bamboo](/archive/tag/strand-woven-bamboo/) shreds the strips into fibers, mixes them with resin, and presses the mass into a block under heat. The result has no soft layer to collapse. Fibers run in every direction, packed tight, and the surface compresses far less under a point load.
 
 ![Cross-section comparison of a low-density plank with visible pith pockets and a dense strand woven plank with uniform fiber packing](../../assets/images/gallery/bamboo-flooring-denting-density-cross-section.jpg)
 

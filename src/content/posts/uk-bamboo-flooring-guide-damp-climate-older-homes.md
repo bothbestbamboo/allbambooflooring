@@ -13,7 +13,7 @@ Bamboo flooring performs reliably in British homes—including damp coastal town
 
 ## Is Bamboo Viable in Damp UK Homes?
 
-Yes, bamboo flooring works well in damp UK climates when indoor relative humidity holds roughly between 45% and 65% and ground moisture is sealed properly. Engineered and strand-woven profiles cope far better with British weather than unstabilised solid timbers, though bamboo remains a hygroscopic natural grass that reacts to seasonal air shifts.
+Yes, [bamboo flooring](/archive/category/bamboo-flooring/) works well in damp UK climates when indoor relative humidity holds roughly between 45% and 65% and ground moisture is sealed properly. Engineered and strand-woven profiles cope far better with British weather than unstabilised solid timbers, though bamboo remains a hygroscopic natural grass that reacts to seasonal air shifts.
 
 ### Seasonal Humidity and Expansion
 
@@ -21,11 +21,11 @@ Britain's maritime climate pairs wet outdoor air with months of dry radiator hea
 
 ### Older Housing Stock Challenges
 
-Period British properties carry damp risks rare in modern flats. Victorian and Edwardian ground floors rest on suspended timber joists ventilated by external air bricks that clog over time. Inter-war 1930s homes often combine timber front rooms with concrete rear kitchens lacking continuous damp-proof membranes (DPM). Heritage cottages may sit on breathable limecrete or quarry tile laid over earth. Fitting bamboo blindly over these surfaces invites cupping, lifted edges, and mould.
+Period British properties carry damp risks rare in modern flats. Victorian and Edwardian ground floors rest on suspended timber joists ventilated by external air bricks that clog over time. Inter-war 1930s homes often combine timber front rooms with concrete rear kitchens lacking continuous damp-proof membranes (DPM). Heritage cottages may sit on breathable limecrete or quarry tile laid over earth. Fitting bamboo blindly over these surfaces invites [cupping](/posts/bamboo-floor-cupping-causes-solutions/), lifted edges, and mould.
 
 ## Best Bamboo Types for UK Climates
 
-Engineered strand-woven bamboo provides the strongest dimensional stability for damp British rooms and older subfloors. Solid horizontal or vertical bamboo reacts more noticeably across wide planks, making it less forgiving over concrete slabs, underfloor heating, or uninsulated ground floors.
+[Engineered strand-woven](/posts/strand-woven-vs-engineered-bamboo-core-longevity/) bamboo provides the strongest dimensional stability for damp British rooms and older subfloors. Solid horizontal or vertical bamboo reacts more noticeably across wide planks, making it less forgiving over concrete slabs, underfloor heating, or uninsulated ground floors.
 
 | Bamboo Type | Construction | Indicative Density | Approx. Janka | Moisture Stability | Best UK Use |
 | :--- | :--- | :--- | :--- | :--- | :--- |

@@ -15,10 +15,10 @@ Dasso produces some of the densest, hardest bamboo building materials on the mar
 
 Dasso is worth buying if you want exotic hardwood density without paying Brazilian Ipe prices or settling for plastic-looking composite boards. Its interior strand-woven planks shrug off heavy dog claws and dropped kitchenware, while its exterior fused decking solves the rot and splinter problems that ruined first-generation outdoor bamboo two decades ago. However, both product lines demand carbide-tipped cutting blades during installation and disciplined moisture management over their service lives.
 
-**Dasso Interior Bamboo Flooring Specifications:**
-- **Core Construction:** Solid strand-woven bamboo or multi-ply engineered strand-woven bamboo
+**Dasso Interior [Bamboo Flooring](/archive/category/bamboo-flooring/) Specifications:**
+- **Core Construction:** Solid strand-woven bamboo or multi-ply [engineered strand-woven](/posts/strand-woven-vs-engineered-bamboo-core-longevity/) bamboo
 - **Average Density:** 1,100 to 1,200 kg/m³ (68 to 75 lb/ft³)
-- **Janka Hardness:** 2,800 to 3,200+ lbf (more than double red oak at 1,290 lbf)
+- **[Janka Hardness](/posts/bamboo-flooring-carbonization-hardness-color/):** 2,800 to 3,200+ lbf (more than double red oak at 1,290 lbf)
 - **Plank Dimensions:** Typically 14 mm (9/16 in) thickness, 125 to 142 mm width, 1,850 mm length
 - **Surface Coating:** Multi-layer UV-cured polyurethane with aluminum oxide wear particles
 - **Emissions Compliance:** CARB Phase 2 and TSCA Title VI certified (E0/E1 low-VOC adhesive systems)

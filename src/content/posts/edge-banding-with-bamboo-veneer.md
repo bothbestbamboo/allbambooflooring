@@ -103,4 +103,4 @@ By mastering these steps, you can confidently introduce bamboo into your product
 ---
 
 ### About Bothbest
-Bothbest is a professional manufacturer and exporter of bamboo panels, bamboo veneer, and bamboo flooring in China. With over twenty years of experience, the factory supplies high-quality, eco-friendly bamboo materials globally, offering custom sizes and structures to meet the precise technical requirements of modern cabinet makers and architectural designers.
+Bothbest is a professional manufacturer and exporter of bamboo panels, bamboo veneer, and [bamboo flooring](/archive/category/bamboo-flooring/) in China. With over twenty years of experience, the factory supplies high-quality, eco-friendly bamboo materials globally, offering custom sizes and structures to meet the precise technical requirements of modern cabinet makers and architectural designers.

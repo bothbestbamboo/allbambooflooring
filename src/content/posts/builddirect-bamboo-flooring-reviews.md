@@ -25,7 +25,7 @@ Promotional or premature reviews follow predictable linguistic patterns. Reviewe
 
 ### Signals of Authentic Long-Term Feedback
 
-Verified post-installation reviews read like jobsite logs. Authentic buyers specify exact product lines such as Jasper Strand Woven Click Lock or Vanier Engineered Bamboo, state their subfloor type (concrete slab versus OSB plywood), and describe how the tongue-and-groove or locking profile behaved under a tapping block. Critical feedback that carries high diagnostic value usually points to specific technical variables: micro-gapping during dry winter heating cycles below 30% relative humidity, brittle end-joint tabs on over-compressed click planks, or minor carton corner crushing during LTL transit.
+Verified post-installation reviews read like jobsite logs. Authentic buyers specify exact product lines such as Jasper Strand Woven Click Lock or Vanier Engineered Bamboo, state their subfloor type (concrete slab versus OSB plywood), and describe how the tongue-and-groove or locking profile behaved under a tapping block. Critical feedback that carries high diagnostic value usually points to specific technical variables: micro-gapping during dry winter heating cycles below 30% [relative humidity](/archive/tag/humidity-control/), brittle end-joint tabs on over-compressed click planks, or minor carton corner crushing during LTL transit.
 
 | Review Indicator | Promotional or Early Praise | Verified Post-Install Feedback |
 | :--- | :--- | :--- |
@@ -39,7 +39,7 @@ Verified post-installation reviews read like jobsite logs. Authentic buyers spec
 
 ## BuildDirect Bamboo Technical Specifications and Quality Control
 
-BuildDirect house-brand strand-woven bamboo meets commercial-grade density benchmarks on paper, routinely exceeding 3,000 lbf on the Janka hardness scale, though batch-to-batch milling consistency varies more than premium specialty brands. Because BuildDirect sources OEM runs from multiple Asian manufacturing partners and lists occasional liquidation lots, two SKUs with similar names can differ noticeably in locking geometry, core composition, and edge micro-bevels.
+BuildDirect house-brand strand-woven bamboo meets commercial-grade density benchmarks on paper, routinely exceeding 3,000 lbf on the [Janka hardness](/posts/bamboo-flooring-carbonization-hardness-color/) scale, though batch-to-batch milling consistency varies more than premium specialty brands. Because BuildDirect sources OEM runs from multiple Asian manufacturing partners and lists occasional liquidation lots, two SKUs with similar names can differ noticeably in locking geometry, core composition, and edge micro-bevels.
 
 ### Janka Hardness and Wear Layer Reality
 
@@ -47,7 +47,7 @@ Solid strand-woven bamboo sold under the Jasper label typically measures between
 
 ### Milling Tolerances and Acclimation Risks
 
-High-density strand-woven planks behave differently than standard wood during installation. Solid 5/8-inch planks expand and contract aggressively across width when ambient relative humidity swings outside the 35% to 55% range. Engineered BuildDirect bamboo—which pairs a 2mm to 4mm strand-woven wear layer over a cross-grained eucalyptus or HDF core—reduces seasonal cupping risk significantly over concrete slabs or radiant heat. Across negative verified reviews, the most common installation complaint involves tight or slightly inconsistent click-lock tongues that snap if installers force joints over subfloor dips exceeding 3/16 inch per 10-foot radius.
+High-density strand-woven planks behave differently than standard wood during installation. Solid 5/8-inch planks expand and contract aggressively across width when ambient relative humidity swings outside the 35% to 55% range. Engineered BuildDirect bamboo—which pairs a 2mm to 4mm strand-woven wear layer over a cross-grained eucalyptus or HDF core—reduces seasonal cupping risk significantly over concrete slabs or [radiant heat](/posts/bamboo-flooring-over-radiant-heat/). Across negative verified reviews, the most common installation complaint involves tight or slightly inconsistent click-lock tongues that snap if installers force joints over subfloor dips exceeding 3/16 inch per 10-foot radius.
 
 ### Formaldehyde Emissions and Batch Verification
 

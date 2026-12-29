@@ -13,7 +13,7 @@ Both brands sell strand woven bamboo at prices that start where the box store op
 
 Plyboo grew out of architectural panels. The brand was built to supply designers and fabricators with bamboo sheet goods, and flooring came along as a natural extension of that work. Teragren grew out of flooring. The company was founded to make a residential floor that could compete with hardwood on durability rather than novelty, and panels followed later.
 
-That origin story still shapes what each brand is good at. Choose Plyboo when the project involves millwork, matching panels, or a designer who specifies by sample. Choose Teragren when the job is a floor and the questions are about wear, warranty, and indoor air quality.
+That origin story still shapes what each brand is good at. Choose Plyboo when the project involves millwork, matching panels, or a designer who specifies by sample. Choose Teragren when the job is a floor and the questions are about wear, warranty, and [indoor air quality](/archive/tag/formaldehyde-emissions/).
 
 ## How the Two Brands Got Here
 
@@ -27,7 +27,7 @@ That heritage shows in the catalog. Plyboo offers flooring, but it also offers p
 
 Teragren was founded on Bainbridge Island in Washington by a group that wanted to prove bamboo could hold up in an American house. The early work was on strand woven construction, pressing bamboo fiber into a board dense enough to survive dogs, kids, and a decade of dinner parties.
 
-The result is a catalog built around floors first. Teragren's lines are organized by how they wear and what they cost, with matching stair nosings, reducers, and trim available as part of the system. If you have ever tried to find a transition strip that matches a discontinued floor, you understand why that matters.
+The result is a catalog built around floors first. Teragren's lines are organized by how they wear and what they cost, with matching [stair nosings](/posts/bamboo-stair-treads-nosings-matching-bamboo-floors/), reducers, and trim available as part of the system. If you have ever tried to find a transition strip that matches a discontinued floor, you understand why that matters.
 
 ![A designer's sample board showing bamboo panels, veneer chips, and flooring planks arranged for a specification meeting](../../assets/images/gallery/plyboo-vs-teragren-sample-board.jpg)
 
@@ -61,7 +61,7 @@ A practical note on sheen: a high-gloss strand woven floor shows every footprint
 
 This is the question buyers ask most, and it deserves a direct answer. Bamboo flooring is glued, whether the binder is in the strand woven block or between the layers of an engineered plank, and the adhesive is where formaldehyde concerns originate.
 
-Teragren built much of its reputation on this point, marketing floors made with a formaldehyde-free binder and publishing indoor air quality documentation for its lines. Plyboo, coming from the panel world, has had to meet the stricter panel standards that govern sheet goods, which in the United States means CARB Phase 2 and TSCA Title VI compliance.
+Teragren built much of its reputation on this point, marketing floors made with a formaldehyde-free binder and publishing indoor air quality documentation for its lines. Plyboo, coming from the panel world, has had to meet the stricter panel standards that govern sheet goods, which in the United States means [CARB Phase 2](/posts/is-bamboo-flooring-safe-for-kids/) and TSCA Title VI compliance.
 
 Both approaches can produce a safe floor. What matters is that you ask for the specific documentation for the specific product, not the brand's general position. A floor can be compliant and still smell of resin for a week, and a floor can be low-emitting and still be damaged by a spilled bucket. Get the sheet, read the number, and keep the room ventilated during installation.
 

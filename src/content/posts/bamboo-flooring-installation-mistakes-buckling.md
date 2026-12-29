@@ -13,7 +13,7 @@ Bamboo flooring buckling usually stems from avoidable jobsite errors rather than
 
 ## Why Bamboo Flooring Buckles
 
-Buckling occurs when bamboo planks expand past available perimeter clearance or absorb uneven subfloor moisture, building lateral pressure that pushes seams upward. Although bamboo is a grass, its fibrous bundles react to ambient humidity—swelling in damp air and shrinking during dry heating seasons. Strand-woven planks heighten that force because compressed fibers cured with resin under high heat become exceptionally dense and generate strong internal tension when wet. With locked edges, planks cannot slide outward, causing cupping, crowning, or full tented rows.
+Buckling occurs when bamboo planks expand past available perimeter clearance or absorb uneven subfloor moisture, building lateral pressure that pushes seams upward. Although bamboo is a grass, its fibrous bundles react to ambient humidity—swelling in damp air and shrinking during dry heating seasons. Strand-woven planks heighten that force because compressed fibers cured with resin under high heat become exceptionally dense and generate strong internal tension when wet. With locked edges, planks cannot slide outward, causing [cupping](/posts/bamboo-floor-cupping-causes-solutions/), crowning, or full tented rows.
 
 ## 7 Bamboo Installation Mistakes
 
@@ -21,7 +21,7 @@ Most buckling claims trace back to seven preventable mistakes. Controlling each 
 
 ### 1. Skipping Proper Acclimation
 
-Installing bamboo straight off delivery pallets traps warehouse moisture inside the floor, triggering rapid expansion once planks meet indoor air. Bamboo typically arrives at 6% to 9% moisture content. Place cartons inside the installation room—not a garage—with HVAC running at 60°F to 80°F and 40% to 60% relative humidity (some strand-woven lines specify 35% to 55%). Open carton ends and inner plastic wraps, cross-stacking planks away from exterior walls, vents, and sunlight. Allow 3 to 14 days depending on brand, or 21+ days in tropical or arid climates. Verify with a pinless meter for strand-woven planks and a pin meter for classic bamboo.
+Installing bamboo straight off delivery pallets traps warehouse moisture inside the floor, triggering rapid expansion once planks meet indoor air. Bamboo typically arrives at 6% to 9% moisture content. Place cartons inside the installation room—not a garage—with HVAC running at 60°F to 80°F and 40% to 60% [relative humidity](/archive/tag/humidity-control/) (some strand-woven lines specify 35% to 55%). Open carton ends and inner plastic wraps, cross-stacking planks away from exterior walls, vents, and sunlight. Allow 3 to 14 days depending on brand, or 21+ days in tropical or arid climates. Verify with a pinless meter for strand-woven planks and a pin meter for classic bamboo.
 
 ### 2. Missing Expansion Gaps
 
@@ -33,7 +33,7 @@ Guessing subfloor dryness lets hidden slab vapor or damp plywood swell bamboo fr
 
 ### 4. Pinning Floating Floors
 
-Anchoring cabinets, trim, or islands through a floating bamboo floor locks one edge, forcing expanding planks to buckle beside that spot. Floating click-lock bamboo moves as one connected mat over foam or 3-in-1 underlayment. Driving screws into planks, pinning baseboards tightly down, or nailing quarter-round into flooring instead of walls restricts expansion immediately. Continuous layouts across tight doorways cause similar stress, so install T-molding transitions in doorways and archways to let adjacent rooms move separately. Rest heavy built-ins and stone islands directly on the subfloor, fitting bamboo around them behind proper expansion gaps.
+Anchoring cabinets, trim, or islands through a floating bamboo floor locks one edge, forcing expanding planks to buckle beside that spot. Floating click-lock bamboo moves as one connected mat over foam or 3-in-1 underlayment. Driving screws into planks, pinning baseboards tightly down, or nailing quarter-round into flooring instead of walls restricts expansion immediately. Continuous layouts across tight doorways cause similar stress, so install [T-molding transitions](/posts/bamboo-skirting-transition-strips-clean-floor-finishing/) in doorways and archways to let adjacent rooms move separately. Rest heavy built-ins and stone islands directly on the subfloor, fitting bamboo around them behind proper expansion gaps.
 
 ### 5. Uneven or Soft Subfloors
 

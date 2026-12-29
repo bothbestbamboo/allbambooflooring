@@ -21,7 +21,7 @@ Full solid treads replace structural wood steps completely and measure 1 inch to
 
 ### Bamboo Stair Nosings and Profiles
 
-Stair nosings measure 78 to 94 inches long and attach to the front edge of a landing or step where standard bamboo flooring planks terminate. Manufacturers mill nosings in two core shapes: flush profiles that sit level with glued or nailed planks, and overlap profiles featuring a raised lip that conceals the expansion gap of floating floors. If you wrap individual steps with leftover bamboo flooring planks instead of buying solid treads, you need one stair nosing per step.
+Stair nosings measure 78 to 94 inches long and attach to the front edge of a landing or step where standard bamboo flooring planks terminate. Manufacturers mill nosings in two core shapes: flush profiles that sit level with glued or nailed planks, and overlap profiles featuring a raised lip that conceals the [expansion gap](/posts/bamboo-flooring-installation-mistakes-buckling/) of floating floors. If you wrap individual steps with leftover bamboo flooring planks instead of buying solid treads, you need one stair nosing per step.
 
 ### Retrofit Cap-a-Tread Bamboo Systems
 
@@ -40,7 +40,7 @@ True visual alignment between stairs and adjacent floors depends on matching the
 
 ### Construction Type and Janka Hardness
 
-Never pair strand-woven bamboo flooring with horizontal or vertical bamboo stair treads unless you intentionally want contrasting textures. Strand-woven bamboo compresses shredded fibers under extreme heat and pressure with resin, yielding a dense, mottled hardwood-like grain and a Janka hardness between 3,000 and 4,000+ lbf. Horizontal and vertical bamboo glue flat strips side-by-side, displaying distinct knuckles and linear stripes with lower Janka ratings between 1,180 and 1,600 lbf. For high-traffic stairs, strand-woven treads resist heel dents and pet scratches far better than traditional strip bamboo.
+Never pair strand-woven bamboo flooring with horizontal or vertical bamboo stair treads unless you intentionally want contrasting textures. Strand-woven bamboo compresses shredded fibers under extreme heat and pressure with resin, yielding a dense, mottled hardwood-like grain and a [Janka hardness](/posts/bamboo-flooring-carbonization-hardness-color/) between 3,000 and 4,000+ lbf. Horizontal and vertical bamboo glue flat strips side-by-side, displaying distinct knuckles and linear stripes with lower Janka ratings between 1,180 and 1,600 lbf. For high-traffic stairs, strand-woven treads resist heel dents and pet scratches far better than traditional strip bamboo.
 
 ### Color Batches and Carbonization
 
@@ -48,7 +48,7 @@ Bamboo color ranges from pale natural blonde to rich amber caramel and deep stai
 
 ### Sheen Levels and Surface Textures
 
-Factory gloss level affects both visual match and day-to-day stair appearance. Most residential bamboo floors ship in matte (10% to 20% gloss), satin (30% to 40% gloss), or semi-gloss (50% to 60% gloss), often paired with smooth, wire-brushed, or hand-scraped textures. Satin and matte finishes hide micro-scratches, dust, and sock smudges on stairs much more effectively than semi-gloss surfaces. Always verify that your stair nosings carry the same aluminum oxide topcoat sheen as your planks.
+Factory gloss level affects both visual match and day-to-day stair appearance. Most residential [bamboo floors](/archive/category/bamboo-flooring/) ship in matte (10% to 20% gloss), satin (30% to 40% gloss), or semi-gloss (50% to 60% gloss), often paired with smooth, wire-brushed, or hand-scraped textures. Satin and matte finishes hide micro-scratches, dust, and sock smudges on stairs much more effectively than semi-gloss surfaces. Always verify that your stair nosings carry the same aluminum oxide topcoat sheen as your planks.
 
 | Bamboo Format | Visual Grain Pattern | Janka Hardness (lbf) | Best Stair Match | Traffic & Dent Resistance |
 | :--- | :--- | :--- | :--- | :--- |

@@ -24,11 +24,11 @@ Engineered bamboo with a cross-laminated hardwood or eucalyptus plywood core is 
 
 ### Engineered Multi-Ply Bamboo
 
-Engineered planks pair a 3 mm to 4 mm bamboo wear layer with a 7-ply to 9-ply Baltic birch, eucalyptus, or cross-laminated bamboo backing. This balanced core resists lateral expansion by up to 60% compared to solid planks of the same thickness. Specify engineered products bonded with phenolic or polyurethane hot-press adhesives rated for sustained thermal cycling and compliant with CARB Phase 2 or EPA TSCA Title VI emission standards (at or below 0.05 ppm formaldehyde).
+Engineered planks pair a 3 mm to 4 mm bamboo wear layer with a 7-ply to 9-ply Baltic birch, eucalyptus, or cross-laminated bamboo backing. This balanced core resists lateral expansion by up to 60% compared to solid planks of the same thickness. Specify engineered products bonded with phenolic or polyurethane hot-press adhesives rated for sustained thermal cycling and compliant with [CARB Phase 2](/posts/is-bamboo-flooring-safe-for-kids/) or EPA TSCA Title VI emission standards (at or below 0.05 ppm formaldehyde).
 
 ### Solid Strand-Woven Bamboo
 
-Solid strand-woven bamboo reaches densities of 1,050 to 1,150 kg/m3 and Janka hardness ratings between 3,000 and 4,000 lbf, giving it better thermal conductivity (lower R-value) than traditional oak or maple. However, its extreme density generates substantial internal stress when moisture drops. Only install solid strand-woven planks if the manufacturer explicitly certifies the SKU for radiant heat, and restrict installation to full-spread flexible adhesive or floating click-lock assemblies rather than nailing.
+Solid strand-woven bamboo reaches densities of 1,050 to 1,150 kg/m3 and [Janka hardness](/posts/bamboo-flooring-carbonization-hardness-color/) ratings between 3,000 and 4,000 lbf, giving it better thermal conductivity (lower R-value) than traditional oak or maple. However, its extreme density generates substantial internal stress when moisture drops. Only install solid strand-woven planks if the manufacturer explicitly certifies the SKU for radiant heat, and restrict installation to full-spread flexible adhesive or floating click-lock assemblies rather than nailing.
 
 ### Solid Horizontal and Vertical Bamboo
 
@@ -36,7 +36,7 @@ Traditional laminated bamboo strips glued edge-to-edge or face-to-face are gener
 
 ## Hydronic vs. Electric Radiant Systems
 
-Hydronic closed-loop water systems are the industry gold standard beneath bamboo flooring because warm water circulates at steady temperatures and warms the slab gradually without localized hot spots. Electric wire mats and heating films react much faster and often spike past safe thresholds unless embedded in a minimum 1/2-inch layer of self-leveling gypsum or cementitious underlayment controlled by a floor-sensing thermostat.
+Hydronic closed-loop water systems are the industry gold standard beneath [bamboo flooring](/archive/category/bamboo-flooring/) because warm water circulates at steady temperatures and warms the slab gradually without localized hot spots. Electric wire mats and heating films react much faster and often spike past safe thresholds unless embedded in a minimum 1/2-inch layer of self-leveling gypsum or cementitious underlayment controlled by a floor-sensing thermostat.
 
 | Heating System Type | Compatibility with Bamboo | Safe Heat Ramp Rate | Max Floor Surface Temp | Typical System Cost (Installed) |
 |---|---|---|---|---|

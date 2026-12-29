@@ -13,7 +13,7 @@ Bamboo flooring performs reliably in Australian homes—from tropical Queensland
 
 ## Bushfire Compliance: AS 3959 vs NCC Rules
 
-Interior bamboo flooring falls under different Australian fire codes than exterior bamboo decking. Once a dwelling envelope meets its assigned Bushfire Attack Level (BAL), interior residential floors do not carry a BAL rating, whereas adjoining exterior bamboo decks require furnace test documentation.
+Interior [bamboo flooring](/archive/category/bamboo-flooring/) falls under different Australian fire codes than exterior bamboo decking. Once a dwelling envelope meets its assigned Bushfire Attack Level (BAL), interior residential floors do not carry a BAL rating, whereas adjoining exterior bamboo decks require furnace test documentation.
 
 ### Interior Floors Under NCC Spec 7
 
@@ -29,7 +29,7 @@ Exterior bamboo decking connecting indoor floors to alfresco zones up to BAL-29 
 
 ### Why Overseas Fire Labels Fail Here
 
-European EN 13501-1 Bfl-s1 scores and US ASTM E84 Class A labels do not convert to Australian BAL tiers or replace AS ISO 9239.1 reports. Always request an accredited lab report matching the exact plank profile, backing core, adhesive, and installation method.
+European [EN 13501-1](/posts/eu-bamboo-flooring-importers-compliance-sourcing-checklist/) Bfl-s1 scores and US ASTM E84 Class A labels do not convert to Australian BAL tiers or replace AS ISO 9239.1 reports. Always request an accredited lab report matching the exact plank profile, backing core, adhesive, and installation method.
 
 ## Coastal Humidity and Subfloor Moisture
 
@@ -37,7 +37,7 @@ Coastal humidity creates wider seasonal movement across hygroscopic bamboo than 
 
 ### Regional Climate Zones and EMC
 
-Australian interiors generally settle at 8% to 14% equilibrium moisture content (EMC), higher than many air-conditioned North American homes (6% to 9%). Most bamboo warranties expect 40% to 60% indoor relative humidity (RH), with outer limits near 35% to 65% RH. Sustained damp air above 65% RH causes solid planks to swell at butt joints and cup along board edges.
+Australian interiors generally settle at 8% to 14% [equilibrium moisture content](/posts/bamboo-flooring-acclimation-guide/) (EMC), higher than many air-conditioned North American homes (6% to 9%). Most bamboo warranties expect 40% to 60% indoor relative humidity (RH), with outer limits near 35% to 65% RH. Sustained damp air above 65% RH causes solid planks to swell at butt joints and cup along board edges.
 
 | Climate Zone | Typical Cities | Seasonal RH | Main Risk | Preferred Profile | Target MC |
 | :--- | :--- | :--- | :--- | :--- | :--- |

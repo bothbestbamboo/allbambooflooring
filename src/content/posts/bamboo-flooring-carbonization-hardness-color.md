@@ -34,11 +34,11 @@ Carbonization shifts bamboo from cool yellow-white hues into warm brown palettes
 | Dark Carbonized | Caramel, toasted walnut, brown | ~135°C to 150°C (longer steam) | May lighten slightly in direct sun |
 | Deeply Thermally Modified | Dark chocolate, espresso brown | ~160°C to 200°C+ (dry heat) | Higher stability; subtle fading |
 
-Natural sugar levels vary along every stalk, so lower culm nodes generally caramelize darker than upper segments. Mills grade planks into coordinated tonal bands, yet organic shade variation across boxes remains normal and helps finished rooms look authentic rather than synthetic. Clearcoat selection also shapes perceived color: satin and semi-gloss urethanes intensify warm amber undertones, whereas matte or low-sheen finishes paired with wire-brushing soften glare and camouflage small scuffs. Because direct sunlight shifts uncarbonized and dark-carbonized planks in different directions over time, shifting area rugs occasionally helps maintain even visual tone.
+Natural sugar levels vary along every stalk, so lower culm nodes generally caramelize darker than upper segments. Mills grade planks into coordinated tonal bands, yet organic [shade variation](/posts/bamboo-flooring-color-grain-hub/) across boxes remains normal and helps finished rooms look authentic rather than synthetic. Clearcoat selection also shapes perceived color: satin and semi-gloss urethanes intensify warm amber undertones, whereas matte or low-sheen finishes paired with wire-brushing soften glare and camouflage small scuffs. Because direct sunlight shifts uncarbonized and dark-carbonized planks in different directions over time, shifting area rugs occasionally helps maintain even visual tone.
 
 ## Hardness Loss and Structural Impact
 
-Carbonization typically trims the Janka hardness of solid horizontal and vertical bamboo by roughly 20% to 30%. That measurable drop happens because sustained heat weakens the structural polymers holding cellulose fibers together, reducing resistance to point-load denting from narrow heels, dropped cookware, or heavy pet claws relative to natural blonde planks.
+Carbonization typically trims the Janka hardness of solid horizontal and vertical bamboo by roughly 20% to 30%. That measurable drop happens because sustained heat weakens the structural polymers holding cellulose fibers together, reducing resistance to point-load denting from narrow heels, dropped cookware, or heavy [pet claws](/posts/pet-safe-baby-safe-allergy-safe-bamboo-flooring/) relative to natural blonde planks.
 
 ### Why Heat Softens Bamboo Fibers
 
@@ -46,7 +46,7 @@ Understanding this softening starts with basic bamboo anatomy. Mature culms depe
 
 ### Janka Ratings by Construction Type
 
-Construction style drives real-world dent resistance far more than carbonization level alone. While steaming softens solid laminated strips noticeably, high-density strand-woven compression builds planks that outperform traditional domestic hardwoods even after rich caramelization.
+Construction style drives real-world [dent resistance](/posts/bamboo-flooring-denting-how-to-spot-a-soft-floor-before-you-buy/) far more than carbonization level alone. While steaming softens solid laminated strips noticeably, high-density strand-woven compression builds planks that outperform traditional domestic hardwoods even after rich caramelization.
 
 | Flooring Type | Carbonization | Typical Janka Rating (lbf) | Hardwood Benchmark | Traffic Suitability |
 | :--- | :--- | :--- | :--- | :--- |

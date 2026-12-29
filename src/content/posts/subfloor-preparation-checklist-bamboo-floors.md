@@ -13,9 +13,9 @@ Every bamboo floor requires a structurally sound, clean, dry, and flat subfloor 
 
 ## Why Subfloor Prep Decides Floor Lifespan
 
-Bamboo flooring mirrors the geometry and moisture profile of whatever sits beneath it, transferring substrate defects into finished planks within one seasonal cycle. Dense strand-woven bamboo reaches Janka hardness ratings above 3,000 lbf and dry densities of 1,050 to 1,150 kg/m3, so planks do not bend easily into dips or settle over ridges. When foot traffic presses a rigid board across a 1/4-inch hollow spot, the tongue-and-groove or click-lock milling cracks and separates.
+Bamboo flooring mirrors the geometry and moisture profile of whatever sits beneath it, transferring substrate defects into finished planks within one seasonal cycle. Dense strand-woven bamboo reaches [Janka hardness](/posts/bamboo-flooring-carbonization-hardness-color/) ratings above 3,000 lbf and dry densities of 1,050 to 1,150 kg/m3, so planks do not bend easily into dips or settle over ridges. When foot traffic presses a rigid board across a 1/4-inch hollow spot, the tongue-and-groove or click-lock milling cracks and separates.
 
-Moisture causes equally destructive movement. Concrete slabs that look dry routinely emit upward water vapor, softening water-sensitive adhesives and swelling the underside of bamboo boards. Damp wood subfloors over unvented crawl spaces drive cupping and fastener pop. Virtually every manufacturer warranty requires logged pre-installation subfloor readings before layout begins.
+Moisture causes equally destructive movement. Concrete slabs that look dry routinely emit upward water vapor, softening water-sensitive adhesives and swelling the underside of bamboo boards. Damp wood subfloors over unvented crawl spaces drive [cupping](/posts/bamboo-floor-cupping-causes-solutions/) and fastener pop. Virtually every manufacturer warranty requires logged pre-installation subfloor readings before layout begins.
 
 ## Subfloor Specs by Base Material
 
@@ -81,7 +81,7 @@ Flat, dry subfloors still fail when loose sheets bounce on joists, old mastic bl
 
 ### Fastening Wood Panels and Squeaks
 
-Walk every square foot listening for squeaks or flex. Drive 2-inch to 2-1/2-inch coarse-thread structural subfloor screws (not brittle drywall screws) into joist centers every 6 inches along panel edges and 8 to 12 inches in the field. Confirm 1/8-inch expansion gaps around all sheet perimeters; cut a 1/8-inch circular-saw kerf if panels butt tight. Sister sagging joists or add blocking where framing deflection exceeds L/360.
+Walk every square foot listening for squeaks or flex. Drive 2-inch to 2-1/2-inch coarse-thread structural subfloor screws (not brittle drywall screws) into joist centers every 6 inches along panel edges and 8 to 12 inches in the field. Confirm 1/8-inch [expansion gaps](/posts/bamboo-flooring-installation-mistakes-buckling/) around all sheet perimeters; cut a 1/8-inch circular-saw kerf if panels butt tight. Sister sagging joists or add blocking where framing deflection exceeds L/360.
 
 ### Removing Old Coatings and Glue
 

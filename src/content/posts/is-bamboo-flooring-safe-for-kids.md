@@ -17,7 +17,7 @@ Parents spend hours researching non-toxic crib mattresses and BPA-free bottles, 
 
 Bamboo is not a hardwood tree; it is a fast-growing woody grass with a hollow stalk. To turn raw bamboo stalks into flat, structural floorboards, manufacturers slice the culms into thin strips or shred them into fibers, dry them, and bond them together under intense heat and hydraulic pressure. Because adhesives are essential to every bamboo plank on the market, the chemical makeup of that glue determines whether a floor is healthy for children.
 
-Formaldehyde is a colorless, strong-smelling gas used in many industrial resins. Trace amounts occur naturally in wood, trees, and even human metabolism, so "formaldehyde-free" in the flooring industry usually means no added formaldehyde resins were used during manufacturing. Exposure to elevated levels of formaldehyde gas indoors can trigger watery eyes, scratchy throats, headaches, and asthma flare-ups in sensitive kids.
+[Formaldehyde](/archive/tag/formaldehyde-emissions/) is a colorless, strong-smelling gas used in many industrial resins. Trace amounts occur naturally in wood, trees, and even human metabolism, so "formaldehyde-free" in the flooring industry usually means no added formaldehyde resins were used during manufacturing. Exposure to elevated levels of formaldehyde gas indoors can trigger watery eyes, scratchy throats, headaches, and asthma flare-ups in sensitive kids.
 
 Flooring factories rely on three primary categories of binding resins:
 
@@ -27,7 +27,7 @@ Flooring factories rely on three primary categories of binding resins:
 
 ### Solid vs. Strand-Woven Glue Loads
 
-Traditional horizontal and vertical bamboo planks glue flat strips side by side, requiring relatively modest amounts of adhesive. Strand-woven bamboo shreds the grass fibers and compresses them with resin at roughly twice the density of oak. Because strand-woven planks use a higher ratio of resin by volume, verifying that the manufacturer uses NAF or ultra-low-emitting PF adhesives is especially important.
+Traditional [horizontal and vertical](/posts/bamboo-flooring-color-grain-hub/) bamboo planks glue flat strips side by side, requiring relatively modest amounts of adhesive. Strand-woven bamboo shreds the grass fibers and compresses them with resin at roughly twice the density of oak. Because strand-woven planks use a higher ratio of resin by volume, verifying that the manufacturer uses NAF or ultra-low-emitting PF adhesives is especially important.
 
 ### Engineered Bamboo Core Risks
 
@@ -63,7 +63,7 @@ If you select a floating click-lock floor, pair it with a GREENGUARD Gold certif
 
 Chemical safety is only half the story when children share a room with new floors. Day-to-day physical durability, traction, and impact comfort matter just as much once kids start rolling, crawling, and sprinting through the hallway.
 
-Strand-woven bamboo ranks between 3,000 and 4,000 pounds-force on the Janka hardness scale, making it more than twice as hard as traditional red oak at 1,290 pounds-force. That extreme density stops heavy wooden blocks, metal toy trucks, and dropped sippy cups from gouging the surface. Unlike softer pine or budget engineered wood that can peel or splinter along worn edges, dense strand-woven planks stay smooth against bare knees and hands for decades.
+Strand-woven bamboo ranks between 3,000 and 4,000 pounds-force on the [Janka hardness](/posts/bamboo-flooring-carbonization-hardness-color/) scale, making it more than twice as hard as traditional red oak at 1,290 pounds-force. That extreme density stops heavy wooden blocks, metal toy trucks, and dropped sippy cups from gouging the surface. Unlike softer pine or budget engineered wood that can peel or splinter along worn edges, dense strand-woven planks stay smooth against bare knees and hands for decades.
 
 That same rock-solid density does mean bamboo feels firm underfoot when a nine-month-old loses balance while learning to stand. Placing a thick, low-pile cotton or wool area rug anchored by a natural rubber non-slip pad in primary play areas cushions tumbles while leaving the surrounding walkways easy to sweep.
 

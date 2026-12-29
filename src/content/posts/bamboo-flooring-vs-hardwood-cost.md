@@ -27,7 +27,7 @@ For a standard 1,000-square-foot main-floor installation, total project costs ra
 | **Total Installed Cost / sq. ft.** | **$6.15 – $11.40** | **$7.90 – $16.00** | **$8.65 – $18.60** | **$9.75 – $22.45** |
 | **1,000 sq. ft. Project Total** | **$6,150 – $11,400** | **$7,900 – $16,000** | **$8,650 – $18,600** | **$9,750 – $22,450** |
 
-The upper end of solid hardwood pricing assumes installation over a concrete slab, which requires a 3/4-inch plywood subfloor system before a single oak board can be nailed down. Over an existing wood subfloor, solid oak and premium strand-woven bamboo sit much closer together on the initial invoice.
+The upper end of solid hardwood pricing assumes installation over a concrete slab, which requires a 3/4-inch plywood subfloor system before a single oak board can be nailed down. Over an existing wood subfloor, solid oak and premium [strand-woven bamboo](/archive/tag/strand-woven-bamboo/) sit much closer together on the initial invoice.
 
 ![Side-by-side comparison of strand-woven bamboo planks, engineered oak, and solid hardwood boards on an architect's estimating table with a ruler and price sheet](../../assets/images/gallery/bamboo-flooring-vs-hardwood-cost-comparison.jpg)
 
@@ -37,9 +37,9 @@ Plank construction determines both the sticker price at the showroom and how the
 
 ### Horizontal and Vertical Bamboo
 
-Classic horizontal and vertical bamboo planks cost **$2.50 to $4.50 per square foot**. Manufacturers slice Moso bamboo culms into narrow strips, boil and kiln-dry them, and laminate them under heat either flat (horizontal, showing the characteristic knuckle nodes) or on edge (vertical, creating a tight linear grain).
+Classic [horizontal and vertical](/posts/bamboo-flooring-color-grain-hub/) bamboo planks cost **$2.50 to $4.50 per square foot**. Manufacturers slice Moso bamboo culms into narrow strips, boil and kiln-dry them, and laminate them under heat either flat (horizontal, showing the characteristic knuckle nodes) or on edge (vertical, creating a tight linear grain).
 
-Natural uncarbonized planks rate around **1,380 lbf on the Janka hardness scale**, roughly matching red oak at 1,290 lbf. Carbonized planks—steamed longer to achieve an amber or coffee tone—drop to **1,100 to 1,200 lbf** because heat softens the natural starches in the fibers. Budget buyers often gravitate toward $2.79 per square foot big-box horizontal bamboo, only to find thinner 1/2-inch profiles and softer surfaces that dent under dining chairs.
+Natural uncarbonized planks rate around **1,380 lbf on the [Janka hardness](/posts/bamboo-flooring-carbonization-hardness-color/) scale**, roughly matching red oak at 1,290 lbf. Carbonized planks—steamed longer to achieve an amber or coffee tone—drop to **1,100 to 1,200 lbf** because heat softens the natural starches in the fibers. Budget buyers often gravitate toward $2.79 per square foot big-box horizontal bamboo, only to find thinner 1/2-inch profiles and softer surfaces that dent under dining chairs.
 
 ### High-Density Strand-Woven Bamboo
 

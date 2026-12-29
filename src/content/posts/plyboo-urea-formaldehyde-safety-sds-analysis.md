@@ -11,7 +11,7 @@ image: "../../assets/images/gallery/plyboo-formaldehyde-safety-hero.jpg"
 
 Architectural bamboo plywood has gained immense traction among builders, millworkers, and architects looking for high-density, visually appealing sheet goods. The raw grass provides the aesthetic and the strength, but the raw material alone cannot form a rigid panel. Manufacturers must bind thousands of precision-milled bamboo strips together using heavy-duty industrial adhesives. For anyone specifying or actively cutting Plyboo panels, the chemical makeup of these adhesives is a critical factor that directly impacts both worker safety and indoor air quality. 
 
-The focus of environmental scrutiny usually falls on urea-formaldehyde, a thermosetting resin that has been a staple in the engineered wood industry for decades. Rather than relying on marketing brochures or generalized environmental claims, the most accurate way to understand the risks and physical realities of this chemical is by examining the product's official Safety Data Sheet. These federally mandated documents provide an unfiltered look at what goes into the panel, how the chemicals behave over time, and what specific precautions are necessary during fabrication.
+The focus of environmental scrutiny usually falls on [urea-formaldehyde](/posts/is-bamboo-flooring-safe-for-kids/), a thermosetting resin that has been a staple in the engineered wood industry for decades. Rather than relying on marketing brochures or generalized environmental claims, the most accurate way to understand the risks and physical realities of this chemical is by examining the product's official Safety Data Sheet. These federally mandated documents provide an unfiltered look at what goes into the panel, how the chemicals behave over time, and what specific precautions are necessary during fabrication.
 
 ![stacked bamboo plywood panels in the workshop](../../assets/images/gallery/plyboo-bamboo-panels-stack.jpg)
 
@@ -21,7 +21,7 @@ To understand why urea-formaldehyde appears on safety documents, it helps to und
 
 The adhesive must be capable of forming a bond stronger than the bamboo fibers themselves, while also resisting moisture and temperature fluctuations. Urea-formaldehyde has historically been the go-to choice because it cures rapidly under heat, creates a rigid cross-linked bond, and is highly cost-effective for large-scale manufacturing. 
 
-When the panel is pressed, a chemical reaction takes place. The urea and the formaldehyde cross-link to form a solid plastic-like polymer. Once cured, the resin itself is largely inert. The primary concern outlined in safety documentation does not stem from the solid polymer, but rather from unreacted formaldehyde—residual chemical that did not successfully bond during the pressing process. This unreacted portion can slowly release into the surrounding air as a volatile organic compound.
+When the panel is pressed, a chemical reaction takes place. The urea and the [formaldehyde](/archive/tag/formaldehyde-emissions/) cross-link to form a solid plastic-like polymer. Once cured, the resin itself is largely inert. The primary concern outlined in safety documentation does not stem from the solid polymer, but rather from unreacted formaldehyde—residual chemical that did not successfully bond during the pressing process. This unreacted portion can slowly release into the surrounding air as a volatile organic compound.
 
 ### Resin Curing Mechanics
 
