@@ -9,6 +9,7 @@ Photorealistic 16:9 editorial architectural interior photograph inside a bright 
 ```
 
 ---
+
 ## 2026-12-28 | Bamboo Skirting & Transition Strips: Clean Floor Finishing
 - **博文文件**: `src/content/posts/bamboo-skirting-transition-strips-clean-floor-finishing.md`
 - **图片存放目录**: `src/assets/images/gallery/`
@@ -41,18 +42,6 @@ Photorealistic 16:9 editorial architectural interior photograph of a contemporar
 ### 封面图文件名: `subfloor-preparation-checklist-bamboo-floors-hero.jpg` (16:9)
 ```text
 Photorealistic 16:9 editorial architectural photograph inside a bright residential room during subfloor preparation before bamboo flooring installation. Across a clean, smooth gray concrete slab rests a long brushed aluminum straightedge bar checking flatness, alongside a compact dark handheld moisture meter, a stainless steel finishing trowel, and a clean roll of matte translucent polyethylene vapor barrier. Neat stacked samples of natural honey-toned strand-woven bamboo flooring planks sit raised on dry timber sleepers along the sunlit side wall. Soft diffused natural daylight pours through tall framed windows, highlighting realistic poured concrete pores, fine sanding marks, crisp straightedge reflections, and authentic bamboo fiber grain. Clean neutral color palette, realistic job-site staging free of clutter, shot on a 35mm full-frame lens at a low diagonal angle with shallow depth of field, no text, no words, no letters, no watermark
-```
-
----
-
-## 2026-12-25 | Bamboo Flooring Over Radiant Heat: Limits & Safe Specs
-- **博文文件**: `src/content/posts/bamboo-flooring-over-radiant-heat.md`
-- **图片存放目录**: `src/assets/images/gallery/`
-- **生成模型**: `gemini-web-account`
-
-### 封面图文件名: `bamboo-flooring-over-radiant-heat-hero.jpg` (16:9)
-```text
-Wide-angle architectural interior photograph of a sunlit modern living room with wide-plank natural engineered bamboo flooring, warm golden sunlight streaming across the smooth matte grain floor, minimalist neutral sofa and low oak coffee table, cozy residential atmosphere suggesting invisible underfloor radiant warmth, crisp architectural lighting, photorealistic editorial style, 16:9 wide aspect ratio, no text, no labels, no watermarks.
 ```
 
 ---
