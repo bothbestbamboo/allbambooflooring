@@ -1,3 +1,14 @@
+## 2026-12-30 | Canada Bamboo Flooring: Surviving Dry Winters & Heating
+- **博文文件**: `src/content/posts/canada-bamboo-flooring-dry-winters-heating.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `Pro`
+
+### 封面图文件名: `canada-bamboo-flooring-dry-winters-heating-hero.jpg` (16:9)
+```text
+Photorealistic 16:9 editorial architectural interior photograph of a modern Canadian residential living room featuring wide-plank matte natural amber engineered strand-woven bamboo flooring. Floor-to-ceiling black aluminum-framed triple-pane windows line the far wall, looking out onto a quiet snow-covered pine forest and soft winter snowdrifts on a cedar deck edge. Low-angle crisp winter afternoon sunlight streams across the brushed bamboo fiber grain, highlighting tight flush micro-bevel plank joints with zero gapping, a low-sheen polyurethane finish, and a subtle brushed steel flush floor register near the window perimeter. Warm neutral Canadian-Scandinavian styling with a cream wool sofa, low light-oak coffee table, textured oatmeal woven area rug kept clear of the vent, and clean matte off-white plaster walls. Shot on a 35mm full-frame camera from a slightly raised low diagonal perspective with shallow depth of field gently softening the snowy exterior trees, realistic natural color grading, no text, no words, no letters, no watermark
+```
+
+---
 ## 2026-12-29 | Water-Resistant vs Waterproof Bamboo Flooring Explained
 - **博文文件**: `src/content/posts/water-resistant-vs-waterproof-bamboo-flooring.md`
 - **图片存放目录**: `src/assets/images/gallery/`
