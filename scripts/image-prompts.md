@@ -9,6 +9,7 @@ Photorealistic 16:9 editorial architectural interior photograph of a modern Cana
 ```
 
 ---
+
 ## 2026-12-29 | Water-Resistant vs Waterproof Bamboo Flooring Explained
 - **博文文件**: `src/content/posts/water-resistant-vs-waterproof-bamboo-flooring.md`
 - **图片存放目录**: `src/assets/images/gallery/`
@@ -41,18 +42,6 @@ Photorealistic 16:9 editorial architectural interior photograph showing a clean 
 ### 封面图文件名: `australia-bamboo-flooring-bushfire-uv-coastal-humidity-hero.jpg` (16:9)
 ```text
 Photorealistic 16:9 editorial architectural interior photograph of a contemporary coastal Australian living room featuring wide-plank pale natural matte strand-woven bamboo flooring. Floor-to-ceiling black aluminum-framed sliding glass doors open partially onto a sheltered exterior verandah overlooking native eucalyptus trees and distant bright coastal daylight. Crisp angled Australian morning sunlight falls gently across the brushed bamboo fiber grain without blown-out highlights, highlighting authentic low-sheen micro-bevel plank joints. Minimalist oatmeal linen sofa, pale timber low coffee table, clean plaster walls, subtle realistic shadows cast by sheer linen curtains along the perimeter. Shot on a 35mm full-frame camera at a low diagonal eye-level angle with balanced architectural composition, shallow depth of field toward the garden, realistic natural color grading, no text, no words, no letters, no watermark
-```
-
----
-
-## 2026-12-26 | Subfloor Preparation Checklist Before Installing Bamboo Floors
-- **博文文件**: `src/content/posts/subfloor-preparation-checklist-bamboo-floors.md`
-- **图片存放目录**: `src/assets/images/gallery/`
-- **生成模型**: `Pro`
-
-### 封面图文件名: `subfloor-preparation-checklist-bamboo-floors-hero.jpg` (16:9)
-```text
-Photorealistic 16:9 editorial architectural photograph inside a bright residential room during subfloor preparation before bamboo flooring installation. Across a clean, smooth gray concrete slab rests a long brushed aluminum straightedge bar checking flatness, alongside a compact dark handheld moisture meter, a stainless steel finishing trowel, and a clean roll of matte translucent polyethylene vapor barrier. Neat stacked samples of natural honey-toned strand-woven bamboo flooring planks sit raised on dry timber sleepers along the sunlit side wall. Soft diffused natural daylight pours through tall framed windows, highlighting realistic poured concrete pores, fine sanding marks, crisp straightedge reflections, and authentic bamboo fiber grain. Clean neutral color palette, realistic job-site staging free of clutter, shot on a 35mm full-frame lens at a low diagonal angle with shallow depth of field, no text, no words, no letters, no watermark
 ```
 
 ---
