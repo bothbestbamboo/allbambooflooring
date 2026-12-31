@@ -1,3 +1,14 @@
+## 2026-12-31 | Bamboo Flooring by Room: Complete Space-by-Space Guide
+- **博文文件**: `src/content/posts/bamboo-flooring-by-room-guide.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `Pro`
+
+### 封面图文件名: `bamboo-flooring-by-room-guide-hero.jpg` (16:9)
+```text
+Photorealistic 16:9 editorial architectural interior photograph showing wide-plank matte natural amber engineered strand-woven bamboo flooring flowing continuously from a bright contemporary living room through a wide cased architectural opening into an open-plan modern kitchen. Clean minimalist pale honed limestone kitchen island base, matte brushed stainless steel dishwasher toe-kick, and sleek flush matching bamboo skirting board along smooth off-white plaster walls in the foreground. Natural late-morning daylight pours in from large floor-to-ceiling black-framed windows on the left at a low raking angle, illuminating authentic woven bamboo fiber grain, crisp tight micro-bevel plank joints with zero gaps, and a low-sheen UV matte polyurethane finish without glare. Balanced styling includes the edge of a warm oatmeal linen sofa and a light wood low coffee table in the living room area, transitioning cleanly toward the kitchen work zone with crisp flush architectural lines. Shot on a 35mm full-frame camera from a slightly raised low diagonal perspective with shallow depth of field gently softening the distant kitchen cabinetry, accurate natural color grading, no text, no words, no letters, no watermark
+```
+
+---
 ## 2026-12-30 | Canada Bamboo Flooring: Surviving Dry Winters & Heating
 - **博文文件**: `src/content/posts/canada-bamboo-flooring-dry-winters-heating.md`
 - **图片存放目录**: `src/assets/images/gallery/`
