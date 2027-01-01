@@ -1,3 +1,14 @@
+## 2027-01-01 | Bamboo Flooring Acoustics: IIC, STC & Underlayment Guide
+- **博文文件**: `src/content/posts/bamboo-flooring-acoustics-iic-stc-underlayment-guide.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `Pro`
+
+### 封面图文件名: `bamboo-flooring-acoustics-iic-stc-underlayment-guide-hero.jpg` (16:9)
+```text
+Photorealistic 16:9 editorial architectural interior photograph of a serene high-rise apartment living room featuring wide-plank matte natural amber engineered strand-woven bamboo flooring extending toward a quiet minimalist balcony window. In the crisp foreground near the bottom-left edge, a neat cutaway architectural sample display rests unobtrusively on the floor showing layered acoustic cross-section materials: a solid dark speckled recycled rubber acoustic underlayment mat, a natural fine-grain cork sheet, and a precision-milled multi-ply bamboo plank edge cleanly stacked beside a flush matte plaster wall with a slim acoustic perimeter shadow gap. Soft diffused late-afternoon daylight streams diagonally across the brushed bamboo fiber grain, highlighting tight flush micro-bevel plank joints, low-sheen polyurethane texture, and subtle woven sound-absorbing linen drapery in the soft-focus background. Clean warm Scandinavian-modern neutral palette, shot on a 35mm full-frame camera from a slightly elevated low diagonal perspective with shallow depth of field, authentic architectural lighting and accurate natural color grading, no text, no words, no letters, no watermark
+```
+
+---
 ## 2026-12-31 | Bamboo Flooring by Room: Complete Space-by-Space Guide
 - **博文文件**: `src/content/posts/bamboo-flooring-by-room-guide.md`
 - **图片存放目录**: `src/assets/images/gallery/`
