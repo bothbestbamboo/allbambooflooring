@@ -1,3 +1,14 @@
+## 2027-01-02 | Germany Bamboo Flooring: Eco Standards & Underfloor Heating
+- **博文文件**: `src/content/posts/germany-bamboo-flooring-eco-standards-underfloor-heating.md`
+- **图片存放目录**: `src/assets/images/gallery/`
+- **生成模型**: `Pro`
+
+### 封面图文件名: `germany-bamboo-flooring-eco-standards-underfloor-heating-hero.jpg` (16:9)
+```text
+Photorealistic 16:9 editorial architectural interior photograph of a contemporary German passive-house living room featuring wide-plank matte natural amber engineered strand-woven bamboo flooring extending smoothly across a radiator-free open floor plan toward tall floor-to-ceiling black aluminum-framed triple-glazed windows overlooking a quiet European garden of bare winter birches and evergreens. Soft diffused low-angle morning daylight rakes diagonally across the brushed woven bamboo grain, highlighting crisp flush micro-bevel joints with zero gaps and a calm low-sheen waterborne matte polyurethane finish free of glare. Smooth warm-white mineral lime-plaster walls meet slim flush matching bamboo baseboards with clean architectural precision. Minimalist German-modern furnishings stay restrained: the corner of a textured stone-beige wool sofa, a low pale travertine coffee table, and a neatly trimmed woven rug pulled back to keep most of the continuous warm bamboo surface unobstructed, visually emphasizing even underfloor heating. Shot on a 35mm full-frame camera from a slightly raised low diagonal perspective with shallow depth of field softly blurring the garden background, balanced natural color grading, authentic residential architecture, no text, no words, no letters, no watermark
+```
+
+---
 ## 2027-01-01 | Bamboo Flooring Acoustics: IIC, STC & Underlayment Guide
 - **博文文件**: `src/content/posts/bamboo-flooring-acoustics-iic-stc-underlayment-guide.md`
 - **图片存放目录**: `src/assets/images/gallery/`
